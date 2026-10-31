@@ -9,8 +9,6 @@
 
 <p align="center">
   <a href="https://github.com/daksh777f/qdrant/actions/workflows/ci.yml"><img src="https://github.com/daksh777f/qdrant/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://pypi.org/project/loci-stdb/"><img src="https://img.shields.io/pypi/v/loci-stdb.svg?label=pypi%3A%20loci-stdb" alt="PyPI"></a>
-  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11%2B-blue.svg" alt="Python 3.11+"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green.svg" alt="License: Apache 2.0"></a>
   <a href="docs/MCP_SERVER.md"><img src="https://img.shields.io/badge/MCP-server-8A2BE2" alt="MCP server"></a>
   <a href="https://github.com/daksh777f/qdrant/stargazers"><img src="https://img.shields.io/github/stars/daksh777f/qdrant?style=social" alt="GitHub stars"></a>
