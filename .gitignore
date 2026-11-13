@@ -44,3 +44,17 @@ benchmarks/data/
 .qdrant-data/
 .demo-video-tmp/
 edge-nodes/
+
+# Secrets
+!.env.example
+
+# OS / editor
+Thumbs.db
+
+# Logs
+*.log
+
+# Python
+*.py[cod]
+venv/
+.ipynb_checkpoints/
