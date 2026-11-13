@@ -191,4 +191,3 @@ daemon in the build environment). Run `make qdrant-up test-server verify-server`
 `policy.py`, `sync.py`, `outbox.py`, `conflicts.py`, `gate.py`, `cloud_ai.py`, `cloud.py`,
 `cloud_server.py`, `cloud_http.py`, `node.py`, `embed.py`, `sim.py`, `ui/`. Benchmarks:
 `benchmarks/edge_verify.py`, `edge_real_eval.py`, `edge_quantization.py`, `edge_latency.py`.
-Plan and decisions: [PS03_GAP_ANALYSIS_AND_PLAN.md](PS03_GAP_ANALYSIS_AND_PLAN.md).
