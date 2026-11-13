@@ -70,7 +70,7 @@ pytest --cov=loci --cov-report=term-missing
 
 ## Reporting bugs
 
-Please open a [GitHub issue](https://github.com/daksh777f/qdrant/issues) and include:
+Please open a [GitHub issue](https://github.com/daksh777f/LOCI/issues) and include:
 
 - Python version and OS.
 - Steps to reproduce.

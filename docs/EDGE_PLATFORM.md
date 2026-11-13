@@ -14,7 +14,7 @@ machines) talking to the cloud over HTTP.
 ## Quickstart (no Docker, no Qdrant Server, no API key)
 
 ```bash
-git clone https://github.com/daksh777f/qdrant.git && cd qdrant
+git clone https://github.com/daksh777f/LOCI.git && cd LOCI
 make setup                        # pip install -e ".[dev,edge-ui]"
 make fleet                        # mission control + 2 edge-device processes -> http://127.0.0.1:8765
 make verify                       # 12 checks on synthetic streams, about 40 s, fails loudly

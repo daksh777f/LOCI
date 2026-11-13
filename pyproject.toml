@@ -52,11 +52,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/daksh777f/qdrant"
-Repository = "https://github.com/daksh777f/qdrant"
-Documentation = "https://github.com/daksh777f/qdrant#readme"
-Issues = "https://github.com/daksh777f/qdrant/issues"
-Changelog = "https://github.com/daksh777f/qdrant/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/daksh777f/LOCI"
+Repository = "https://github.com/daksh777f/LOCI"
+Documentation = "https://github.com/daksh777f/LOCI#readme"
+Issues = "https://github.com/daksh777f/LOCI/issues"
+Changelog = "https://github.com/daksh777f/LOCI/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 research = [

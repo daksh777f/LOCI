@@ -24,7 +24,7 @@ We as contributors and maintainers pledge to make participation in loci-db a har
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported by opening a [GitHub issue](https://github.com/daksh777f/qdrant/issues) marked **[conduct]**, or by contacting the maintainers directly. All complaints will be reviewed and investigated promptly and fairly. Maintainers are obligated to respect the privacy of the reporter.
+Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported by opening a [GitHub issue](https://github.com/daksh777f/LOCI/issues) marked **[conduct]**, or by contacting the maintainers directly. All complaints will be reviewed and investigated promptly and fairly. Maintainers are obligated to respect the privacy of the reporter.
 
 ## Attribution
 

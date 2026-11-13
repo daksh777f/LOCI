@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/daksh777f/qdrant/main/docs/assets/loci-banner.png" alt="LOCI: spatial memory for Physical AI" width="100%">
+  <img src="https://raw.githubusercontent.com/daksh777f/LOCI/main/docs/assets/loci-banner.png" alt="LOCI: spatial memory for Physical AI" width="100%">
 </p>
 
 <p align="center">
@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/daksh777f/qdrant/actions/workflows/ci.yml"><img src="https://github.com/daksh777f/qdrant/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/daksh777f/LOCI/actions/workflows/ci.yml"><img src="https://github.com/daksh777f/LOCI/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green.svg" alt="License: Apache 2.0"></a>
   <a href="docs/MCP_SERVER.md"><img src="https://img.shields.io/badge/MCP-server-8A2BE2" alt="MCP server"></a>
-  <a href="https://github.com/daksh777f/qdrant/stargazers"><img src="https://img.shields.io/github/stars/daksh777f/qdrant?style=social" alt="GitHub stars"></a>
+  <a href="https://github.com/daksh777f/LOCI/stargazers"><img src="https://img.shields.io/github/stars/daksh777f/LOCI?style=social" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/daksh777f/qdrant/main/docs/assets/loci-demo.gif" alt="A simulated warehouse robot builds spatial memory while it patrols, then answers place-and-time and similarity queries" width="100%">
+  <img src="https://raw.githubusercontent.com/daksh777f/LOCI/main/docs/assets/loci-demo.gif" alt="A simulated warehouse robot builds spatial memory while it patrols, then answers place-and-time and similarity queries" width="100%">
   <br>
   <sub>A warehouse robot builds memory as it patrols, then answers <i>"what happened in this aisle?"</i> and <i>"where have I seen this before?"</i> Runs locally in about 30 seconds: <a href="#run-the-demo">run the demo</a>.</sub>
 </p>
@@ -152,7 +152,7 @@ The warehouse robot from the GIF above. Everything runs in-process, with no
 API keys needed:
 
 ```bash
-git clone https://github.com/daksh777f/qdrant.git && cd qdrant
+git clone https://github.com/daksh777f/LOCI.git && cd LOCI
 pip install -e . fastapi "uvicorn[standard]"
 uvicorn demo.app.main:app
 # open http://localhost:8000 and click through the five guided steps
@@ -489,7 +489,7 @@ Pick one up, open an issue to discuss it, or see
 [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
 
 ```bash
-git clone https://github.com/daksh777f/qdrant.git
+git clone https://github.com/daksh777f/LOCI.git
 cd qdrant
 pip install -e ".[dev]"
 pytest tests/ -v
@@ -527,7 +527,7 @@ repository"** button uses [CITATION.cff](CITATION.cff)):
   title  = {LOCI: Spatial Memory for Physical AI},
   author = {daksh777f},
   year   = {2026},
-  url    = {https://github.com/daksh777f/qdrant}
+  url    = {https://github.com/daksh777f/LOCI}
 }
 ```
 
