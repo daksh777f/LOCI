@@ -10,8 +10,8 @@ abstract: >-
   trajectories, and score how novel a predicted future is.
 authors:
   - name: "daksh777f"
-repository-code: "https://github.com/daksh777f/qdrant"
-url: "https://github.com/daksh777f/qdrant"
+repository-code: "https://github.com/daksh777f/LOCI"
+url: "https://github.com/daksh777f/LOCI"
 license: Apache-2.0
 version: 0.4.0
 keywords:
