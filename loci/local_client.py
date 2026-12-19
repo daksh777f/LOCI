@@ -50,6 +50,7 @@ from loci.temporal.sharding import epoch_id
 logger = logging.getLogger(__name__)
 
 _EXACT_FILTER_OVERFETCH = 3
+_OVERFETCH_GROWTH = 4  # factor by which a truncated, under-filled search is widened
 
 
 @dataclass
@@ -407,12 +408,34 @@ class LocalLociClient:
                 skip_data = True  # no bucket overlaps the requested region
         if not skip_data and self._store.collection_exists(self._data_collection):
             stats.shards_searched += 1
-            hits = self._store.search(
-                collection=self._data_collection,
-                query_vector=vector,
-                limit=fetch_limit,
-                payload_filter=data_filter if data_filter else None,
-            )
+            fetch = fetch_limit
+            while True:
+                hits = self._store.search(
+                    collection=self._data_collection,
+                    query_vector=vector,
+                    limit=fetch,
+                    payload_filter=data_filter if data_filter else None,
+                )
+                # The Hilbert cover is a superset of the exact box, so the
+                # exact post-filter below can drop many of the nearest hits.
+                # If the search was truncated and too few hits survive, the
+                # true top-k may lie beyond ``fetch``: widen and search again.
+                if not (needs_overfetch and len(hits) >= fetch):
+                    break
+                survivors = sum(
+                    1
+                    for hit in hits
+                    if self._survives_exact_filters(
+                        _hit_to_result(hit, summary=False),
+                        spatial_bounds,
+                        time_window_ms,
+                        min_confidence,
+                        _epoch_ids,
+                    )
+                )
+                if survivors >= limit:
+                    break
+                fetch *= _OVERFETCH_GROWTH
             stats.total_candidates += len(hits)
             all_results.extend(_hit_to_result(hit, summary=False) for hit in hits)
 
@@ -598,6 +621,26 @@ class LocalLociClient:
     # ------------------------------------------------------------------
     # Query helpers
     # ------------------------------------------------------------------
+
+    def _survives_exact_filters(
+        self,
+        result: dict,
+        spatial_bounds: dict | None,
+        time_window_ms: tuple[int, int] | None,
+        min_confidence: float | None,
+        epoch_ids: set[int] | None,
+    ) -> bool:
+        """True when ``result`` passes the same exact filters applied after search."""
+        if (
+            spatial_bounds is not None or time_window_ms is not None or min_confidence is not None
+        ) and not exact_payload_match(
+            result["payload"],
+            spatial_bounds=spatial_bounds,
+            time_window_ms=time_window_ms,
+            min_confidence=min_confidence,
+        ):
+            return False
+        return epoch_ids is None or self._epoch_restriction_ok(result, epoch_ids)
 
     def _timestamp_range(
         self,
