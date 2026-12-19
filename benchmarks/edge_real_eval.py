@@ -34,6 +34,7 @@ import argparse
 import csv
 import hashlib
 import json
+import shutil
 import sys
 import tempfile
 import time
@@ -137,6 +138,74 @@ def cos_pairs(emb, pairs) -> np.ndarray:
     a = emb.embed_many([p[0] for p in pairs])
     b = emb.embed_many([p[1] for p in pairs])
     return (a * b).sum(axis=1)
+
+
+# Two-sided 95 % Student-t critical values by degrees of freedom (beyond 30, 1.96).
+T95 = {
+    1: 12.706,
+    2: 4.303,
+    3: 3.182,
+    4: 2.776,
+    5: 2.571,
+    6: 2.447,
+    7: 2.365,
+    8: 2.306,
+    9: 2.262,
+    10: 2.228,
+    11: 2.201,
+    12: 2.179,
+    13: 2.160,
+    14: 2.145,
+    15: 2.131,
+    16: 2.120,
+    17: 2.110,
+    18: 2.101,
+    19: 2.093,
+    20: 2.086,
+    21: 2.080,
+    22: 2.074,
+    23: 2.069,
+    24: 2.064,
+    25: 2.060,
+    26: 2.056,
+    27: 2.052,
+    28: 2.048,
+    29: 2.045,
+    30: 2.042,
+}
+
+
+def mean_ci95(values: list[float]) -> tuple[float, float]:
+    """Mean and half-width of a 95 % Student-t interval (seed = unit of replication)."""
+    m = float(np.mean(values))
+    if len(values) < 2:
+        return m, 0.0
+    t = T95.get(len(values) - 1, 1.96)
+    return m, float(t * np.std(values, ddof=1) / np.sqrt(len(values)))
+
+
+def aggregate_seeds(runs: list[tuple[dict, dict]]) -> dict:
+    """Mean ± 95 % CI over seeds for every retrieval mode and the answer gate."""
+    modes: dict[str, dict[str, dict[str, float]]] = {}
+    for name in runs[0][0]["modes"]:
+        modes[name] = {}
+        for metric in ("recall@1", "recall@10", "mrr@10"):
+            m, h = mean_ci95([r[0]["modes"][name][metric] for r in runs])
+            modes[name][metric] = {"mean": round(m, 3), "ci95": round(h, 3)}
+    # Paired difference: hybrid minus BM25, per seed.  Shows whether fusion helps at all.
+    bm, hy = "bm25 (Qdrant Edge sparse)", "hybrid RRF (dense + bm25)"
+    paired = {}
+    for metric in ("recall@1", "recall@10"):
+        diffs = [r[0]["modes"][hy][metric] - r[0]["modes"][bm][metric] for r in runs]
+        m, h = mean_ci95(diffs)
+        paired[metric] = {"mean": round(m, 3), "ci95": round(h, 3)}
+    m, h = mean_ci95([r[1]["auroc_answerable_vs_not"] for r in runs])
+    return {
+        "seeds": len(runs),
+        "modes": modes,
+        "hybrid_minus_bm25": paired,
+        "gate_auroc": {"mean": round(m, 3), "ci95": round(h, 3)},
+    }
 
 
 # ------------------------------------------------------------------ the four evaluations
@@ -245,6 +314,9 @@ def eval_retrieval(emb, data, n_queries: int, seed: int) -> tuple[dict, dict]:
         "footprint": store.footprint(),
     }
     store.close()
+    # Each seed builds a fresh shard; delete it, or repeated runs fill the disk
+    # (on Windows a shard preallocates hundreds of MB).
+    shutil.rmtree(tmp, ignore_errors=True)
     return {"modes": res, **meta}, gate_res
 
 
@@ -299,6 +371,16 @@ def report(R: dict) -> str:
     L = [
         "# Real-data evaluation",
         "",
+        *(
+            []
+            if R["embedder_real"]
+            else [
+                "> **LEXICAL STAND-IN. NOT A SEMANTIC RESULT.** The embedder below hashes words into a",
+                "> vector; it cannot match meaning. Treat every number here as a keyword-overlap baseline,",
+                "> and do not quote it as evidence about semantic memory.",
+                "",
+            ]
+        ),
         f"Embedder: **{R['embedder']}** ({'learned semantic model' if R['embedder_real'] else 'NOT a semantic model: lexical stand-in'}). {R['embedder_note']}.",
         "Datasets: STS-B test, MSRP test, SICK test (public, human-labelled, SHA-256 verified). Engine: Qdrant Edge on this machine.",
         "",
@@ -311,6 +393,29 @@ def report(R: dict) -> str:
         L.append(
             f"| {m} | {v['recall@1']} | {v['recall@10']} | {v['mrr@10']} | {v['p50_ms']} | {v['p95_ms']} |"
         )
+    ms = R.get("multi_seed")
+    if ms:
+        L += [
+            "",
+            f"### Variation across {ms['seeds']} query samples (mean ± 95 % interval)",
+            "",
+            "| mode | recall@1 | recall@10 | MRR@10 |",
+            "|---|---:|---:|---:|",
+        ]
+        for m, v in ms["modes"].items():
+            L.append(
+                f"| {m} | {v['recall@1']['mean']} ± {v['recall@1']['ci95']} | "
+                f"{v['recall@10']['mean']} ± {v['recall@10']['ci95']} | "
+                f"{v['mrr@10']['mean']} ± {v['mrr@10']['ci95']} |"
+            )
+        p = ms["hybrid_minus_bm25"]
+        L += [
+            "",
+            f"Hybrid minus BM25, paired by seed: recall@1 {p['recall@1']['mean']:+} ± {p['recall@1']['ci95']}, "
+            f"recall@10 {p['recall@10']['mean']:+} ± {p['recall@10']['ci95']}. "
+            "An interval that excludes zero means the difference is unlikely to be sampling noise; one that includes zero means no measurable difference.",
+            f"Answer-gate ROC-AUC across seeds: {ms['gate_auroc']['mean']} ± {ms['gate_auroc']['ci95']}.",
+        ]
     a, b = d["at_dedupe_threshold"], d["at_ambiguous_threshold"]
     L += [
         "",
@@ -350,14 +455,21 @@ def main() -> None:
     )
     ap.add_argument("--queries", type=int, default=1000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument(
+        "--seeds", type=int, default=5, help="query samples to average over (intervals need >= 2)"
+    )
     ap.add_argument("--no-write", action="store_true")
     args = ap.parse_args()
     emb, note = make_embedder(args.embedder, hash_dim=384)
     print(f"embedder: {emb.name}  ({note})", flush=True)
     data = load()
     print({k: len(v) for k, v in data.items()}, flush=True)
-    retrieval, gate = eval_retrieval(emb, data, args.queries, args.seed)
+    runs = [
+        eval_retrieval(emb, data, args.queries, args.seed + k) for k in range(max(args.seeds, 1))
+    ]
+    retrieval, gate = runs[0]
     R = {
+        "multi_seed": aggregate_seeds(runs) if len(runs) >= 2 else None,
         "embedder": emb.name,
         "embedder_real": emb.real,
         "embedder_note": note,

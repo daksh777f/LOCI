@@ -1,4 +1,65 @@
 {
+  "multi_seed": {
+    "seeds": 5,
+    "modes": {
+      "bm25 (Qdrant Edge sparse)": {
+        "recall@1": {
+          "mean": 0.894,
+          "ci95": 0.007
+        },
+        "recall@10": {
+          "mean": 0.971,
+          "ci95": 0.011
+        },
+        "mrr@10": {
+          "mean": 0.921,
+          "ci95": 0.007
+        }
+      },
+      "dense": {
+        "recall@1": {
+          "mean": 0.767,
+          "ci95": 0.028
+        },
+        "recall@10": {
+          "mean": 0.846,
+          "ci95": 0.026
+        },
+        "mrr@10": {
+          "mean": 0.797,
+          "ci95": 0.026
+        }
+      },
+      "hybrid RRF (dense + bm25)": {
+        "recall@1": {
+          "mean": 0.777,
+          "ci95": 0.025
+        },
+        "recall@10": {
+          "mean": 0.988,
+          "ci95": 0.007
+        },
+        "mrr@10": {
+          "mean": 0.857,
+          "ci95": 0.018
+        }
+      }
+    },
+    "hybrid_minus_bm25": {
+      "recall@1": {
+        "mean": -0.117,
+        "ci95": 0.023
+      },
+      "recall@10": {
+        "mean": 0.017,
+        "ci95": 0.01
+      }
+    },
+    "gate_auroc": {
+      "mean": 0.888,
+      "ci95": 0.013
+    }
+  },
   "embedder": "hash-bow-384 (stand-in, not a semantic model)",
   "embedder_real": false,
   "embedder_note": "hash stand-in requested",
@@ -7,35 +68,35 @@
       "bm25 (Qdrant Edge sparse)": {
         "recall@1": 0.899,
         "recall@10": 0.976,
-        "mrr@10": 0.926,
-        "p50_ms": 0.64,
-        "p95_ms": 1.26
+        "mrr@10": 0.927,
+        "p50_ms": 1.29,
+        "p95_ms": 2.34
       },
       "dense": {
         "recall@1": 0.782,
         "recall@10": 0.857,
         "mrr@10": 0.808,
-        "p50_ms": 0.79,
-        "p95_ms": 1.24
+        "p50_ms": 2.02,
+        "p95_ms": 3.57
       },
       "hybrid RRF (dense + bm25)": {
-        "recall@1": 0.788,
+        "recall@1": 0.79,
         "recall@10": 0.988,
-        "mrr@10": 0.866,
-        "p50_ms": 1.68,
-        "p95_ms": 2.29
+        "mrr@10": 0.867,
+        "p50_ms": 3.31,
+        "p95_ms": 4.91
       }
     },
     "corpus_sentences": 9225,
     "retrieval_queries": 495,
-    "embed_per_s": 17136.2,
-    "ingest_per_s": 3586.1,
+    "embed_per_s": 8002.3,
+    "ingest_per_s": 877.8,
     "footprint": {
       "points_local": 9225,
       "points_mirror": 0,
       "indexed_vectors": 18439,
       "segments": 2,
-      "disk_local_bytes": 68902912,
+      "disk_local_bytes": 515446771,
       "disk_mirror_bytes": 0,
       "vector_dim": 384,
       "quantization": "none"
@@ -46,9 +107,9 @@
     "answerable": 495,
     "auroc_answerable_vs_not": 0.894,
     "threshold": 0.5,
-    "answered_when_answerable_pct": 85.1,
-    "answered_when_unanswerable_pct": 11.8,
-    "precision_of_answers_pct": 79.0
+    "answered_when_answerable_pct": 84.2,
+    "answered_when_unanswerable_pct": 12.0,
+    "precision_of_answers_pct": 78.8
   },
   "dedupe": {
     "pairs": 1725,
