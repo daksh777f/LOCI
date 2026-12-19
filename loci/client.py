@@ -88,6 +88,7 @@ def _point_vector(point: Any) -> list[float]:
 
 
 _EXACT_FILTER_OVERFETCH = 3
+_OVERFETCH_GROWTH = 4  # factor by which a truncated, under-filled search is widened
 _SCROLL_PAGE_SIZE = 256
 
 # Map public distance names to Qdrant enum values
@@ -602,8 +603,26 @@ class LociClient:
         if self._searchable(self._summary_collection):
             search_jobs.append((self._summary_collection, base_conditions, True))
 
+        def survives(r: dict) -> bool:
+            if not exact_payload_match(
+                r["payload"],
+                spatial_bounds=spatial_bounds,
+                time_window_ms=time_window_ms,
+                min_confidence=min_confidence,
+            ):
+                return False
+            return _epoch_ids is None or self._epoch_restriction_ok(r, _epoch_ids)
+
         batches = [
-            self._search_collection(name, vector, conditions, fetch_limit, summary=summary)
+            self._search_widening(
+                name,
+                vector,
+                conditions,
+                fetch_limit,
+                summary=summary,
+                limit=limit,
+                survives=survives if needs_overfetch else None,
+            )
             for name, conditions, summary in search_jobs
         ]
         failed = sum(1 for batch in batches if batch is None)
@@ -950,6 +969,31 @@ class LociClient:
         if policy is None:
             return False
         return coarse_id(ep, policy) in {coarse_id(e, policy) for e in epoch_ids}
+
+    def _search_widening(
+        self,
+        name: str,
+        vector: list[float],
+        conditions: list[FieldCondition],
+        fetch: int,
+        *,
+        summary: bool,
+        limit: int,
+        survives: Callable[[dict], bool] | None,
+    ) -> list[dict] | None:
+        """Search, widening while the page is full and too few hits pass ``survives``.
+
+        The Hilbert cover is a superset of the exact box, so the exact post-filter
+        can drop many of the nearest hits. When a search returns a full page and
+        fewer than ``limit`` hits survive, the true top-k may lie beyond it.
+        """
+        while True:
+            batch = self._search_collection(name, vector, conditions, fetch, summary=summary)
+            if batch is None or survives is None or len(batch) < fetch:
+                return batch
+            if sum(1 for r in batch if survives(r)) >= limit:
+                return batch
+            fetch *= _OVERFETCH_GROWTH
 
     def _search_collection(
         self,
