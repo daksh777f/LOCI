@@ -437,7 +437,14 @@ class EdgeMemoryStore:
         def allocated(p: Path | None) -> int:
             if p is None or not p.exists():
                 return 0
-            return sum(f.stat().st_blocks * 512 for f in p.rglob("*") if f.is_file())
+            # st_blocks (allocated bytes) is POSIX-only; on Windows fall back to apparent size.
+            total = 0
+            for f in p.rglob("*"):
+                if f.is_file():
+                    st = f.stat()
+                    blocks = getattr(st, "st_blocks", None)
+                    total += blocks * 512 if blocks is not None else st.st_size
+            return total
 
         info = self._shard.info()
         return {
