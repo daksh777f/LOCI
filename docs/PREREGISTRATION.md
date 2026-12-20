@@ -107,4 +107,4 @@ Edge.
 
 | Date | Change | Reason |
 |---|---|---|
-| (none yet) | | |
+| 2026-12-20 | D2 holds 8,659 frames with a pose (1,225 + 2,872 + 2,074 + 2,488), not "about 13,700". 144 frames had no ground-truth pose within 20 ms and were dropped. Archive hashes and counts: `benchmarks/results/tum_embed_manifest.json`. | The archives store RGB at about 17 Hz, not 30 Hz as assumed when registering. Recorded after embedding and before any retrieval experiment ran. |
