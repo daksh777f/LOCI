@@ -391,13 +391,15 @@ def provenance() -> dict:
             return "unknown"
 
     try:
+        repo = ROOT.parent
         commit = subprocess.run(
-            ["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT
+            ["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=repo
         ).stdout.strip()
+        # Code under benchmarks/ and loci/ only; result files written by earlier runs do not count.
         dirty = bool(
             subprocess.run(
-                ["git", "status", "--porcelain", "--", "benchmarks", "loci"],
-                capture_output=True, text=True, cwd=ROOT,
+                ["git", "status", "--porcelain", "--", "benchmarks", "loci", ":!benchmarks/results"],
+                capture_output=True, text=True, cwd=repo,
             ).stdout.strip()
         )  # fmt: skip
     except Exception:

@@ -9,7 +9,7 @@ interval over seeds; recall@10 is measured against brute force.
 |---|---|---|
 | D2: TUM RGB-D Pioneer, 8,485 stored frames, CLIP ViT-B/32 | real robot data, retrieval only (not question answering) | [`filter_strategies_real.md`](../benchmarks/results/filter_strategies_real.md) |
 | D1 at N = 20,000 | synthetic | [`filter_strategies_synthetic_20k.md`](../benchmarks/results/filter_strategies_synthetic_20k.md) |
-| D1 at N = 200,000 | synthetic | not yet measured (run in progress) |
+| D1 at N = 200,000 | synthetic | not yet measured (run stopped before the first seed finished; to be re-run) |
 | D1 at N = 1,000,000 | synthetic | not attempted: see below |
 
 ## Verdicts
@@ -56,7 +56,7 @@ D2 and 1.000 ± 0.000 at 20k.
 * All latencies are from one laptop (Intel64 Family 6 Model 140, 8 logical CPUs, 8.3 GB RAM, Windows 11); see each result file.
 * The harness's "uncommitted changes" check ran `git status` with paths relative to the wrong
   directory, so it could not detect changes. The code was unchanged from `2f13fb2` during these runs;
-  the check is fixed in a later commit.
+  the check is fixed in a later commit of this pull request.
 
 ### Why 1,000,000 was not attempted
 
