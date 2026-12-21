@@ -719,3 +719,60 @@ class TestAsyncConsolidation:
         assert traj
         assert all(not s.metadata.get("consolidated") for s in traj)
         assert all(s.timestamp_ms >= 3 * EPOCH_MS for s in traj)
+
+
+# ---------------------------------------------------------------------------
+# 10. Exact spatial filter keeps the true top-k (widen-and-retry)
+# ---------------------------------------------------------------------------
+
+
+class TestExactFilterRecall:
+    """Decoys inside the Hilbert cover but outside the exact box outrank the matches.
+
+    A fixed 3x over-fetch returns only decoys, which the exact filter then drops.
+    The client must widen the search until ``limit`` matches survive.
+    """
+
+    BOX = {"x_min": 0.30, "x_max": 0.45, "y_min": 0.30, "y_max": 0.45, "z_min": 0.30, "z_max": 0.45}
+    LIMIT = 10
+
+    def _states(self) -> list[WorldState]:
+        inside = [
+            _state(
+                x=0.44,
+                y=0.44,
+                z=0.44,
+                timestamp_ms=10_000 + i,
+                vector=_planar(1.0 + 0.001 * i),
+                scene_id="inside",
+            )
+            for i in range(self.LIMIT)
+        ]
+        decoys = [
+            _state(
+                x=0.46,
+                y=0.44,
+                z=0.44,
+                timestamp_ms=11_000 + i,
+                vector=_planar(0.001 * i),
+                scene_id="decoy",
+            )
+            for i in range(200)
+        ]
+        return inside + decoys
+
+    def test_sync_client_returns_all_matches(self, store):
+        client = _make_client(store)
+        client.insert_batch(self._states())
+        got = client.query(_planar(0.0), spatial_bounds=self.BOX, limit=self.LIMIT)
+        assert len(got) == self.LIMIT
+        assert all(s.scene_id == "inside" for s in got)
+
+    @pytest.mark.asyncio
+    async def test_async_client_returns_all_matches(self):
+        store = _ServerLikeAsyncQdrantClient(location=":memory:")
+        client = _make_async_client(store)
+        await client.insert_batch(self._states())
+        got = await client.query(_planar(0.0), spatial_bounds=self.BOX, limit=self.LIMIT)
+        assert len(got) == self.LIMIT
+        assert all(s.scene_id == "inside" for s in got)
