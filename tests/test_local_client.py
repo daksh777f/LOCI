@@ -532,3 +532,43 @@ class TestMetadataRoundTrip:
         client.insert(_make_state())
         results = client.query(vector=[1.0, 0.0, 0.0, 0.0], limit=1)
         assert results[0].metadata == {}
+
+
+class TestExactFilterRecall:
+    """The exact post-filter must not silently shrink the result set.
+
+    The Hilbert cover is a superset of the requested box.  Many stored states
+    can sit inside the cover but outside the box and be nearer to the query
+    vector than every state inside the box.  A fixed over-fetch then returns
+    fewer than ``limit`` results even though enough exist.
+    """
+
+    def test_returns_full_top_k_when_cover_is_much_wider_than_box(self):
+        client = LocalLociClient(vector_size=2, epoch_size_ms=5000, decay_lambda=0)
+        base = 1_700_000_000_000
+        decoys = [
+            # Near the query vector, just outside the box on x, same time.
+            WorldState(
+                x=0.56 + 0.0001 * i, y=0.5, z=0.5, timestamp_ms=base + i,
+                vector=[1.0, 0.001 * i], scene_id="decoy",
+            )
+            for i in range(200)
+        ]  # fmt: skip
+        inside = [
+            # Inside the box, but less similar to the query than every decoy.
+            WorldState(
+                x=0.5, y=0.5, z=0.5, timestamp_ms=base + 300 + i,
+                vector=[0.2, 1.0 + 0.01 * i], scene_id="inside",
+            )
+            for i in range(10)
+        ]  # fmt: skip
+        client.insert_batch(decoys + inside)
+        bounds = {
+            "x_min": 0.45, "x_max": 0.55, "y_min": 0.45, "y_max": 0.55,
+            "z_min": 0.45, "z_max": 0.55,
+        }  # fmt: skip
+        got = client.query(
+            [1.0, 0.0], spatial_bounds=bounds, time_window_ms=(base, base + 1000), limit=10
+        )
+        assert len(got) == 10
+        assert all(r.scene_id == "inside" for r in got)

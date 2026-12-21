@@ -178,6 +178,7 @@ class MemoryStore:
 
         candidates = list(col.points.values())
         if payload_filter:
+            payload_filter = _compile_filter(payload_filter)
             candidates = [p for p in candidates if _matches(p.payload, payload_filter)]
 
         if not candidates:
@@ -216,6 +217,7 @@ class MemoryStore:
 
         candidates = list(col.points.values())
         if payload_filter:
+            payload_filter = _compile_filter(payload_filter)
             candidates = [p for p in candidates if _matches(p.payload, payload_filter)]
         candidates.sort(key=lambda p: p.payload.get(order_by, 0))
         return [_point_to_dict(p) for p in candidates[:limit]]
@@ -286,6 +288,25 @@ def _batch_score(distance: str, query_vector: list[float], candidates: list[_Poi
 # ------------------------------------------------------------------
 # Filter matching
 # ------------------------------------------------------------------
+
+
+def _compile_filter(filters: dict) -> dict:
+    """Return a copy of ``filters`` whose ``any`` lists are sets.
+
+    A spatial query can carry tens of thousands of Hilbert bucket ids in one
+    ``any`` condition.  Testing membership in a list costs O(len(list)) for
+    every stored point; a set costs O(1).  Results are identical.
+    """
+    compiled: dict = {}
+    for key, condition in filters.items():
+        if isinstance(condition, dict) and "any" in condition:
+            try:
+                compiled[key] = {**condition, "any": frozenset(condition["any"])}
+                continue
+            except TypeError:  # unhashable members: keep list semantics
+                pass
+        compiled[key] = condition
+    return compiled
 
 
 def _matches(payload: dict, filters: dict) -> bool:
