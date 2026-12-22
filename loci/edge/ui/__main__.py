@@ -76,7 +76,7 @@ def main() -> None:
     def start_nodes() -> None:
         for _ in range(100):  # wait for the server before the devices start calling it
             try:
-                urllib.request.urlopen(base + "/api/state", timeout=1)  # noqa: S310
+                urllib.request.urlopen(base + "/api/state", timeout=1)  # noqa: S310  # nosec B310 - fixed local http URL
                 break
             except OSError:
                 time.sleep(0.2)
