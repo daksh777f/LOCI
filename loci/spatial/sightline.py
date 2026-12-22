@@ -78,7 +78,8 @@ def box_points(center: np.ndarray, half: float, n: int = 5) -> np.ndarray:
     """n**3 sample points on a regular grid strictly inside a cube."""
     offsets = (np.arange(n) + 0.5) / n * 2 - 1
     g = np.stack(np.meshgrid(offsets, offsets, offsets, indexing="ij"), axis=-1).reshape(-1, 3)
-    return np.asarray(center, dtype=np.float64) + half * g
+    points: np.ndarray = np.asarray(center, dtype=np.float64) + half * g
+    return points
 
 
 class SightlineIndex:
@@ -158,7 +159,8 @@ class SightlineIndex:
         c = np.clip(np.nan_to_num(u) / self.camera.width * cols, 0, cols - 1).astype(np.int64)
         r = np.clip(np.nan_to_num(v) / self.camera.height * rows, 0, rows - 1).astype(np.int64)
         stored = depth[np.asarray(idx)[:, None], r, c] * _STEP_M
-        return inside & (stored > 0) & (z <= stored + self.tolerance_m)
+        seen: np.ndarray = inside & (stored > 0) & (z <= stored + self.tolerance_m)
+        return seen
 
     def coverage(
         self,
