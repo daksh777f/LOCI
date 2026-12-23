@@ -11,9 +11,10 @@ version = "0.4.0"
 description = "Spatial memory for Physical AI: a 4D (x, y, z, t) vector memory that lets robots, drones and world models remember what they saw, where and when, and detect what's new."
 readme = "README.md"
 license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 authors = [
-    { name = "daksh777f" },
+    { name = "Daksh Goel" },
 ]
 keywords = [
     "physical-ai",

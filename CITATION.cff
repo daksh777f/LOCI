@@ -9,7 +9,9 @@ abstract: >-
   retrieve what they perceived by similarity, place and time, reconstruct
   trajectories, and score how novel a predicted future is.
 authors:
-  - name: "daksh777f"
+  - family-names: "Goel"
+    given-names: "Daksh"
+    alias: "daksh777f"
 repository-code: "https://github.com/daksh777f/LOCI"
 url: "https://github.com/daksh777f/LOCI"
 license: Apache-2.0
