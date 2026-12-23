@@ -1,0 +1,832 @@
+{
+ "part": "test",
+ "detector": "dfine",
+ "places_detected": 928,
+ "far_from_annotation": 548,
+ "judged_by": "one pass by an AI model that looked at the pictures; not checked by a person",
+ "verdicts": {
+  "there": 9,
+  "annotated": 2,
+  "mirror": 2,
+  "other": 20,
+  "unclear": 15
+ },
+ "sampled": [
+  {
+   "id": 1,
+   "video": "47895732",
+   "visit": "482328",
+   "class": "sink",
+   "score": 0.568,
+   "frame": 89,
+   "time": 384569.53227721,
+   "metres_from_annotation": 2.39,
+   "box": [
+    491.6000061035156,
+    447.3999938964844,
+    601.2000122070312,
+    479.8999938964844
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 2,
+   "video": "47430468",
+   "visit": "471210",
+   "class": "sink",
+   "score": 0.502,
+   "frame": 66,
+   "time": 311487.94997892,
+   "metres_from_annotation": 0.93,
+   "box": [
+    68.5,
+    460.70001220703125,
+    158.89999389648438,
+    479.8999938964844
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 3,
+   "video": "47115543",
+   "visit": "470655",
+   "class": "chair",
+   "score": 0.621,
+   "frame": 37,
+   "time": 15640.12449371,
+   "metres_from_annotation": 0.98,
+   "box": [
+    475.0,
+    368.0,
+    514.5999755859375,
+    395.3999938964844
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 4,
+   "video": "42446519",
+   "visit": "422391",
+   "class": "bed",
+   "score": 0.597,
+   "frame": 67,
+   "time": 197518.37364271,
+   "metres_from_annotation": 1.32,
+   "box": [
+    0.20000000298023224,
+    112.0999984741211,
+    199.6999969482422,
+    479.70001220703125
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 5,
+   "video": "47331265",
+   "visit": "468267",
+   "class": "chair",
+   "score": 0.599,
+   "frame": 46,
+   "time": 90036.29094983,
+   "metres_from_annotation": 2.64,
+   "box": [
+    251.8000030517578,
+    0.20000000298023224,
+    639.7999877929688,
+    479.79998779296875
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 6,
+   "video": "47333918",
+   "visit": "467311",
+   "class": "stool",
+   "score": 0.621,
+   "frame": 111,
+   "time": 82511.96549396,
+   "metres_from_annotation": 5.72,
+   "box": [
+    589.5,
+    213.10000610351562,
+    605.2999877929688,
+    247.5
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 7,
+   "video": "47204563",
+   "visit": "471948",
+   "class": "stool",
+   "score": 0.595,
+   "frame": 68,
+   "time": 4067.43823821,
+   "metres_from_annotation": 1.59,
+   "box": [
+    0.30000001192092896,
+    301.20001220703125,
+    88.69999694824219,
+    479.79998779296875
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 8,
+   "video": "42897599",
+   "visit": "423477",
+   "class": "oven",
+   "score": 0.412,
+   "frame": 33,
+   "time": 476318.705116,
+   "metres_from_annotation": 0.8,
+   "box": [
+    550.2999877929688,
+    217.6999969482422,
+    594.5999755859375,
+    257.3999938964844
+   ],
+   "verdict": "annotated"
+  },
+  {
+   "id": 9,
+   "video": "47895357",
+   "visit": "472487",
+   "class": "chair",
+   "score": 0.575,
+   "frame": 80,
+   "time": 98587.33772412,
+   "metres_from_annotation": 2.08,
+   "box": [
+    318.8999938964844,
+    419.5,
+    355.79998779296875,
+    479.5
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 10,
+   "video": "45261581",
+   "visit": "468079",
+   "class": "cabinet_shelf",
+   "score": 0.508,
+   "frame": 80,
+   "time": 77556.507131,
+   "metres_from_annotation": 0.53,
+   "box": [
+    179.0,
+    0.20000000298023224,
+    505.70001220703125,
+    469.6000061035156
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 11,
+   "video": "47895552",
+   "visit": "482083",
+   "class": "cabinet_shelf",
+   "score": 0.715,
+   "frame": 1,
+   "time": 457686.55402854,
+   "metres_from_annotation": 0.85,
+   "box": [
+    269.3999938964844,
+    356.8999938964844,
+    384.0,
+    407.0
+   ],
+   "verdict": "there"
+  },
+  {
+   "id": 12,
+   "video": "47115529",
+   "visit": "470659",
+   "class": "cabinet_shelf",
+   "score": 0.544,
+   "frame": 7,
+   "time": 14420.88574862,
+   "metres_from_annotation": 0.67,
+   "box": [
+    320.6000061035156,
+    351.1000061035156,
+    420.5,
+    395.79998779296875
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 13,
+   "video": "42898849",
+   "visit": "434659",
+   "class": "tv_monitor",
+   "score": 0.454,
+   "frame": 54,
+   "time": 196472.92442342,
+   "metres_from_annotation": 11.66,
+   "box": [
+    77.80000305175781,
+    454.5,
+    99.4000015258789,
+    477.3999938964844
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 14,
+   "video": "48018741",
+   "visit": "483618",
+   "class": "washer",
+   "score": 0.574,
+   "frame": 49,
+   "time": 3413.31679329,
+   "metres_from_annotation": 2.46,
+   "box": [
+    0.30000001192092896,
+    108.0999984741211,
+    96.0999984741211,
+    258.0
+   ],
+   "verdict": "mirror"
+  },
+  {
+   "id": 15,
+   "video": "42446519",
+   "visit": "422391",
+   "class": "cabinet_shelf",
+   "score": 0.848,
+   "frame": 63,
+   "time": 197516.37446642,
+   "metres_from_annotation": 2.73,
+   "box": [
+    435.3999938964844,
+    57.0,
+    599.9000244140625,
+    292.5
+   ],
+   "verdict": "there"
+  },
+  {
+   "id": 16,
+   "video": "47333898",
+   "visit": "467314",
+   "class": "cabinet_shelf",
+   "score": 0.772,
+   "frame": 115,
+   "time": 81377.46980579,
+   "metres_from_annotation": 0.65,
+   "box": [
+    402.1000061035156,
+    317.5,
+    457.6000061035156,
+    390.79998779296875
+   ],
+   "verdict": "there"
+  },
+  {
+   "id": 17,
+   "video": "42899717",
+   "visit": "435343",
+   "class": "chair",
+   "score": 0.641,
+   "frame": 116,
+   "time": 796858.10546046,
+   "metres_from_annotation": 4.03,
+   "box": [
+    0.10000000149011612,
+    65.5,
+    34.70000076293945,
+    131.39999389648438
+   ],
+   "verdict": "there"
+  },
+  {
+   "id": 18,
+   "video": "47332890",
+   "visit": "469272",
+   "class": "bed",
+   "score": 0.684,
+   "frame": 34,
+   "time": 7614.36287771,
+   "metres_from_annotation": 2.4,
+   "box": [
+    192.6999969482422,
+    0.4000000059604645,
+    640.0,
+    343.79998779296875
+   ],
+   "verdict": "there"
+  },
+  {
+   "id": 19,
+   "video": "47332890",
+   "visit": "469272",
+   "class": "table",
+   "score": 0.4,
+   "frame": 10,
+   "time": 7602.36774783,
+   "metres_from_annotation": 3.39,
+   "box": [
+    0.4000000059604645,
+    0.10000000149011612,
+    639.4000244140625,
+    478.29998779296875
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 20,
+   "video": "47895357",
+   "visit": "472487",
+   "class": "cabinet_shelf",
+   "score": 0.493,
+   "frame": 76,
+   "time": 98585.33853338,
+   "metres_from_annotation": 1.18,
+   "box": [
+    216.10000610351562,
+    17.899999618530273,
+    640.2000122070312,
+    479.6000061035156
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 21,
+   "video": "42897599",
+   "visit": "423477",
+   "class": "chair",
+   "score": 0.789,
+   "frame": 100,
+   "time": 476352.20813133,
+   "metres_from_annotation": 2.91,
+   "box": [
+    492.79998779296875,
+    339.79998779296875,
+    639.7999877929688,
+    479.70001220703125
+   ],
+   "verdict": "there"
+  },
+  {
+   "id": 22,
+   "video": "47331265",
+   "visit": "468267",
+   "class": "chair",
+   "score": 0.663,
+   "frame": 104,
+   "time": 90065.29588846,
+   "metres_from_annotation": 1.44,
+   "box": [
+    0.20000000298023224,
+    95.5999984741211,
+    48.599998474121094,
+    220.39999389648438
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 23,
+   "video": "47334238",
+   "visit": "470102",
+   "class": "cabinet_shelf",
+   "score": 0.636,
+   "frame": 24,
+   "time": 109290.18234671,
+   "metres_from_annotation": 2.77,
+   "box": [
+    411.6000061035156,
+    432.1000061035156,
+    480.20001220703125,
+    469.1000061035156
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 24,
+   "video": "47334096",
+   "visit": "469786",
+   "class": "stool",
+   "score": 0.546,
+   "frame": 52,
+   "time": 91981.42526338,
+   "metres_from_annotation": 4.48,
+   "box": [
+    544.0,
+    437.6000061035156,
+    606.7999877929688,
+    477.6000061035156
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 25,
+   "video": "42898849",
+   "visit": "434659",
+   "class": "chair",
+   "score": 0.41,
+   "frame": 7,
+   "time": 196449.41705704,
+   "metres_from_annotation": 3.25,
+   "box": [
+    33.79999923706055,
+    186.60000610351562,
+    60.900001525878906,
+    238.6999969482422
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 26,
+   "video": "42898849",
+   "visit": "434659",
+   "class": "cabinet_shelf",
+   "score": 0.535,
+   "frame": 10,
+   "time": 196450.91646404,
+   "metres_from_annotation": 0.81,
+   "box": [
+    46.400001525878906,
+    397.70001220703125,
+    639.4000244140625,
+    479.79998779296875
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 27,
+   "video": "47334372",
+   "visit": "468137",
+   "class": "cabinet_shelf",
+   "score": 0.54,
+   "frame": 109,
+   "time": 63141.49080921,
+   "metres_from_annotation": 1.23,
+   "box": [
+    280.29998779296875,
+    0.10000000149011612,
+    369.29998779296875,
+    202.89999389648438
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 28,
+   "video": "42897599",
+   "visit": "423477",
+   "class": "table",
+   "score": 0.41,
+   "frame": 110,
+   "time": 476357.20609392,
+   "metres_from_annotation": 2.16,
+   "box": [
+    494.8999938964844,
+    -0.0,
+    639.5999755859375,
+    153.8000030517578
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 29,
+   "video": "47115543",
+   "visit": "470655",
+   "class": "chair",
+   "score": 0.591,
+   "frame": 101,
+   "time": 15672.1118455,
+   "metres_from_annotation": 0.69,
+   "box": [
+    324.20001220703125,
+    0.30000001192092896,
+    639.7999877929688,
+    347.1000061035156
+   ],
+   "verdict": "annotated"
+  },
+  {
+   "id": 30,
+   "video": "42899688",
+   "visit": "435371",
+   "class": "cabinet_shelf",
+   "score": 0.642,
+   "frame": 15,
+   "time": 789320.00452508,
+   "metres_from_annotation": 3.18,
+   "box": [
+    540.2999877929688,
+    0.4000000059604645,
+    639.7000122070312,
+    478.5
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 31,
+   "video": "48018560",
+   "visit": "483621",
+   "class": "cabinet_shelf",
+   "score": 0.487,
+   "frame": 84,
+   "time": 3436.74472504,
+   "metres_from_annotation": 2.99,
+   "box": [
+    39.599998474121094,
+    155.1999969482422,
+    127.0,
+    222.5
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 32,
+   "video": "41254386",
+   "visit": "382858",
+   "class": "sink",
+   "score": 0.59,
+   "frame": 116,
+   "time": 95096.7670905,
+   "metres_from_annotation": 1.8,
+   "box": [
+    539.7999877929688,
+    150.8000030517578,
+    639.7999877929688,
+    468.8999938964844
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 33,
+   "video": "47895534",
+   "visit": "482085",
+   "class": "cabinet_shelf",
+   "score": 0.934,
+   "frame": 71,
+   "time": 455594.73421154,
+   "metres_from_annotation": 3.06,
+   "box": [
+    202.60000610351562,
+    333.8999938964844,
+    608.2999877929688,
+    479.8999938964844
+   ],
+   "verdict": "there"
+  },
+  {
+   "id": 34,
+   "video": "42899717",
+   "visit": "435343",
+   "class": "table",
+   "score": 0.931,
+   "frame": 32,
+   "time": 796816.10613096,
+   "metres_from_annotation": 2.18,
+   "box": [
+    154.8000030517578,
+    61.0,
+    516.4000244140625,
+    336.3999938964844
+   ],
+   "verdict": "there"
+  },
+  {
+   "id": 35,
+   "video": "42898849",
+   "visit": "434659",
+   "class": "cabinet_shelf",
+   "score": 0.412,
+   "frame": 47,
+   "time": 196469.42580733,
+   "metres_from_annotation": 1.26,
+   "box": [
+    361.3999938964844,
+    309.1000061035156,
+    432.20001220703125,
+    330.20001220703125
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 36,
+   "video": "47430468",
+   "visit": "471210",
+   "class": "stool",
+   "score": 0.547,
+   "frame": 111,
+   "time": 311510.44082075,
+   "metres_from_annotation": 2.32,
+   "box": [
+    596.5,
+    229.60000610351562,
+    639.9000244140625,
+    323.20001220703125
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 37,
+   "video": "47331963",
+   "visit": "470831",
+   "class": "oven",
+   "score": 0.443,
+   "frame": 81,
+   "time": 167650.24301104,
+   "metres_from_annotation": 0.69,
+   "box": [
+    195.3000030517578,
+    26.299999237060547,
+    480.20001220703125,
+    217.39999389648438
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 38,
+   "video": "42446519",
+   "visit": "422391",
+   "class": "chair",
+   "score": 0.414,
+   "frame": 108,
+   "time": 197538.88185925,
+   "metres_from_annotation": 1.72,
+   "box": [
+    3.5999999046325684,
+    404.20001220703125,
+    93.69999694824219,
+    479.8999938964844
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 39,
+   "video": "47115529",
+   "visit": "470659",
+   "class": "cabinet_shelf",
+   "score": 0.518,
+   "frame": 12,
+   "time": 14423.38476021,
+   "metres_from_annotation": 3.5,
+   "box": [
+    155.10000610351562,
+    415.0,
+    607.4000244140625,
+    479.8999938964844
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 40,
+   "video": "47331265",
+   "visit": "468267",
+   "class": "chair",
+   "score": 0.418,
+   "frame": 83,
+   "time": 90054.80013396,
+   "metres_from_annotation": 6.54,
+   "box": [
+    144.5,
+    280.29998779296875,
+    174.10000610351562,
+    332.3999938964844
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 41,
+   "video": "42898849",
+   "visit": "434659",
+   "class": "table",
+   "score": 0.67,
+   "frame": 119,
+   "time": 196505.42823163,
+   "metres_from_annotation": 1.76,
+   "box": [
+    122.80000305175781,
+    336.20001220703125,
+    221.39999389648438,
+    480.0
+   ],
+   "verdict": "there"
+  },
+  {
+   "id": 42,
+   "video": "48018960",
+   "visit": "483964",
+   "class": "toilet",
+   "score": 0.648,
+   "frame": 42,
+   "time": 556560.75313313,
+   "metres_from_annotation": 0.8,
+   "box": [
+    104.9000015258789,
+    0.10000000149011612,
+    639.5,
+    190.0
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 43,
+   "video": "47334238",
+   "visit": "470102",
+   "class": "cabinet_shelf",
+   "score": 0.841,
+   "frame": 97,
+   "time": 109326.68430321,
+   "metres_from_annotation": 1.58,
+   "box": [
+    229.1999969482422,
+    0.10000000149011612,
+    640.2000122070312,
+    220.6999969482422
+   ],
+   "verdict": "mirror"
+  },
+  {
+   "id": 44,
+   "video": "47895534",
+   "visit": "482085",
+   "class": "table",
+   "score": 0.503,
+   "frame": 75,
+   "time": 455596.73340196,
+   "metres_from_annotation": 2.04,
+   "box": [
+    349.70001220703125,
+    -0.30000001192092896,
+    640.0999755859375,
+    479.79998779296875
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 45,
+   "video": "47115543",
+   "visit": "470655",
+   "class": "cabinet_shelf",
+   "score": 0.504,
+   "frame": 87,
+   "time": 15665.11461233,
+   "metres_from_annotation": 1.63,
+   "box": [
+    211.89999389648438,
+    333.6000061035156,
+    639.2999877929688,
+    480.0
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 46,
+   "video": "47332890",
+   "visit": "469272",
+   "class": "table",
+   "score": 0.613,
+   "frame": 104,
+   "time": 7649.36532742,
+   "metres_from_annotation": 2.05,
+   "box": [
+    412.29998779296875,
+    390.8999938964844,
+    639.0999755859375,
+    479.8999938964844
+   ],
+   "verdict": "unclear"
+  },
+  {
+   "id": 47,
+   "video": "47334238",
+   "visit": "470102",
+   "class": "sofa",
+   "score": 0.589,
+   "frame": 64,
+   "time": 109310.17429192,
+   "metres_from_annotation": 2.49,
+   "box": [
+    258.3999938964844,
+    0.30000001192092896,
+    639.9000244140625,
+    163.89999389648438
+   ],
+   "verdict": "other"
+  },
+  {
+   "id": 48,
+   "video": "48018960",
+   "visit": "483964",
+   "class": "toilet",
+   "score": 0.52,
+   "frame": 14,
+   "time": 556546.74224558,
+   "metres_from_annotation": 0.8,
+   "box": [
+    2.0999999046325684,
+    182.89999389648438,
+    376.0,
+    411.0
+   ],
+   "verdict": "other"
+  }
+ ]
+}
