@@ -221,6 +221,10 @@ curve, followed by an exact payload post-filter as the authoritative geometric
 check, so there are no false negatives at box boundaries. With
 `adaptive=True`, dense regions are promoted to finer resolutions at query time.
 
+**Measured on Qdrant Edge, this bucketing gave no speed benefit** over plain range filters, at the
+same recall ([docs/FILTER_STRATEGIES.md](docs/FILTER_STRATEGIES.md)). The Edge store therefore
+filters boxes with ranges only. The server clients and `LocalLociClient` still use the buckets.
+
 ```
          Naive Qdrant               LOCI
     ┌──────────────────┐     ┌──────────────────┐
