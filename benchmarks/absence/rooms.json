@@ -1,0 +1,563 @@
+{
+ "seed": 20261223,
+ "development": [
+  {
+   "visit": "422354",
+   "video": "42897634",
+   "fold": "Training"
+  },
+  {
+   "visit": "470046",
+   "video": "47115300",
+   "fold": "Training"
+  },
+  {
+   "visit": "422006",
+   "video": "42446036",
+   "fold": "Training"
+  },
+  {
+   "visit": "468650",
+   "video": "45662956",
+   "fold": "Training"
+  },
+  {
+   "visit": "426265",
+   "video": "42898162",
+   "fold": "Training"
+  },
+  {
+   "visit": "469825",
+   "video": "47334069",
+   "fold": "Training"
+  },
+  {
+   "visit": "483102",
+   "video": "48018191",
+   "fold": "Training"
+  },
+  {
+   "visit": "382832",
+   "video": "41126754",
+   "fold": "Training"
+  },
+  {
+   "visit": "421657",
+   "video": "42445642",
+   "fold": "Training"
+  },
+  {
+   "visit": "471382",
+   "video": "47429816",
+   "fold": "Training"
+  },
+  {
+   "visit": "471306",
+   "video": "47204420",
+   "fold": "Training"
+  },
+  {
+   "visit": "416407",
+   "video": "41418162",
+   "fold": "Training"
+  }
+ ],
+ "calibration": [
+  {
+   "visit": "435385",
+   "video": "42899471",
+   "fold": "Validation"
+  },
+  {
+   "visit": "482084",
+   "video": "47895549",
+   "fold": "Validation"
+  },
+  {
+   "visit": "466801",
+   "video": "45261150",
+   "fold": "Validation"
+  },
+  {
+   "visit": "483953",
+   "video": "48458481",
+   "fold": "Validation"
+  },
+  {
+   "visit": "466803",
+   "video": "45261133",
+   "fold": "Validation"
+  },
+  {
+   "visit": "470806",
+   "video": "47332004",
+   "fold": "Validation"
+  },
+  {
+   "visit": "472297",
+   "video": "47895350",
+   "fold": "Validation"
+  },
+  {
+   "visit": "482296",
+   "video": "47895782",
+   "fold": "Validation"
+  },
+  {
+   "visit": "426147",
+   "video": "42898570",
+   "fold": "Validation"
+  },
+  {
+   "visit": "382857",
+   "video": "41254262",
+   "fold": "Validation"
+  },
+  {
+   "visit": "382319",
+   "video": "41125763",
+   "fold": "Validation"
+  },
+  {
+   "visit": "469266",
+   "video": "47332899",
+   "fold": "Validation"
+  },
+  {
+   "visit": "483632",
+   "video": "48018732",
+   "fold": "Validation"
+  },
+  {
+   "visit": "460410",
+   "video": "44358582",
+   "fold": "Validation"
+  },
+  {
+   "visit": "469017",
+   "video": "45663099",
+   "fold": "Validation"
+  },
+  {
+   "visit": "435735",
+   "video": "42899726",
+   "fold": "Validation"
+  },
+  {
+   "visit": "470098",
+   "video": "47334256",
+   "fold": "Validation"
+  },
+  {
+   "visit": "471952",
+   "video": "47204552",
+   "fold": "Validation"
+  },
+  {
+   "visit": "422018",
+   "video": "42446156",
+   "fold": "Validation"
+  },
+  {
+   "visit": "435377",
+   "video": "42899680",
+   "fold": "Validation"
+  },
+  {
+   "visit": "421380",
+   "video": "42445022",
+   "fold": "Validation"
+  },
+  {
+   "visit": "381893",
+   "video": "41159503",
+   "fold": "Validation"
+  },
+  {
+   "visit": "470537",
+   "video": "47430003",
+   "fold": "Validation"
+  },
+  {
+   "visit": "435374",
+   "video": "42899613",
+   "fold": "Validation"
+  },
+  {
+   "visit": "421383",
+   "video": "42444966",
+   "fold": "Validation"
+  },
+  {
+   "visit": "471198",
+   "video": "47430483",
+   "fold": "Validation"
+  },
+  {
+   "visit": "382320",
+   "video": "41125718",
+   "fold": "Validation"
+  },
+  {
+   "visit": "466628",
+   "video": "45261129",
+   "fold": "Validation"
+  },
+  {
+   "visit": "422008",
+   "video": "42446116",
+   "fold": "Validation"
+  },
+  {
+   "visit": "466193",
+   "video": "45260854",
+   "fold": "Validation"
+  }
+ ],
+ "test": [
+  {
+   "visit": "469272",
+   "video": "47332890",
+   "fold": "Validation"
+  },
+  {
+   "visit": "421378",
+   "video": "42445031",
+   "fold": "Validation"
+  },
+  {
+   "visit": "470655",
+   "video": "47115543",
+   "fold": "Validation"
+  },
+  {
+   "visit": "483971",
+   "video": "48458465",
+   "fold": "Validation"
+  },
+  {
+   "visit": "468267",
+   "video": "47331265",
+   "fold": "Validation"
+  },
+  {
+   "visit": "482328",
+   "video": "47895732",
+   "fold": "Validation"
+  },
+  {
+   "visit": "382858",
+   "video": "41254386",
+   "fold": "Validation"
+  },
+  {
+   "visit": "483621",
+   "video": "48018560",
+   "fold": "Validation"
+  },
+  {
+   "visit": "423477",
+   "video": "42897599",
+   "fold": "Validation"
+  },
+  {
+   "visit": "422803",
+   "video": "42897552",
+   "fold": "Validation"
+  },
+  {
+   "visit": "470102",
+   "video": "47334238",
+   "fold": "Validation"
+  },
+  {
+   "visit": "482085",
+   "video": "47895534",
+   "fold": "Validation"
+  },
+  {
+   "visit": "382854",
+   "video": "41254412",
+   "fold": "Validation"
+  },
+  {
+   "visit": "422391",
+   "video": "42446519",
+   "fold": "Validation"
+  },
+  {
+   "visit": "421845",
+   "video": "42444953",
+   "fold": "Validation"
+  },
+  {
+   "visit": "468137",
+   "video": "47334372",
+   "fold": "Validation"
+  },
+  {
+   "visit": "434650",
+   "video": "42898816",
+   "fold": "Validation"
+  },
+  {
+   "visit": "470550",
+   "video": "47429971",
+   "fold": "Validation"
+  },
+  {
+   "visit": "434659",
+   "video": "42898849",
+   "fold": "Validation"
+  },
+  {
+   "visit": "434646",
+   "video": "42898869",
+   "fold": "Validation"
+  },
+  {
+   "visit": "468079",
+   "video": "45261581",
+   "fold": "Validation"
+  },
+  {
+   "visit": "483618",
+   "video": "48018741",
+   "fold": "Validation"
+  },
+  {
+   "visit": "468141",
+   "video": "47334360",
+   "fold": "Validation"
+  },
+  {
+   "visit": "468712",
+   "video": "45662975",
+   "fold": "Validation"
+  },
+  {
+   "visit": "467314",
+   "video": "47333898",
+   "fold": "Validation"
+  },
+  {
+   "visit": "467311",
+   "video": "47333918",
+   "fold": "Validation"
+  },
+  {
+   "visit": "469786",
+   "video": "47334096",
+   "fold": "Validation"
+  },
+  {
+   "visit": "422851",
+   "video": "42897501",
+   "fold": "Validation"
+  },
+  {
+   "visit": "435343",
+   "video": "42899717",
+   "fold": "Validation"
+  },
+  {
+   "visit": "381658",
+   "video": "41069021",
+   "fold": "Validation"
+  },
+  {
+   "visit": "483964",
+   "video": "48018960",
+   "fold": "Validation"
+  },
+  {
+   "visit": "470831",
+   "video": "47331963",
+   "fold": "Validation"
+  },
+  {
+   "visit": "472487",
+   "video": "47895357",
+   "fold": "Validation"
+  },
+  {
+   "visit": "483951",
+   "video": "48458430",
+   "fold": "Validation"
+  },
+  {
+   "visit": "471948",
+   "video": "47204563",
+   "fold": "Validation"
+  },
+  {
+   "visit": "482083",
+   "video": "47895552",
+   "fold": "Validation"
+  },
+  {
+   "visit": "422382",
+   "video": "42446536",
+   "fold": "Validation"
+  },
+  {
+   "visit": "471210",
+   "video": "47430468",
+   "fold": "Validation"
+  },
+  {
+   "visit": "435371",
+   "video": "42899688",
+   "fold": "Validation"
+  },
+  {
+   "visit": "470659",
+   "video": "47115529",
+   "fold": "Validation"
+  }
+ ],
+ "reserve": [
+  {
+   "visit": "470362",
+   "video": "47331064",
+   "fold": "Validation"
+  },
+  {
+   "visit": "460409",
+   "video": "44358536",
+   "fold": "Validation"
+  },
+  {
+   "visit": "470541",
+   "video": "47430001",
+   "fold": "Validation"
+  },
+  {
+   "visit": "467172",
+   "video": "47333457",
+   "fold": "Validation"
+  },
+  {
+   "visit": "470821",
+   "video": "47331972",
+   "fold": "Validation"
+  },
+  {
+   "visit": "422015",
+   "video": "42446038",
+   "fold": "Validation"
+  },
+  {
+   "visit": "466183",
+   "video": "45260925",
+   "fold": "Validation"
+  },
+  {
+   "visit": "422034",
+   "video": "42446114",
+   "fold": "Validation"
+  },
+  {
+   "visit": "482324",
+   "video": "47895739",
+   "fold": "Validation"
+  },
+  {
+   "visit": "471425",
+   "video": "47429922",
+   "fold": "Validation"
+  }
+ ],
+ "development_extra": [
+  {
+   "visit": "481501",
+   "video": "47334728",
+   "fold": "Training"
+  },
+  {
+   "visit": "423322",
+   "video": "42897979",
+   "fold": "Training"
+  },
+  {
+   "visit": "472633",
+   "video": "47332587",
+   "fold": "Training"
+  },
+  {
+   "visit": "470872",
+   "video": "47430092",
+   "fold": "Training"
+  },
+  {
+   "visit": "469410",
+   "video": "47333213",
+   "fold": "Training"
+  },
+  {
+   "visit": "468153",
+   "video": "47334308",
+   "fold": "Training"
+  },
+  {
+   "visit": "422569",
+   "video": "42445918",
+   "fold": "Training"
+  },
+  {
+   "visit": "468477",
+   "video": "45261675",
+   "fold": "Training"
+  },
+  {
+   "visit": "455343",
+   "video": "44358397",
+   "fold": "Training"
+  },
+  {
+   "visit": "435653",
+   "video": "42899887",
+   "fold": "Training"
+  },
+  {
+   "visit": "470891",
+   "video": "47331928",
+   "fold": "Training"
+  },
+  {
+   "visit": "382639",
+   "video": "41126417",
+   "fold": "Training"
+  },
+  {
+   "visit": "466440",
+   "video": "45260877",
+   "fold": "Training"
+  },
+  {
+   "visit": "482625",
+   "video": "47895860",
+   "fold": "Training"
+  },
+  {
+   "visit": "469800",
+   "video": "47115222",
+   "fold": "Training"
+  },
+  {
+   "visit": "381736",
+   "video": "41069115",
+   "fold": "Training"
+  },
+  {
+   "visit": "467341",
+   "video": "47333888",
+   "fold": "Training"
+  },
+  {
+   "visit": "426131",
+   "video": "42898712",
+   "fold": "Training"
+  }
+ ]
+}
