@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """On-device memory: a Qdrant Edge shard with dense + BM25 vectors.
 
 Each memory carries LOCI's Hilbert bucket fields (integer payload indexes) so

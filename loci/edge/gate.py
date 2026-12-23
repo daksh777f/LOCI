@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Abstain / escalate gate: answer locally, ask the cloud, or refuse.
 
 Every answer carries a confidence built from named, inspectable components:

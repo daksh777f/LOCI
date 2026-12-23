@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Opt-in vector quantization on the Edge store (correctness, not the size/recall trade-off).
 
 What quantization buys or costs at scale is measured by ``benchmarks/edge_quantization.py``;

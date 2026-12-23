@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Mission-control UI: HTTP API over the simulated two-robot fleet."""
 
 from __future__ import annotations

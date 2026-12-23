@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Qdrant Edge layer for LOCI: offline-first memory that syncs to a cloud store.
 
 P0 vertical slice: :class:`EdgeMemoryStore` (on-device Qdrant Edge shard),

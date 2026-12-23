@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Edge devices as real OS processes: outage, kill -9 mid-outage, restart, backlog delivered.
 
 Starts mission control (the cloud) and one edge node as separate processes talking HTTP.

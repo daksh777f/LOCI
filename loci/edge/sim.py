@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """A two-robot warehouse fleet for the demo UI.
 
 SYNTHETIC: the robot's "camera" is simulated (landmark text + a little noise

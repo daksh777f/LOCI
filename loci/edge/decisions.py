@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Explainable decision records: why each observation stayed local, synced, or merged."""
 
 from __future__ import annotations

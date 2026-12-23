@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Sightline memory: seen, occluded and never-looked must stay distinguishable."""
 
 from __future__ import annotations

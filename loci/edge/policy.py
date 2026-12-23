@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Surprise-driven sync policy.
 
 An observation is judged against everything the device already knows: its own

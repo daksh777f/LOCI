@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """An edge device as its own OS process: ``python -m loci.edge.node --name robot-c``.
 
 Each node owns a data directory with its Qdrant Edge shards (writable + fleet mirror), its

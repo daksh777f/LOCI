@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 # ruff: noqa: E501  (long lines are Markdown rows in the report renderer)
 """Sightline memory on real robot data (docs/SIGHTLINE_PREREGISTRATION.md).
 

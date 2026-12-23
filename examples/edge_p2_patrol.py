@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """P2 demo: two patrol robots, a network split, and only surprise crossing the wire.
 
     pip install -e ".[edge]" && python examples/edge_p2_patrol.py

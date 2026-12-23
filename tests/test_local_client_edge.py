@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Run the whole LocalLociClient suite against the Qdrant Edge backend.
 
 Every ``LocalLociClient(...)`` built by ``tests/test_local_client.py`` gets an

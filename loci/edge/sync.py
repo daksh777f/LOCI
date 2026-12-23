@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Sync engine: surprise-driven push, summary lane, delta pull, and the sync-diff."""
 
 from __future__ import annotations

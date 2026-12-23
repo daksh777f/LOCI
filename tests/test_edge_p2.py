@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """P2: surprise-driven sync policy, decision records, summary lane, sync-diff, netsplit."""
 
 from __future__ import annotations

@@ -591,5 +591,10 @@ Apache 2.0, Copyright 2026 Daksh Goel. If you redistribute LOCI or something bui
 license asks you to keep its copyright notices and the attribution in [NOTICE](NOTICE). If you use it
 in research, please cite it as above.
 
+**Using LOCI in your project?** Keep `LICENSE`, `NOTICE` and the copyright lines at the top of the
+files, and show the credit where your users find your other third-party notices:
+
+> Includes LOCI by Daksh Goel (https://github.com/daksh777f/LOCI), Apache License 2.0.
+
 If you're building for the physical world, **⭐ star the repo** to follow
 along. It genuinely helps other robotics and world-model builders find LOCI.

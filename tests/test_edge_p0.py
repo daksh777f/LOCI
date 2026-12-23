@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """P0 vertical slice: Edge store -> durable outbox -> LocalCloud, across an outage."""
 
 from __future__ import annotations

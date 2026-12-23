@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """HTTP API + static page for the edge mission-control UI."""
 
 from __future__ import annotations

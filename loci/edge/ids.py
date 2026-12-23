@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Deterministic identifiers and hashes.
 
 The same observation always maps to the same point ID, so a retried or
