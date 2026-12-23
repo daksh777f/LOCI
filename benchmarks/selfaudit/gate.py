@@ -71,6 +71,19 @@ def found(t: dict, when: np.ndarray | None = None) -> np.ndarray:
     return np.bincount(t["obj"], y, len(t["visit"])) > 0
 
 
+def two_halves(t: dict, w: np.ndarray) -> float:
+    """Share missed in one half of the recording, among objects that the other half found.
+
+    Only objects in view in both halves count: one that never came into view was not missed.
+    """
+    missed = seen = 0.0
+    for here, there in ((t["late"], ~t["late"]), (~t["late"], t["late"])):
+        ask = found(t, there) & (np.bincount(t["obj"], here, len(w)) > 0)
+        missed += w[ask & ~found(t, here)].sum()
+        seen += w[ask].sum()
+    return missed / seen
+
+
 def resample(part: str, seed: int | None) -> dict[str, float]:
     """Weight of every visit: 1, or how often it was drawn with replacement."""
     names = np.unique(annotated(part)[DETECTORS[0]]["visit"])
@@ -87,13 +100,11 @@ def job(a: tuple) -> dict:
     by_visit = resample(part, seed)
     w = np.array([by_visit[v] for v in me["visit"]])
     mine, theirs = found(me), found(other)
-    early, late = found(me, ~me["late"]), found(me, me["late"])
-    halves = w[late & ~early].sum() + w[early & ~late].sum()
     out = {
         "objects": w.sum(),
         "truth": w[~mine].sum() / w.sum(),
         "second_detector": w[theirs & ~mine].sum() / w[theirs].sum(),
-        "two_halves": halves / (w[late].sum() + w[early].sum()),
+        "two_halves": two_halves(me, w),
     }
     fits = {}
     for tail, nodes in (("", FINE if seed is None else QUICK), ("_independent", ONE)):

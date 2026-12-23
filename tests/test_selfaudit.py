@@ -10,6 +10,7 @@ import pytest
 pytest.importorskip("numba", reason="needs numba")
 pytest.importorskip("scipy", reason="needs scipy")
 
+from benchmarks.selfaudit.gate import two_halves  # noqa: E402
 from benchmarks.selfaudit.model import Data, fit, share_never  # noqa: E402
 
 
@@ -53,3 +54,13 @@ def test_the_correction_works_when_the_model_is_true_and_the_sample_is_large() -
         got[corrected] = share_never(d.never(fit(d, corrected)[0]), np.ones(d.n))
     assert got[False] < 0.8 * truth  # survivors only
     assert got[True] == pytest.approx(truth, abs=0.05)
+
+
+def test_an_object_that_was_out_of_view_in_one_half_was_not_missed_there() -> None:
+    t = {
+        "obj": np.array([0, 0, 1, 1, 2]),
+        "late": np.array([False, True, False, True, False]),
+        "y": np.array([True, True, True, False, True]),  # object 2 never appears in the late half
+        "visit": np.array(["a", "a", "a"]),
+    }
+    assert two_halves(t, np.ones(3)) == pytest.approx(1 / 3)  # asked 3 times, object 1 missed late
