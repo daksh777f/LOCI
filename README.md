@@ -540,7 +540,7 @@ repository"** button uses [CITATION.cff](CITATION.cff)):
 ```bibtex
 @software{loci2026,
   title  = {LOCI: Spatial Memory for Physical AI},
-  author = {daksh777f},
+  author = {Goel, Daksh},
   year   = {2026},
   url    = {https://github.com/daksh777f/LOCI}
 }
@@ -548,7 +548,9 @@ repository"** button uses [CITATION.cff](CITATION.cff)):
 
 ## License
 
-Apache 2.0.
+Apache 2.0, Copyright 2026 Daksh Goel. If you redistribute LOCI or something built from it, the
+license asks you to keep its copyright notices and the attribution in [NOTICE](NOTICE). If you use it
+in research, please cite it as above.
 
 If you're building for the physical world, **⭐ star the repo** to follow
 along. It genuinely helps other robotics and world-model builders find LOCI.
