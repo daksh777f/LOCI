@@ -10,7 +10,7 @@
   "below_threshold": 59,
   "never": 0,
   "predicted_missed": 0.0064,
-  "missed_under_any_reading": 0.0303,
+  "no_confident_box_touches": 0.0303,
   "observed_over_predicted_ci": [
    2.6965,
    7.5023
@@ -129,7 +129,7 @@
   "below_threshold": 65,
   "never": 1,
   "predicted_missed": 0.0104,
-  "missed_under_any_reading": 0.0567,
+  "no_confident_box_touches": 0.0567,
   "observed_over_predicted_ci": [
    2.7142,
    8.9736

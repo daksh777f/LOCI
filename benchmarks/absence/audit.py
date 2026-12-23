@@ -12,13 +12,14 @@ The verdicts, fixed before any test picture was looked at:
 * annotated: the object in the box is one of the annotated ones (drawn in blue), so its estimated
   position is off and the annotations are complete.
 
-So only "there" is a gap in the annotations.
+So only "there" is a gap in the annotations. Only boxes of the detected class are drawn: the
+object may still be annotated as another class.
 
     python -m benchmarks.absence.audit <part> <number of places>
 
 Writes contact sheets to benchmarks/data/absence/audit/ (dataset images are not committed) and the
-list of places to benchmarks/results/absence_audit.json. The verdicts in there were filled in by hand:
-running this again on the test rooms would erase them, so it stops when that file exists.
+list of places to benchmarks/results/absence_audit.json. The verdicts were filled in
+afterwards: running this again on the test rooms would erase them, so it stops if that file exists.
 """
 
 from __future__ import annotations

@@ -13,8 +13,8 @@ class lies near its position. That can happen in four ways:
 * never: the detector reported nothing of the class there, down to the lowest stored score.
 
 "Covers" means that the object's centre projects into the detected box and that the two boxes
-overlap by at least 0.2 (intersection over union) in the image. The last two kinds are misses under
-any reading.
+overlap by at least 0.2 (intersection over union) in the image. In the last two kinds no confident
+box of the class touches the object. The detector may still have named it as a similar class.
 
 A second question: is the fault in the chance per frame or in multiplying the frames? For the same
 cases, "per_frame" compares the predicted share of frames with a detection with the observed one.
@@ -107,7 +107,7 @@ def room(video: str, model: dict, det: str) -> list[tuple[str, str, float, int, 
 
 
 def summary(rooms: list[list[tuple]]) -> dict:
-    """Counts, and misses under any reading against the prediction (interval over rooms)."""
+    """Counts, and the misses of the last two kinds against the prediction (interval over rooms)."""
     rows = [x for r in rooms for x in r]
     n = {k: sum(x[1] == k for x in rows) for k in KINDS}
     sums = np.array([[sum(x[2] for x in r), sum(x[1] in KINDS[-2:] for x in r)] for r in rooms])
@@ -119,7 +119,7 @@ def summary(rooms: list[list[tuple]]) -> dict:
         "cases": len(rows),
         **n,
         "predicted_missed": round(float(sums[:, 0].sum()) / len(rows), 4),
-        "missed_under_any_reading": round(float(sums[:, 1].sum()) / len(rows), 4),
+        "no_confident_box_touches": round(float(sums[:, 1].sum()) / len(rows), 4),
         "observed_over_predicted_ci": [round(float(v), 4) for v in ratio],
         "per_frame": {
             "frames": frames,
