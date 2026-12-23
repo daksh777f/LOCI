@@ -84,6 +84,38 @@ The rest of this README covers the underlying LOCI spatiotemporal memory engine.
 
 ---
 
+## When may a memory say "it was not there"?
+
+A memory that detected no chair may have seen an empty corner, may never have looked there, or may have
+missed the chair. We tested on 40 real room scans (ARKitScenes, recorded by hand, not by a robot) with
+two object detectors. The plan was [registered](docs/ABSENCE_PREREGISTRATION.md) before the test rooms
+were downloaded, and the test ran once.
+
+![Predicted and observed misses](benchmarks/results/absence_misses.svg)
+
+* **Many looks do not multiply.** Where multiplying the misses per frame says that D-FINE overlooks 0.6 %
+  of the objects, it overlooks 7.6 %.
+* **How much was seen decides.** "Not detected, so No" is wrong in 40.8 % of the cases when D-FINE saw 5
+  to 25 % of the place, and in 0.9 % when it saw at least 75 % (computed after the registered test).
+* **Our own rule is not measurably better than a published idea** (ECROM's evidence term) that also knows
+  how common each class is, so the library uses that one.
+
+`loci.spatial.absence` answers *yes*, *no* or *cannot say*, with a threshold that keeps wrong Nos below a
+target on average over rooms. The average does not protect each class: all results and limits are in
+[docs/ABSENCE_RESULTS.md](docs/ABSENCE_RESULTS.md).
+
+```python
+from loci.spatial.absence import AbsenceRule, LowScoreEvidence, choose_threshold
+
+# Labelled places: class, best detector score there, share seen, was it there, floor area in m2
+evidence = LowScoreEvidence.fit(label, top_score, seen, present, area)
+# Other labelled rooms, not the ones above
+s = evidence(label2, top_score2, seen2, area2)
+rule = AbsenceRule(evidence, choose_threshold(s, present2, room2, target=0.1), detection=0.4)
+
+rule.answer("chair", top_score=0.05, seen_fraction=0.8, area_m2=1.0)  # Answer.NO or CANNOT_SAY
+```
+
 ## Why LOCI?
 
 Physical AI runs on memory. A robot that forgets where it saw the pallet, a
