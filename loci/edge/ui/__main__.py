@@ -71,7 +71,7 @@ def main() -> None:
             "WARNING: listening beyond localhost without LOCI_CLOUD_TOKEN: the cloud API is open."
         )
     base = f"http://127.0.0.1:{args.port}"
-    print(f"LOCI Edge Mission Control on http://{args.host}:{args.port}  (synthetic demo data)")
+    print(f"Vestige Edge Mission Control on http://{args.host}:{args.port}  (synthetic demo data)")
 
     procs: list[subprocess.Popen] = []
 

@@ -1,4 +1,4 @@
-"""Warehouse robot simulation with LOCI episodic memory."""
+"""Warehouse robot simulation with Vestige episodic memory."""
 
 from __future__ import annotations
 
@@ -104,7 +104,7 @@ def generate_patrol_route() -> list[tuple[int, int]]:
 
 @dataclass
 class Simulation:
-    """Manages the warehouse, robot, and LOCI memory."""
+    """Manages the warehouse, robot, and Vestige memory."""
 
     client: LocalLociClient = field(init=False)
     warehouse: list[WarehouseObject] = field(init=False)
@@ -284,18 +284,18 @@ class Simulation:
         if self.running:
             if predict_remaining > 0:
                 summary = (
-                    f"{route_sentence} LOCI is still building memory and needs "
+                    f"{route_sentence} Vestige is still building memory and needs "
                     f"{predict_remaining} more observations before prediction."
                 )
             else:
                 summary = (
-                    f"{route_sentence} LOCI is ready to search past experiences "
+                    f"{route_sentence} Vestige is ready to search past experiences "
                     f"and explain what should happen next."
                 )
         else:
             if predict_ready:
                 summary = (
-                    f"{paused_sentence} LOCI already has enough memory to "
+                    f"{paused_sentence} Vestige already has enough memory to "
                     f"search, compare, and predict."
                 )
             else:
@@ -401,7 +401,7 @@ class Simulation:
         # Generate embedding
         embedding = generate_embedding(self.robot_x, self.robot_y, visible_keys)
 
-        # Insert into LOCI
+        # Insert into Vestige
         timestamp_ms = self.start_time_ms + self.elapsed_ms
         nx = self.robot_x / (GRID_W - 1)
         ny = self.robot_y / (GRID_H - 1)

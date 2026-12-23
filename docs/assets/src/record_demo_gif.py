@@ -44,7 +44,7 @@ CSS = """
 STEPS = [
     (
         "Step 1 / 3",
-        "A robot patrols and LOCI remembers what it saw, where, and when.",
+        "A robot patrols and Vestige remembers what it saw, where, and when.",
         "guide-build",
         14,
         2,

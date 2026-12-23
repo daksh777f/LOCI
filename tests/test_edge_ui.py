@@ -31,7 +31,7 @@ def post(c, path, **body):
 
 def test_index_serves_page(client):
     r = client.get("/")
-    assert r.status_code == 200 and "LOCI Edge" in r.text and "Sync diff" in r.text
+    assert r.status_code == 200 and "Vestige Edge" in r.text and "Sync diff" in r.text
 
 
 def test_state_lists_both_robots_online(client):

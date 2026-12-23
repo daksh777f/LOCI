@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "If you use LOCI in your research, please cite it as below."
+message: "If you use Vestige in your research, please cite it as below."
 type: software
-title: "LOCI: Spatial Memory for Physical AI"
+title: "Vestige: Spatial Memory for Physical AI"
 abstract: >-
-  LOCI is a 4D spatiotemporal vector memory for world models and embodied
+  Vestige is a 4D spatiotemporal vector memory for world models and embodied
   agents. Every memory carries an (x, y, z, t) address indexed with
   multi-resolution Hilbert bucketing, so robots, drones and world models can
   retrieve what they perceived by similarity, place and time, reconstruct

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/daksh777f/LOCI/main/docs/assets/loci-banner.png" alt="LOCI: spatial memory for Physical AI" width="100%">
+  <img src="https://raw.githubusercontent.com/daksh777f/LOCI/main/docs/assets/loci-banner.png" alt="Vestige: spatial memory for Physical AI" width="100%">
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
 
 ---
 
-## New: LOCI Edge, an offline-first memory and intelligence platform (Qdrant Edge)
+## New: Vestige Edge, an offline-first memory and intelligence platform (Qdrant Edge)
 
 > **A robot's memory is a place and a moment, so deciding what to send, what is a duplicate and
 > what is a conflict are geometric questions. Only surprise crosses the wire.**
@@ -80,7 +80,7 @@ Read the [platform guide](docs/EDGE_PLATFORM.md) (goal-by-goal mapping, Qdrant f
 data honesty, **known limitations**), the [demo script](docs/DEMO_SCRIPT.md), or watch the
 [2-minute recording](docs/assets/edge-demo.webm).
 
-The rest of this README covers the underlying LOCI spatiotemporal memory engine.
+The rest of this README covers the underlying Vestige spatiotemporal memory engine.
 
 ---
 
@@ -119,24 +119,24 @@ rule = AbsenceRule(evidence, choose_threshold(s, present2, room2, target=0.1), d
 rule.answer("chair", top_score=0.05, seen_fraction=0.8, area_m2=1.0)  # Answer.NO or CANNOT_SAY
 ```
 
-## Why LOCI?
+## Why Vestige?
 
 Physical AI runs on memory. A robot that forgets where it saw the pallet, a
 drone that can't tell what changed since yesterday's flight, a world model with
 no record of the futures it has already lived through: each of them needs to
 remember **what** it perceived, **where**, and **when**.
 
-Vector databases store the *what*. LOCI stores all three, indexes them
+Vector databases store the *what*. Vestige stores all three, indexes them
 together, and answers the questions embodied systems actually ask:
 
-| The question | The LOCI call |
+| The question | The Vestige call |
 |:--|:--|
 | *"Where did I last see the red toolbox?"* | `query(vector)` returns the matching memory with its `(x, y, z, t)` |
 | *"What happened in aisle 3 in the last 10 minutes?"* | `query(vector, spatial_bounds=..., time_window_ms=...)` |
 | *"Is what I'm about to see new?"* | `predict_and_retrieve(...)`, which returns a **novelty score** in `[0, 1]` |
 | *"How did I get here?"* | `get_trajectory(...)` / `get_causal_context(...)` |
 
-|  | Plain vector DB | LLM agent memory | **LOCI** |
+|  | Plain vector DB | LLM agent memory | **Vestige** |
 |:--|:--|:--|:--|
 | Built for | any embedding | chat and text facts | **sensor and world-model embeddings in space and time** |
 | `(x, y, z, t)` as a first-class index | payload filters you wire up yourself | not applicable | **Hilbert-bucketed 4D address** |
@@ -151,7 +151,7 @@ together, and answers the questions embodied systems actually ask:
 No server, no Docker, no GPU:
 
 ```bash
-pip install loci-stdb
+pip install git+https://github.com/daksh777f/LOCI.git
 ```
 
 ```python
@@ -210,7 +210,7 @@ uvicorn demo.app.main:app
 
 There is also a **spatial memory assistant** in [`demo_spatial/`](demo_spatial/):
 point your phone camera around a room, then ask out loud *"where did I leave my
-keys?"* It uses a VLM for object detection and LOCI for the where and when.
+keys?"* It uses a VLM for object detection and Vestige for the where and when.
 
 ## What you can build
 
@@ -229,12 +229,12 @@ keys?"* It uses a VLM for object detection and LOCI for the where and when.
 
 ## MCP server: spatial memory for agents
 
-LOCI ships a [Model Context Protocol](https://modelcontextprotocol.io) server,
+Vestige ships a [Model Context Protocol](https://modelcontextprotocol.io) server,
 so Claude Desktop, Claude Code, or any MCP client gets five tools:
 `remember`, `recall`, `novelty`, `trajectory`, and `memory_stats`.
 
 ```bash
-pip install "loci-stdb[mcp]"
+pip install "loci-stdb[mcp] @ git+https://github.com/daksh777f/LOCI.git"
 claude mcp add loci-memory --env LOCI_MCP_MODE=local -- loci-mcp
 ```
 
@@ -244,7 +244,7 @@ table, the tool reference, and agent recipes.
 
 ## How it works
 
-LOCI is a memory layer on top of [Qdrant](https://qdrant.tech), with an
+Vestige is a memory layer on top of [Qdrant](https://qdrant.tech), with an
 in-process backend for zero-infra use. Three primitives make space and time
 first-class:
 
@@ -261,7 +261,7 @@ same recall ([docs/FILTER_STRATEGIES.md](docs/FILTER_STRATEGIES.md)). The Edge s
 filters boxes with ranges only. The server clients and `LocalLociClient` still use the buckets.
 
 ```
-         Naive Qdrant               LOCI
+         Naive Qdrant              Vestige
     ┌──────────────────┐     ┌──────────────────┐
     │ x_min ≤ x ≤ x_max│     │                  │
     │ y_min ≤ y ≤ y_max│ →   │ hilbert_r4 ∈ {…} │
@@ -338,7 +338,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full design.
 docker compose up
 ```
 
-This starts the LOCI REST API on `http://localhost:8000` (interactive docs at
+This starts the Vestige REST API on `http://localhost:8000` (interactive docs at
 `/docs`) and Qdrant on `http://localhost:6333`, with Qdrant data persisted in
 a named volume.
 
@@ -371,7 +371,7 @@ python3 -c 'import json; print(json.dumps({
 ### Python client on Qdrant
 
 ```bash
-pip install loci-stdb
+pip install git+https://github.com/daksh777f/LOCI.git
 docker run -p 6333:6333 qdrant/qdrant
 ```
 
@@ -467,7 +467,7 @@ integration guides.
 
 ## Performance
 
-I publish what I measure, including where LOCI loses. All numbers below come
+I publish what I measure, including where Vestige loses. All numbers below come
 straight from `benchmarks/results/retrieval_latest.json` (in-memory
 `LocalLociClient` backend, 128-dim vectors, 500 queries per scenario, seed 42,
 Apple Silicon / arm64, Python 3.14). Latency depends heavily on query type:
@@ -498,7 +498,7 @@ Insert throughput: **~60,000-67,000 states/s** (in-memory backend, 128-dim vecto
 ```bash
 python benchmarks/benchmark_retrieval.py          # retrieval benchmark on your hardware
 python benchmarks/world_model_harness.py --quick  # world-model proof harness
-python benchmarks/vs_naive_qdrant.py              # LOCI vs naive Qdrant (in-memory)
+python benchmarks/vs_naive_qdrant.py              # Vestige vs naive Qdrant (in-memory)
 QDRANT_URL=http://localhost:6333 python benchmarks/vs_naive_qdrant.py  # against a live server
 ```
 
@@ -508,21 +508,21 @@ replication guide and [RFC-0001](docs/RFC-0001-memory-for-world-models.md) for
 the design.
 
 <details>
-<summary><b>How does LOCI compare to SpatCode and TANNS?</b></summary>
+<summary><b>How does Vestige compare to SpatCode and TANNS?</b></summary>
 
 **SpatCode** (WWW 2026, arXiv 2601.09530) encodes coordinates into the
 embedding space for soft/fuzzy retrieval via RoPE-style positional encoding.
-LOCI uses Hilbert bucketing for **exact geometric range queries** with
+Vestige uses Hilbert bucketing for **exact geometric range queries** with
 deterministic behavior. Use SpatCode when semantic proximity matters (e.g.
-"find images taken near this location"). Use LOCI when physical boundaries
+"find images taken near this location"). Use Vestige when physical boundaries
 matter (e.g. "find all observations within this 3D bounding box in the last 5
 seconds").
 
 **TANNS** (ICDE 2025) builds a single graph managing all timestamps internally
-with a Timestamp Graph structure. LOCI uses payload-indexed time filtering over
+with a Timestamp Graph structure. Vestige uses payload-indexed time filtering over
 a bounded raw + summary collection pair, with episodic-to-semantic
 consolidation as data ages. Use TANNS for single-session temporal ANN where all
-data fits in one graph. Use LOCI when you need cross-session persistence,
+data fits in one graph. Use Vestige when you need cross-session persistence,
 multi-agent memory sharing, bounded-storage memory aging, or
 predict-then-retrieve.
 
@@ -531,10 +531,10 @@ More in [docs/NOVELTY.md](docs/NOVELTY.md).
 
 ## Roadmap and contributing
 
-LOCI is young, and the most useful contributions right now are **integrations
+Vestige is young, and the most useful contributions right now are **integrations
 with the tools physical-AI builders already use**:
 
-- a **ROS 2** node that turns odometry + camera embeddings into LOCI memories
+- a **ROS 2** node that turns odometry + camera embeddings into Vestige memories
 - a **LeRobot** dataset loader and policy-memory example
 - **NVIDIA Isaac Sim** and **Habitat** examples with real embeddings
 - a **world-model memory benchmark** ([RFC-0001](docs/RFC-0001-memory-for-world-models.md) R3)
@@ -544,7 +544,7 @@ Pick one up, open an issue to discuss it, or see
 
 ```bash
 git clone https://github.com/daksh777f/LOCI.git
-cd qdrant
+cd LOCI
 pip install -e ".[dev]"
 pytest tests/ -v
 
@@ -554,31 +554,34 @@ ruff format --check loci/ tests/
 mypy loci/
 ```
 
-## Why "LOCI"?
+## Why "Vestige"?
 
-The [method of loci](https://en.wikipedia.org/wiki/Method_of_loci) is the
-2,500-year-old memory-palace technique: you remember things by placing them
-somewhere in space and walking back to them later. LOCI does the same for
-machines. Every memory has a place and a time, and that address is how you
-find it again.
+A vestige is a trace that something leaves behind. That is what this project
+keeps for machines: every memory has a place and a time, and that address is how
+you find it again.
+
+The project started under the name LOCI, after the
+[method of loci](https://en.wikipedia.org/wiki/Method_of_loci), the 2,500-year-old
+memory-palace technique. The repository, the Python package `loci` and the commands
+still carry that name.
 
 ## Documentation
 
 - [ARCHITECTURE.md](ARCHITECTURE.md): system design
 - [docs/MCP_SERVER.md](docs/MCP_SERVER.md): MCP server reference
 - [docs/WORLD_MODEL_INTEGRATION.md](docs/WORLD_MODEL_INTEGRATION.md): world-model integration guides
-- [docs/NOVELTY.md](docs/NOVELTY.md): LOCI next to related work
+- [docs/NOVELTY.md](docs/NOVELTY.md): Vestige next to related work
 - [docs/BENCHMARK_METHODOLOGY.md](docs/BENCHMARK_METHODOLOGY.md): benchmark replication guide
 - [docs/RFC-0001-memory-for-world-models.md](docs/RFC-0001-memory-for-world-models.md): strategic direction
 
 ## Citation
 
-If LOCI helps your research, please cite it (GitHub's **"Cite this
+If Vestige helps your research, please cite it (GitHub's **"Cite this
 repository"** button uses [CITATION.cff](CITATION.cff)):
 
 ```bibtex
 @software{loci2026,
-  title  = {LOCI: Spatial Memory for Physical AI},
+  title  = {Vestige: Spatial Memory for Physical AI},
   author = {Goel, Daksh},
   year   = {2026},
   url    = {https://github.com/daksh777f/LOCI}
@@ -587,14 +590,14 @@ repository"** button uses [CITATION.cff](CITATION.cff)):
 
 ## License
 
-Apache 2.0, Copyright 2026 Daksh Goel. If you redistribute LOCI or something built from it, the
+Apache 2.0, Copyright 2026 Daksh Goel. If you redistribute Vestige or something built from it, the
 license asks you to keep its copyright notices and the attribution in [NOTICE](NOTICE). If you use it
 in research, please cite it as above.
 
-**Using LOCI in your project?** Keep `LICENSE`, `NOTICE` and the copyright lines at the top of the
+**Using Vestige in your project?** Keep `LICENSE`, `NOTICE` and the copyright lines at the top of the
 files, and show the credit where your users find your other third-party notices:
 
-> Includes LOCI by Daksh Goel (https://github.com/daksh777f/LOCI), Apache License 2.0.
+> Includes Vestige by Daksh Goel (https://github.com/daksh777f/LOCI), Apache License 2.0.
 
 If you're building for the physical world, **⭐ star the repo** to follow
-along. It genuinely helps other robotics and world-model builders find LOCI.
+along. It genuinely helps other robotics and world-model builders find Vestige.

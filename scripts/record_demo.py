@@ -160,7 +160,7 @@ def main() -> int:
             pg.goto(f"http://127.0.0.1:{port}/")
             pg.wait_for_selector("#main:not([hidden])")
             cap(
-                "LOCI Edge: a robot fleet on a flaky network, built on Qdrant Edge (synthetic sensors)",
+                "Vestige Edge: a robot fleet on a flaky network, built on Qdrant Edge (synthetic sensors)",
                 3.5,
             )
             pg.wait_for_function(

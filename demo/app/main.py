@@ -1,4 +1,4 @@
-"""FastAPI application for the LOCI warehouse robot demo."""
+"""FastAPI application for the Vestige warehouse robot demo."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ async def lifespan(app: FastAPI):
     sim.running = False
 
 
-app = FastAPI(title="LOCI Demo — Warehouse Robot Memory", lifespan=lifespan)
+app = FastAPI(title="Vestige Demo — Warehouse Robot Memory", lifespan=lifespan)
 
 
 # ── Request/Response models ─────────────────────────────────────────────

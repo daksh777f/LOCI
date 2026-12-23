@@ -81,7 +81,7 @@ def create_app(fleet: Fleet | None = None, *, autosync: bool = True) -> FastAPI:
         else:
             fleet.stop_auto()
 
-    app = FastAPI(title="LOCI Edge Mission Control", lifespan=lifespan)
+    app = FastAPI(title="Vestige Edge Mission Control", lifespan=lifespan)
     app.state.fleet = fleet
     # The cloud's API, for edge devices running as separate processes (python -m loci.edge.node).
     app.include_router(
