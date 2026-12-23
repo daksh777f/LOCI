@@ -155,8 +155,8 @@ No with D-FINE and 49.4 % at 6.4 % with OWL-ViT, on the same test rooms
 
 D-FINE reported an object confidently at 928 places in the test rooms. 548 of them are more than 0.5 m
 from any annotated object of the class. A random 48 of those were looked at
-([`absence_audit.json`](../benchmarks/results/absence_audit.json)), by rules written before any test
-picture was seen:
+([`absence_audit.json`](../benchmarks/results/absence_audit.json)). The meaning of each verdict was
+written down before any test picture was seen:
 
 | What the picture shows | Author | AI model |
 |---|---|---|
@@ -173,9 +173,13 @@ judged first, found 9 and at most 24. We use the author's verdicts.
   ([`judge.py`](../benchmarks/absence/judge.py)) did not show the model's verdicts or the detector's
   score. It showed more than the model saw: full-size pictures, a close-up, and the room about one
   second before and after.
+* The author said what is in the box. Whether an annotated object is there was settled by geometry: the
+  form asked about it only at the 6 places where the drawing of one overlaps the detection. This test
+  was added after the pictures had been seen. Rays through each detection give the same answer at all 48
+  places.
 * The two give the same verdict at 27 of the 48 places, and at 24 of the 30 where both settled on one.
 * It was the author's second try. On the first form, 30 places were called annotated, and at 24 of them
-  no annotated box is at the detection. The form asked two things in one question. We replaced it and
+  no annotated box was drawn at the detection. The form asked two things in one question. We replaced it and
   did not use those verdicts; the result file keeps them.
 * The plan was to sample regions. We sampled detections instead, because one detection makes many
   overlapping regions look wrong.
