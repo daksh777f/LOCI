@@ -1,4 +1,4 @@
-"""Draw the two figures of the absence study from its result file.
+"""Draw the figures of the absence study from its result files.
 
 python -m benchmarks.absence.figure [result.json]
 """
@@ -83,7 +83,7 @@ def misses(d: dict) -> str:
         text(
             20,
             246,
-            f"{n} real homes (ARKitScenes, handheld scans), 2 frames per second.",
+            f"{n} recorded rooms (ARKitScenes, handheld scans), 2 frames per second.",
             11,
             MUTED,
         )
@@ -127,11 +127,50 @@ def gains(d: dict) -> str:
     return svg(660, end + 24, "Gain of the tested rule over each rival", out)
 
 
+def seen(d: dict) -> str:
+    rows = [k for k in d["dfine"] if k != "0.50 to 1.00"]
+    top = max(d[s][k]["wrong_no"]["value"] for s in ("dfine", "owlvit") for k in rows)
+    x0, scale = 136, 400 / top
+    out = [
+        text(20, 30, "“Not detected, so No” depends on how much was seen", 17, font_weight="600"),
+        text(
+            20,
+            50,
+            "How often that No is wrong, by the share of the place the camera saw",
+            12,
+            MUTED,
+        ),
+        f'<rect x="{x0}" y="66" width="11" height="11" rx="2" fill="{BLUE}"/>',
+        text(x0 + 17, 76, "D-FINE", 12, MUTED),
+        f'<rect x="{x0 + 90}" y="66" width="11" height="11" rx="2" fill="{ORANGE}"/>',
+        text(x0 + 107, 76, "OWL-ViT", 12, MUTED),
+    ]
+    for i, k in enumerate(rows):
+        y = 96 + i * 62
+        lo, hi = (round(100 * float(v)) for v in k.split(" to "))
+        out.append(text(x0 - 12, y + 28, f"{lo} to {hi} % seen", 13, text_anchor="end"))
+        for j, (s, ink) in enumerate((("dfine", BLUE), ("owlvit", ORANGE))):
+            v = d[s][k]["wrong_no"]["value"]
+            out += [
+                bar(x0, y + 24 * j, v * scale, 22, ink),
+                text(x0 + v * scale + 7, y + 24 * j + 16, f"{100 * v:.1f} %"),
+            ]
+    end = 96 + 62 * len(rows)
+    out.append(f'<line x1="{x0}" y1="90" x2="{x0}" y2="{end - 10}" stroke="{MUTED}"/>')
+    note = "recorded rooms (ARKitScenes). Computed after the registered test (exploratory)."
+    out.append(text(20, end + 14, f"{d['rooms']} {note}", 11, MUTED))
+    return svg(620, end + 28, "Wrong No by share of the place seen", out)
+
+
 def main() -> None:
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else RESULT
     d = json.loads(path.read_text())
     for name, draw in (("misses", misses), ("gains", gains)):
         path.with_name(f"{path.stem}_{name}.svg").write_text(draw(d), "utf-8", newline="\n")
+    extra = path.with_name(f"{path.stem}_plain_no.json")
+    if extra.exists():
+        shown = seen(json.loads(extra.read_text()))
+        extra.with_suffix(".svg").write_text(shown, "utf-8", newline="\n")
 
 
 if __name__ == "__main__":
