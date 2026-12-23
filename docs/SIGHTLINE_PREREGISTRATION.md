@@ -85,3 +85,9 @@ fraction of B.
 * The ground truth and V3 come from the same depth sensor, so V-H2 measures how little can be stored,
   not how accurate the sensor is.
 * This tests geometry. It does not test whether an object detector would have recognised the object.
+
+## Note added after the test, 23 December 2026
+
+The text above is unchanged since registration. Section 2 calls the query a candidate contribution.
+That did not hold: earlier systems already answer it. See "Related work found after registration" in
+[SIGHTLINE_RESULTS.md](SIGHTLINE_RESULTS.md).

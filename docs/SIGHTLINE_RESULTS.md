@@ -42,15 +42,23 @@ The false-look rate is how often a strategy says "I looked there" when no frame 
   This experiment asks a different question of them. It is not a benchmark of those systems.
 * No object detector was involved. "Looked at" does not mean "would have recognised".
 
-## Related work found after registration
+## Related work found after registration: the query is not new
 
-* PBD-AG ([arXiv 2608.10449](https://arxiv.org/abs/2608.10449)) uses a geometric visibility gate when
-  it updates object states in a scene graph.
-* CovRAG ([arXiv 2606.02479](https://arxiv.org/abs/2606.02479)) selects past frames by depth-based
-  coverage, for video generation.
+**Correction, 23 December 2026.** The registration called a retrospective, occlusion-aware,
+time-windowed coverage query the candidate contribution. A wider search shows that others published
+the idea first. We have not compared this index with any of the systems below.
 
-Both were read as abstracts only. Neither describes a retrospective, time-windowed coverage query on a
-robot's memory, but they narrow what can be called new.
+* Khronos ([arXiv 2402.13817](https://arxiv.org/abs/2402.13817)) checks a point against rays from past
+  views in a time window and returns present, absent or unobserved, with occlusion handled. Its rays
+  are inferred from when each background surface was first and last seen.
+* ECROM ([arXiv 2610.00330](https://arxiv.org/abs/2610.00330)) stores how much of each surface patch
+  every past pass could observe, so that a miss counts only as far as there was a chance to see.
+* PBD-AG ([arXiv 2608.10449](https://arxiv.org/abs/2608.10449)) counts a missed detection only when the
+  object was in view, unoccluded and large enough in the image.
+* BAMOS ([arXiv 2611.15689](https://arxiv.org/abs/2611.15689)) predicts detection from visibility and
+  image area while a simulated robot searches.
+
+What remains here is a measurement: how far 48 bytes of depth per frame go on one real trajectory.
 
 ## Next, on data not used here
 
