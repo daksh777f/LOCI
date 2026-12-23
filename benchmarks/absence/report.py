@@ -52,13 +52,14 @@ def report(d: dict) -> str:
         f"{q['empty, not seen']:,} empty queries were hardly seen, where every rule answers "
         "Cannot say.",
         "Intervals are 95 %, from resampling rooms. All numbers are percentages; differences are "
-        "in percentage points.",
+        "in percentage points. Wrong No: share of the places with the object that get a No. "
+        "Useful No: share of the places without it that get a No.",
         "## Ours (`soft_evidence`) minus each rival, mean of the two detectors",
     ]
     gain = d["ours_minus_rival_mean_of_detectors"]
     out.append(
         table(
-            ["Rival", "Useful No at 5 % wrong No", "", "Useful No at 10 % wrong No", ""],
+            ["Rival", "Useful No at 5 % wrong No", "", "At 10 % wrong No", "", "Area under curve"],
             [
                 [
                     f"`{k}`",
@@ -66,14 +67,27 @@ def report(d: dict) -> str:
                     verdict(v["useful@5"]),
                     span(v["useful@10"], True),
                     verdict(v["useful@10"]),
+                    span(v["auc"], True),
                 ]
                 for k, v in gain.items()
             ],
         )  # fmt: skip
     )
+    out.append("## The same, per detector: useful No at 5 % wrong No")
+    each = d["ours_minus_rival"]
+    rows = [
+        [f"`{k}`"] + [span(each[f"{s}/{k}"]["useful@5"], True) for s in DETECTORS]
+        for k in gain
+        if all(f"{s}/{k}" in each for s in DETECTORS)
+    ]
+    out.append(table(["Rival", *DETECTORS.values()], rows))
     out.append("## Useful No of every rule")
     rules = list(dict.fromkeys(k.split("/")[1] for k in d["rules"]))
-    for m, name in (("useful@5", "At 5 % wrong No"), ("useful@10", "At 10 % wrong No")):
+    for m, name in (
+        ("useful@5", "At 5 % wrong No"),
+        ("useful@10", "At 10 % wrong No"),
+        ("auc", "Area under the curve"),
+    ):
         rows = [
             [f"`{r}`"]
             + [

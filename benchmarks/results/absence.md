@@ -2,28 +2,49 @@
 
 Written by `python -m benchmarks.absence.report` from `absence.json` (commit `b8b5f0f`). 30 calibration rooms, 40 test rooms. 4,614 present and 24,999 empty queries at least 5 % seen; 5,575 present and 49,667 empty queries were hardly seen, where every rule answers Cannot say.
 
-Intervals are 95 %, from resampling rooms. All numbers are percentages; differences are in percentage points.
+Intervals are 95 %, from resampling rooms. All numbers are percentages; differences are in percentage points. Wrong No: share of the places with the object that get a No. Useful No: share of the places without it that get a No.
 
 ## Ours (`soft_evidence`) minus each rival, mean of the two detectors
 
-| Rival | Useful No at 5 % wrong No |  | Useful No at 10 % wrong No |  |
-|---|---|---|---|---|
-| `class_only` | +5.9 [+4.3, +13.0] | ours better | +4.0 [+2.5, +10.9] | ours better |
-| `learned_coverage` | +3.0 [+0.7, +5.7] | ours better | +0.6 [-0.7, +2.4] | no difference shown |
-| `score_times_opportunity` | +10.1 [+7.3, +13.9] | ours better | +11.0 [+8.6, +14.1] | ours better |
-| `score_and_class` | +6.4 [+5.0, +9.8] | ours better | +3.4 [+1.8, +4.9] | ours better |
-| `score_opportunity_and_class` | +1.0 [-0.9, +4.3] | no difference shown | +1.0 [-0.7, +2.3] | no difference shown |
-| `coverage_veto` | +9.3 [+6.4, +14.3] | ours better | +16.6 [+12.7, +21.4] | ours better |
-| `seen` | +14.9 [+11.3, +18.9] | ours better | +15.2 [+11.5, +18.2] | ours better |
-| `looks` | +22.2 [+19.1, +27.7] | ours better | +19.1 [+16.6, +24.9] | ours better |
-| `best_look` | +17.6 [+13.1, +21.9] | ours better | +14.1 [+11.0, +19.0] | ours better |
-| `free` | +17.9 [+14.0, +22.2] | ours better | +17.7 [+13.7, +21.1] | ours better |
-| `coverage_x_detector` | +13.4 [+9.1, +18.0] | ours better | +12.9 [+9.7, +17.1] | ours better |
-| `independent_looks` | +11.3 [+8.4, +15.0] | ours better | +13.0 [+10.4, +15.6] | ours better |
-| `dependent_looks` | +12.9 [+9.9, +16.3] | ours better | +13.5 [+11.3, +16.1] | ours better |
-| `geometry_only` | +22.6 [+17.3, +28.3] | ours better | +26.2 [+21.8, +29.9] | ours better |
-| `independent_x_geometry` | +8.3 [+5.4, +11.8] | ours better | +10.8 [+8.5, +13.1] | ours better |
-| `dependent_x_geometry` | +9.6 [+6.5, +13.2] | ours better | +12.4 [+9.6, +14.5] | ours better |
+| Rival | Useful No at 5 % wrong No |  | At 10 % wrong No |  | Area under curve |
+|---|---|---|---|---|---|
+| `class_only` | +5.9 [+4.3, +13.0] | ours better | +4.0 [+2.5, +10.9] | ours better | +0.9 [+0.6, +1.2] |
+| `learned_coverage` | +3.0 [+0.7, +5.7] | ours better | +0.6 [-0.7, +2.4] | no difference shown | +0.2 [+0.0, +0.4] |
+| `score_times_opportunity` | +10.1 [+7.3, +13.9] | ours better | +11.0 [+8.6, +14.1] | ours better | +1.9 [+1.4, +2.6] |
+| `score_and_class` | +6.4 [+5.0, +9.8] | ours better | +3.4 [+1.8, +4.9] | ours better | +0.9 [+0.6, +1.1] |
+| `score_opportunity_and_class` | +1.0 [-0.9, +4.3] | no difference shown | +1.0 [-0.7, +2.3] | no difference shown | +0.2 [-0.0, +0.4] |
+| `coverage_veto` | +9.3 [+6.4, +14.3] | ours better | +16.6 [+12.7, +21.4] | ours better | +11.3 [+9.7, +13.3] |
+| `seen` | +14.9 [+11.3, +18.9] | ours better | +15.2 [+11.5, +18.2] | ours better | +2.8 [+2.1, +3.6] |
+| `looks` | +22.2 [+19.1, +27.7] | ours better | +19.1 [+16.6, +24.9] | ours better | +3.6 [+2.8, +4.4] |
+| `best_look` | +17.6 [+13.1, +21.9] | ours better | +14.1 [+11.0, +19.0] | ours better | +2.9 [+2.1, +3.8] |
+| `free` | +17.9 [+14.0, +22.2] | ours better | +17.7 [+13.7, +21.1] | ours better | +3.3 [+2.5, +4.2] |
+| `coverage_x_detector` | +13.4 [+9.1, +18.0] | ours better | +12.9 [+9.7, +17.1] | ours better | +3.2 [+2.4, +4.0] |
+| `independent_looks` | +11.3 [+8.4, +15.0] | ours better | +13.0 [+10.4, +15.6] | ours better | +3.3 [+2.6, +4.1] |
+| `dependent_looks` | +12.9 [+9.9, +16.3] | ours better | +13.5 [+11.3, +16.1] | ours better | +2.7 [+2.1, +3.4] |
+| `geometry_only` | +22.6 [+17.3, +28.3] | ours better | +26.2 [+21.8, +29.9] | ours better | +4.8 [+3.9, +5.9] |
+| `independent_x_geometry` | +8.3 [+5.4, +11.8] | ours better | +10.8 [+8.5, +13.1] | ours better | +2.0 [+1.5, +2.6] |
+| `dependent_x_geometry` | +9.6 [+6.5, +13.2] | ours better | +12.4 [+9.6, +14.5] | ours better | +2.2 [+1.7, +2.8] |
+
+## The same, per detector: useful No at 5 % wrong No
+
+| Rival | D-FINE | OWL-ViT |
+|---|---|---|
+| `class_only` | +7.5 [+5.6, +16.5] | +4.2 [+0.8, +12.9] |
+| `learned_coverage` | +2.2 [+0.5, +5.4] | +3.9 [-0.4, +7.8] |
+| `score_times_opportunity` | +10.7 [+8.3, +14.1] | +9.5 [+5.8, +14.3] |
+| `score_and_class` | +6.2 [+4.0, +9.7] | +6.6 [+4.3, +11.8] |
+| `score_opportunity_and_class` | +2.1 [+0.0, +5.2] | -0.1 [-3.0, +4.9] |
+| `coverage_veto` | +9.8 [+6.3, +14.1] | +8.8 [+6.1, +15.0] |
+| `seen` | +14.4 [+9.7, +18.5] | +15.3 [+11.4, +20.7] |
+| `looks` | +23.3 [+18.8, +29.3] | +21.2 [+18.0, +27.6] |
+| `best_look` | +14.2 [+9.4, +18.8] | +21.1 [+15.5, +26.0] |
+| `free` | +17.3 [+12.6, +22.1] | +18.4 [+14.1, +23.4] |
+| `coverage_x_detector` | +10.9 [+6.9, +16.5] | +15.8 [+9.9, +21.3] |
+| `independent_looks` | +10.6 [+7.5, +14.2] | +11.9 [+8.0, +17.2] |
+| `dependent_looks` | +11.3 [+8.0, +14.8] | +14.5 [+10.3, +19.4] |
+| `geometry_only` | +26.9 [+21.6, +32.7] | +18.3 [+12.2, +24.9] |
+| `independent_x_geometry` | +8.5 [+5.0, +12.1] | +8.1 [+4.3, +13.1] |
+| `dependent_x_geometry` | +8.7 [+5.5, +12.6] | +10.4 [+6.3, +15.5] |
 
 ## Useful No of every rule
 
@@ -70,6 +91,28 @@ Intervals are 95 %, from resampling rooms. All numbers are percentages; differen
 | `coverage_veto` | 50.1 [46.1, 53.8] | 41.1 [36.5, 45.1] | 40.7 [36.7, 44.5] |
 | `looks` | 47.1 [39.7, 54.2] | 39.0 [29.7, 42.7] |  |
 | `geometry_only` | 37.4 [33.2, 42.2] | 34.7 [30.8, 39.1] |  |
+
+### Area under the curve
+
+| Rule | D-FINE | OWL-ViT | Alternating |
+|---|---|---|---|
+| `soft_evidence` | 81.1 [78.8, 83.4] | 79.7 [77.2, 82.0] | 79.4 [77.1, 81.7] |
+| `score_opportunity_and_class` | 80.9 [78.6, 83.1] | 79.6 [77.1, 81.9] | 79.5 [77.2, 81.7] |
+| `learned_coverage` | 80.9 [78.6, 83.1] | 79.5 [77.0, 81.8] | 79.4 [77.2, 81.6] |
+| `score_and_class` | 80.4 [78.1, 82.6] | 78.7 [76.3, 81.0] | 78.6 [76.3, 80.8] |
+| `class_only` | 80.3 [78.0, 82.5] | 78.8 [76.4, 81.1] | 78.8 [76.6, 81.0] |
+| `independent_x_geometry` | 79.9 [77.5, 82.1] | 76.9 [74.3, 79.4] |  |
+| `score_times_opportunity` | 79.8 [77.4, 82.0] | 77.1 [74.5, 79.7] | 78.0 [75.7, 80.3] |
+| `dependent_x_geometry` | 79.8 [77.4, 82.0] | 76.6 [74.0, 79.2] |  |
+| `dependent_looks` | 79.6 [77.2, 81.9] | 75.8 [73.1, 78.3] |  |
+| `seen` | 79.3 [76.9, 81.5] | 75.9 [73.2, 78.5] |  |
+| `best_look` | 79.3 [76.9, 81.6] | 75.8 [73.0, 78.4] |  |
+| `coverage_x_detector` | 78.9 [76.6, 81.2] | 75.5 [72.7, 78.1] |  |
+| `independent_looks` | 78.8 [76.4, 81.1] | 75.3 [72.7, 77.9] |  |
+| `free` | 78.7 [76.4, 80.9] | 75.4 [72.7, 78.0] |  |
+| `looks` | 78.4 [76.0, 80.7] | 75.3 [72.6, 77.8] |  |
+| `geometry_only` | 76.9 [74.6, 79.1] | 74.2 [71.5, 76.8] |  |
+| `coverage_veto` | 71.6 [69.5, 73.7] | 66.5 [64.3, 68.8] | 66.9 [64.8, 68.9] |
 
 ## Predicted and observed misses of annotated objects in view
 
