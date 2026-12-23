@@ -218,3 +218,4 @@ run. `report.py`, `figure.py`, `why_missed.py`, `plain_no.py`, `audit.py`, `judg
 
 * [Test your own rule](../benchmarks/absence/README.md) on the same questions with one command.
 * [Where to look again](SECOND_LOOK.md): what these recordings say about choosing the next place to check.
+* [Can the memory tell what it never noticed?](SELF_AUDIT.md): an attempt to replace the annotated rooms, which did not hold up.
