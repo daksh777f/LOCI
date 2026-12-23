@@ -121,11 +121,11 @@ jobs:
         run: pip install ruff
 
       - name: Check formatting
-        # TODO: extend to demos/research/benchmarks after a one-time reformat pass
+        # TODO: extend to demos/benchmarks after a one-time reformat pass
         run: ruff format --check vestige/ tests/ cloud/
 
       - name: Lint
-        run: ruff check vestige/ tests/ cloud/ research/ benchmarks/ demo/ demo_spatial/ examples/ server.py
+        run: ruff check vestige/ tests/ cloud/ benchmarks/ demo/ demo_spatial/ examples/ server.py
 
   security:
     runs-on: ubuntu-latest

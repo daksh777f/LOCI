@@ -60,10 +60,6 @@ Issues = "https://github.com/daksh777f/Vestige/issues"
 Changelog = "https://github.com/daksh777f/Vestige/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
-research = [
-    "anthropic>=0.94.0",
-    "click>=8.0",
-]
 mcp = [
     "mcp>=1.2,<2",
 ]
@@ -93,7 +89,6 @@ dev = [
     "httpx>=0.24.0",
     "bandit[toml]>=1.7",
     "pip-audit>=2.7",
-    "anthropic>=0.94.0",
     "maturin>=1.5",
 ]
 
