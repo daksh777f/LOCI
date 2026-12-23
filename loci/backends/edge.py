@@ -5,7 +5,7 @@
 One on-disk Edge shard per collection, so LOCI's two-collection layout
 (``loci_data`` + ``loci_summary``) runs on the embedded engine with the same
 method signatures and result shapes as the numpy store. Requires the optional
-``qdrant-edge-py`` package (``pip install loci-stdb[edge]``).
+``qdrant-edge-py`` package (``pip install "qdrant-edge-py>=0.8.0"``).
 """
 
 from __future__ import annotations

@@ -44,10 +44,7 @@ from loci.temporal.sharding import epoch_id
 if TYPE_CHECKING:
     from mcp.server.fastmcp import FastMCP
 
-_INSTALL_HINT = (
-    "The MCP SDK is not installed. Install it with: pip install 'loci-stdb[mcp]' "
-    "(or: uv pip install 'mcp>=1.2,<2')"
-)
+_INSTALL_HINT = "The MCP SDK is not installed. Install it with: pip install 'mcp>=1.2,<2'"
 
 _VALID_MODES = ("local", "qdrant", "cloud")
 

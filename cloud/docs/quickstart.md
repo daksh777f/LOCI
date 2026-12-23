@@ -13,7 +13,7 @@ endpoint directly.
 ### Using the `loci` CLI
 
 ```bash
-pip install loci-stdb
+pip install git+https://github.com/daksh777f/LOCI.git
 
 export LOCI_API_KEY=loci_<your-admin-key>
 export LOCI_BASE_URL=https://api.loci.ai

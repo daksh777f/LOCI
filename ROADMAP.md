@@ -86,4 +86,4 @@ Planned Refactors"):
 - [x] Authentication and multi-tenancy (cloud API: API keys, per-tenant namespaces, rate limits)
 - [ ] Observability (OpenTelemetry traces, Prometheus metrics)
 - [ ] Helm chart for Kubernetes deployment
-- [x] Published to PyPI (as `loci-stdb`)
+- [ ] Publish to PyPI under a name of its own (`loci-stdb` there comes from another repository)
