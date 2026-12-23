@@ -158,17 +158,25 @@ from any annotated object of the class. A random 48 of those were looked at
 ([`absence_audit.json`](../benchmarks/results/absence_audit.json)), by rules written before any test
 picture was seen:
 
-| What the picture shows | Places |
-|---|---|
-| Something else: a detector error | 20 |
-| An object of the class that is not annotated as that class | 9 |
-| An annotated object, placed wrongly | 2 |
-| A mirror image | 2 |
-| Cannot be settled from the picture | 15 |
+| What the picture shows | Author | AI model |
+|---|---|---|
+| Something else: a detector error | 22 | 20 |
+| An object of the class that is not annotated as that class | 14 | 9 |
+| An annotated object, placed wrongly | 2 | 2 |
+| A mirror image | 4 | 2 |
+| Cannot be settled from the picture | 6 | 15 |
 
-So 9 of 48, and at most 24, are real objects that the ground truth calls absent.
+So 14 of 48, and at most 20, are real objects that the ground truth calls absent. The AI model, which
+judged first, found 9 and at most 24. We use the author's verdicts.
 
-* The pictures were judged in one pass by an AI model, not by a person.
+* The author of this study judged the pictures, not an independent person. The form
+  ([`judge.py`](../benchmarks/absence/judge.py)) did not show the model's verdicts or the detector's
+  score. It showed more than the model saw: full-size pictures, a close-up, and the room about one
+  second before and after.
+* The two give the same verdict at 27 of the 48 places, and at 24 of the 30 where both settled on one.
+* It was the author's second try. On the first form, 30 places were called annotated, and at 24 of them
+  no annotated box is at the detection. The form asked two things in one question. We replaced it and
+  did not use those verdicts; the result file keeps them.
 * The plan was to sample regions. We sampled detections instead, because one detection makes many
   overlapping regions look wrong.
 * At these places no rule can say No, because a confident detection rules it out. So they lower the
@@ -199,5 +207,5 @@ real recordings with annotated empty places. Section 1 of the plan lists what we
 
 The ARKitScenes licence must be accepted first. `benchmarks/absence/process_rooms.py` downloads the
 rooms and runs the detectors, `features.py` computes the evidence, `evaluate.py test` is the registered
-run. `report.py`, `figure.py`, `why_missed.py`, `plain_no.py`, `audit.py` and `library_check.py` make
-the rest. Dataset images are not in this repository.
+run. `report.py`, `figure.py`, `why_missed.py`, `plain_no.py`, `audit.py`, `judge.py` and
+`library_check.py` make the rest. Dataset images are not in this repository.

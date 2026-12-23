@@ -101,6 +101,9 @@ that get a No.
 * One laptop. Latencies are not from a robot's computer.
 * The robot data are one public dataset recorded in one hall. The absence study uses handheld scans of
   homes, not a robot.
+* The annotations of the absence study have gaps. The author looked at 48 confident detections far from
+  any annotated object of the class. 14 of them, and at most 20, show a real object that is not
+  annotated as that class ([details](ABSENCE_RESULTS.md#are-the-empty-places-empty)).
 * No result here shows that a robot does its task better because of this memory. That is not yet
   measured.
 * The server clients were tested against an in-process stand-in. A run against a live Qdrant server is
