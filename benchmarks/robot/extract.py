@@ -10,7 +10,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
 
 from benchmarks.robot.bag import camera_matrix, image, messages, stamp, transforms
 
@@ -43,6 +42,8 @@ def between(a: np.ndarray, t: float) -> tuple[np.ndarray, float]:
 
 
 def main() -> None:
+    from PIL import Image
+
     scene = f"scene{int(sys.argv[1])}"
     out = DATA / scene
     (out / "rgb").mkdir(parents=True, exist_ok=True)

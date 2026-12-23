@@ -86,4 +86,4 @@ Planned Refactors"):
 - [x] Authentication and multi-tenancy (cloud API: API keys, per-tenant namespaces, rate limits)
 - [ ] Observability (OpenTelemetry traces, Prometheus metrics)
 - [ ] Helm chart for Kubernetes deployment
-- [ ] Publish to PyPI under a name of its own (`vestige-robotics` there comes from another repository)
+- [ ] Publish to PyPI as `vestige-robotics` (the old name `loci-stdb` there comes from another repository)
