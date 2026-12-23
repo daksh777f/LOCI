@@ -87,7 +87,7 @@ The rest of this README covers the underlying LOCI spatiotemporal memory engine.
 ## When may a memory say "it was not there"?
 
 A memory that detected no chair may have seen an empty corner, may never have looked there, or may have
-missed the chair. We tested on 40 real room scans (ARKitScenes, recorded by hand, not by a robot) with
+missed the chair. I tested on 40 real room scans (ARKitScenes, recorded by hand, not by a robot) with
 two object detectors. The plan was [registered](docs/ABSENCE_PREREGISTRATION.md) before the test rooms
 were downloaded, and the test ran once.
 
@@ -99,7 +99,7 @@ were downloaded, and the test ran once.
 * **How much was seen decides.** Of the places with the object, D-FINE had no detection for it in 40.8 %
   when it saw 5 to 25 % of the place, and in 0.9 % when it saw at least 75 % (computed after the
   registered test).
-* **Our own rule is not measurably better than a published idea** (ECROM's evidence term) that also knows
+* **My own rule is not measurably better than a published idea** (ECROM's evidence term) that also knows
   how common each class is, so the library uses a simpler form of that one.
 
 `loci.spatial.absence` answers *yes*, *no* or *cannot say*, with a threshold that keeps wrong Nos below a
@@ -467,7 +467,7 @@ integration guides.
 
 ## Performance
 
-We publish what we measure, including where LOCI loses. All numbers below come
+I publish what I measure, including where LOCI loses. All numbers below come
 straight from `benchmarks/results/retrieval_latest.json` (in-memory
 `LocalLociClient` backend, 128-dim vectors, 500 queries per scenario, seed 42,
 Apple Silicon / arm64, Python 3.14). Latency depends heavily on query type:

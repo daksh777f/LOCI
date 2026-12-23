@@ -1,6 +1,6 @@
 """Smoke tests for the `loci` CLI.
 
-`loci cloud keys` is a thin wrapper over HTTP; we stub the HTTP layer and
+`loci cloud keys` is a thin wrapper over HTTP; the tests stub the HTTP layer and
 verify argument parsing, auth resolution, and output formatting.
 `loci migrate-layout` is exercised against an in-memory fake Qdrant client
 that records every write.

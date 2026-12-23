@@ -18,7 +18,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 DATABASE_URL: str = os.environ["DATABASE_URL"]
 
-# Max failed auth attempts per client IP per minute before we stop hitting the
+# Max failed auth attempts per client IP per minute before the API stops hitting the
 # database and return 429. Blunts API-key brute-forcing.
 AUTH_FAIL_RPM: int = int(os.environ.get("LOCI_AUTH_FAIL_RPM", "60"))
 
@@ -59,7 +59,7 @@ class FixedWindowCounter:
         with self._lock:
             if len(self._windows) > self._MAX_KEYS:
                 # Drop entries from elapsed windows to bound memory. If a flood of
-                # distinct keys within the *current* window still leaves us over
+                # distinct keys within the *current* window still leaves the cache over
                 # the cap, reset entirely — a safety valve to bound memory/CPU.
                 self._windows = {k: v for k, v in self._windows.items() if v[0] == window}
                 if len(self._windows) > self._MAX_KEYS:

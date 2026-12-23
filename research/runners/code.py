@@ -155,7 +155,7 @@ class CodeRunner(BaseRunner):
             target = workspace / self._target_rel
             target.parent.mkdir(parents=True, exist_ok=True)
 
-            # Belt-and-braces backup alongside the file we overwrite, for
+            # Belt-and-braces backup alongside the file to be overwritten, for
             # post-mortem inspection of failed runs while the workspace lives.
             if target.exists():
                 target.with_name(target.name + ".orig").write_bytes(target.read_bytes())

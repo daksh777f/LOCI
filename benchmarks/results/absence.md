@@ -4,26 +4,26 @@ Written by `python -m benchmarks.absence.report` from `absence.json` (commit `b8
 
 Intervals are 95 %, from resampling rooms. All numbers are percentages; differences are in percentage points. Wrong No: share of the places with the object that get a No. Useful No: share of the places without it that get a No.
 
-## Ours (`soft_evidence`) minus each rival, mean of the two detectors
+## My rule (`soft_evidence`) minus each rival, mean of the two detectors
 
 | Rival | Useful No at 5 % wrong No |  | At 10 % wrong No |  | Area under curve |
 |---|---|---|---|---|---|
-| `class_only` | +5.9 [+4.3, +13.0] | ours better | +4.0 [+2.5, +10.9] | ours better | +0.9 [+0.6, +1.2] |
-| `learned_coverage` | +3.0 [+0.7, +5.7] | ours better | +0.6 [-0.7, +2.4] | no difference shown | +0.2 [+0.0, +0.4] |
-| `score_times_opportunity` | +10.1 [+7.3, +13.9] | ours better | +11.0 [+8.6, +14.1] | ours better | +1.9 [+1.4, +2.6] |
-| `score_and_class` | +6.4 [+5.0, +9.8] | ours better | +3.4 [+1.8, +4.9] | ours better | +0.9 [+0.6, +1.1] |
+| `class_only` | +5.9 [+4.3, +13.0] | mine better | +4.0 [+2.5, +10.9] | mine better | +0.9 [+0.6, +1.2] |
+| `learned_coverage` | +3.0 [+0.7, +5.7] | mine better | +0.6 [-0.7, +2.4] | no difference shown | +0.2 [+0.0, +0.4] |
+| `score_times_opportunity` | +10.1 [+7.3, +13.9] | mine better | +11.0 [+8.6, +14.1] | mine better | +1.9 [+1.4, +2.6] |
+| `score_and_class` | +6.4 [+5.0, +9.8] | mine better | +3.4 [+1.8, +4.9] | mine better | +0.9 [+0.6, +1.1] |
 | `score_opportunity_and_class` | +1.0 [-0.9, +4.3] | no difference shown | +1.0 [-0.7, +2.3] | no difference shown | +0.2 [-0.0, +0.4] |
-| `coverage_veto` | +9.3 [+6.4, +14.3] | ours better | +16.6 [+12.7, +21.4] | ours better | +11.3 [+9.7, +13.3] |
-| `seen` | +14.9 [+11.3, +18.9] | ours better | +15.2 [+11.5, +18.2] | ours better | +2.8 [+2.1, +3.6] |
-| `looks` | +22.2 [+19.1, +27.7] | ours better | +19.1 [+16.6, +24.9] | ours better | +3.6 [+2.8, +4.4] |
-| `best_look` | +17.6 [+13.1, +21.9] | ours better | +14.1 [+11.0, +19.0] | ours better | +2.9 [+2.1, +3.8] |
-| `free` | +17.9 [+14.0, +22.2] | ours better | +17.7 [+13.7, +21.1] | ours better | +3.3 [+2.5, +4.2] |
-| `coverage_x_detector` | +13.4 [+9.1, +18.0] | ours better | +12.9 [+9.7, +17.1] | ours better | +3.2 [+2.4, +4.0] |
-| `independent_looks` | +11.3 [+8.4, +15.0] | ours better | +13.0 [+10.4, +15.6] | ours better | +3.3 [+2.6, +4.1] |
-| `dependent_looks` | +12.9 [+9.9, +16.3] | ours better | +13.5 [+11.3, +16.1] | ours better | +2.7 [+2.1, +3.4] |
-| `geometry_only` | +22.6 [+17.3, +28.3] | ours better | +26.2 [+21.8, +29.9] | ours better | +4.8 [+3.9, +5.9] |
-| `independent_x_geometry` | +8.3 [+5.4, +11.8] | ours better | +10.8 [+8.5, +13.1] | ours better | +2.0 [+1.5, +2.6] |
-| `dependent_x_geometry` | +9.6 [+6.5, +13.2] | ours better | +12.4 [+9.6, +14.5] | ours better | +2.2 [+1.7, +2.8] |
+| `coverage_veto` | +9.3 [+6.4, +14.3] | mine better | +16.6 [+12.7, +21.4] | mine better | +11.3 [+9.7, +13.3] |
+| `seen` | +14.9 [+11.3, +18.9] | mine better | +15.2 [+11.5, +18.2] | mine better | +2.8 [+2.1, +3.6] |
+| `looks` | +22.2 [+19.1, +27.7] | mine better | +19.1 [+16.6, +24.9] | mine better | +3.6 [+2.8, +4.4] |
+| `best_look` | +17.6 [+13.1, +21.9] | mine better | +14.1 [+11.0, +19.0] | mine better | +2.9 [+2.1, +3.8] |
+| `free` | +17.9 [+14.0, +22.2] | mine better | +17.7 [+13.7, +21.1] | mine better | +3.3 [+2.5, +4.2] |
+| `coverage_x_detector` | +13.4 [+9.1, +18.0] | mine better | +12.9 [+9.7, +17.1] | mine better | +3.2 [+2.4, +4.0] |
+| `independent_looks` | +11.3 [+8.4, +15.0] | mine better | +13.0 [+10.4, +15.6] | mine better | +3.3 [+2.6, +4.1] |
+| `dependent_looks` | +12.9 [+9.9, +16.3] | mine better | +13.5 [+11.3, +16.1] | mine better | +2.7 [+2.1, +3.4] |
+| `geometry_only` | +22.6 [+17.3, +28.3] | mine better | +26.2 [+21.8, +29.9] | mine better | +4.8 [+3.9, +5.9] |
+| `independent_x_geometry` | +8.3 [+5.4, +11.8] | mine better | +10.8 [+8.5, +13.1] | mine better | +2.0 [+1.5, +2.6] |
+| `dependent_x_geometry` | +9.6 [+6.5, +13.2] | mine better | +12.4 [+9.6, +14.5] | mine better | +2.2 [+1.7, +2.8] |
 
 ## The same, per detector: useful No at 5 % wrong No
 

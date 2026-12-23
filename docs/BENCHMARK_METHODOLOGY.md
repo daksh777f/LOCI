@@ -108,10 +108,10 @@ Results are saved to `benchmarks/results/latest.json` and a markdown table is pr
 
 ## Comparison to ANN-Benchmarks Methodology
 
-Our benchmark methodology follows the ANN-Benchmarks approach:
+The benchmark methodology follows the ANN-Benchmarks approach:
 - Pre-computed ground truth from exact search.
 - Recall@k as primary accuracy metric.
 - QPS as primary throughput metric.
 - Separation of build and query phases.
 
-The key difference is that we measure spatiotemporal filtering performance, which ANN-Benchmarks does not cover — their focus is pure vector search without payload filters.
+The key difference is that this one measures spatiotemporal filtering performance, which ANN-Benchmarks does not cover — their focus is pure vector search without payload filters.

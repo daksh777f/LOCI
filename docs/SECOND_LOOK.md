@@ -1,8 +1,8 @@
 # Where should a robot look again? An exploratory result
 
-**Short answer: look first where you have seen least.** That simple order was as good as any rule we
-tried, or nearly so. We had planned a registered test on new rooms to show that a better model of missed
-objects chooses better places. The rooms we already had spoke against it, so we stopped before
+**Short answer: look first where you have seen least.** That simple order was as good as any rule I
+tried, or nearly so. I had planned a registered test on new rooms to show that a better model of missed
+objects chooses better places. The rooms I already had spoke against it, so I stopped before
 downloading any.
 
 Nothing on this page was registered, and all 100 recordings had been used before. All numbers come from
@@ -14,9 +14,9 @@ Nothing on this page was registered, and all 100 recordings had been used before
 A robot has been through a room once. Its detector missed some objects. It has time to check a few places
 again. Which ones?
 
-We replayed this with real room scans (ARKitScenes, recorded by hand, not by a robot). The first half of
+I replayed this with real room scans (ARKitScenes, recorded by hand, not by a robot). The first half of
 a recording is the memory and the second half is the second look. A room has about 11 places of
-1 m x 1 m that the second half shows again. Each rule puts them in order. We count how many of the missed
+1 m x 1 m that the second half shows again. Each rule puts them in order. I count how many of the missed
 objects come back, averaged over every number of places checked: 0.5 means an arbitrary order, and 0.88 to
 0.89 was the best possible.
 
@@ -43,29 +43,29 @@ objects come back, averaged over every number of places checked: 0.5 means an ar
 4. **Whether frames count as independent makes no difference to this order.** It does make a difference to
    the [probability itself](ABSENCE_RESULTS.md#the-main-finding-many-looks-do-not-multiply).
 
-## Why, and why we stopped
+## Why, and why I stopped
 
 Most missed objects had hardly been in view, so the task is mostly exploring and not checking again. Only
-9 (D-FINE) and 39 (OWL-ViT) of the objects had been in view for at least 4 frames. Before we counted them
-we had set a condition for a registered test: at least 40 such objects with each detector, and one rule
+9 (D-FINE) and 39 (OWL-ViT) of the objects had been in view for at least 4 frames. Before I counted them
+I had set a condition for a registered test: at least 40 such objects with each detector, and one rule
 that beats "least seen first" with both. Neither part was met.
 
 Among those few objects, the learned rule with detector scores looked better: +0.071 [0.002, 0.144] and
 +0.062 [-0.003, 0.119]. This is a hint and no more. It rests on 9 and 39 objects and was one of many
-comparisons. It was also clear in only 4 and 3 of 10 random splits of the rooms, and we would have
-reported it as a finding had we looked at one lucky split.
+comparisons. It was also clear in only 4 and 3 of 10 random splits of the rooms, and I would have
+reported it as a finding had I looked at one lucky split.
 
 ## A budget for missed objects
 
-We also let each rule skip places until its own numbers added up to a budget, for example 0.1 missed
-objects per room, and counted the objects really lost (70 rooms). We expected the rule that treats every
+I also let each rule skip places until its own numbers added up to a budget, for example 0.1 missed
+objects per room, and counted the objects really lost (70 rooms). I expected the rule that treats every
 frame as an independent look to skip too much. With a budget of 0.1 it lost 0.071 [0.014, 0.129] with
 D-FINE and 0.157 [0.057, 0.271] with OWL-ViT. Both intervals include 0.1, so an overrun is not shown.
 
 ## What would answer the question
 
 Recordings in which a robot comes back to places it had already seen well, with annotated objects that the
-detector missed the first time. Our scans hold too few of those cases.
+detector missed the first time. These scans hold too few of those cases.
 
 ## Reproduce
 

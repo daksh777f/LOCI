@@ -46,7 +46,7 @@ The false-look rate is how often a strategy says "I looked there" when no frame 
 
 **Correction, 23 December 2026.** The registration called a retrospective, occlusion-aware,
 time-windowed coverage query the candidate contribution. A wider search shows that others published
-the idea first. We have not compared this index with any of the systems below.
+the idea first. I have not compared this index with any of the systems below.
 
 * Khronos ([arXiv 2402.13817](https://arxiv.org/abs/2402.13817)) checks a point against rays from past
   views in a time window and returns present, absent or unobserved, with occlusion handled. Its rays

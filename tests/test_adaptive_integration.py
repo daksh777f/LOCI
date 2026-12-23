@@ -91,7 +91,7 @@ class TestAdaptiveEnabled:
         assert results[0].x == 0.1
 
     def test_hot_cells_detected(self):
-        # Use a low density threshold so we can trigger hot cells easily
+        # Use a low density threshold to trigger hot cells easily
         from loci.spatial.adaptive import AdaptiveResolution
 
         c = LocalLociClient(

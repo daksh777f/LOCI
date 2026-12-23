@@ -95,7 +95,7 @@ def test_expired_detections_evicted_from_buffer() -> None:
     ing._update_consensus("keys", cx=0.5, cy=0.5, confidence=0.7, timestamp_ms=0, depth_m=None)
     # Second detection at t=600 — first has expired (window=500ms)
     ing._update_consensus("keys", cx=0.5, cy=0.5, confidence=0.8, timestamp_ms=600, depth_m=None)
-    # With the expired entry evicted, we only have 1 fresh entry — no consensus
+    # With the expired entry evicted, only 1 fresh entry is left — no consensus
     ing._memory.observe.assert_not_called()
 
 

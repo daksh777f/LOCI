@@ -83,7 +83,7 @@ that get a No.
   when it saw 5 to 25 % of the place, and in 0.9 % when it saw at least 75 % (exploratory).
 * **Low scores help a little.** Using scores below the detection threshold adds 3.0 points [0.7, 5.7] of
   correct Nos at 5 % wrong ones, over a rule that only knows where the camera looked.
-* **A published idea does as well as ours.** Our rule is not measurably better than ECROM's evidence term
+* **A published idea does as well as mine.** My rule is not measurably better than ECROM's evidence term
   plus class frequency (+1.0 points [-0.9, 4.3]). `loci.spatial.absence` therefore uses a simpler form
   of that.
 
@@ -101,7 +101,7 @@ that get a No.
 * One laptop. Latencies are not from a robot's computer.
 * The robot data are one public dataset recorded in one hall. The absence study uses handheld scans of
   homes, not a robot.
-* The annotations of the absence study have gaps. The author looked at 48 confident detections far from
+* The annotations of the absence study have gaps. I looked at 48 confident detections far from
   any annotated object of the class. 14 of them, and at most 20, show a real object that is not
   annotated as that class ([details](ABSENCE_RESULTS.md#are-the-empty-places-empty)).
 * No result here shows that a robot does its task better because of this memory. That is not yet

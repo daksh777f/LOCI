@@ -16,14 +16,14 @@ Mean of the two detectors on the 40 test rooms, from
 
 | Rule | Useful No at 5 % wrong No | At 10 % |
 |---|---:|---:|
-| Low scores plus coverage (ours) | 49.6 % | 62.2 % |
+| Low scores plus coverage (mine) | 49.6 % | 62.2 % |
 | ECROM's term plus class frequency | 48.6 % | 61.2 % |
 | Coverage and class, no scores | 46.5 % | 61.6 % |
 | ECROM's term alone | 39.5 % | 51.2 % |
 | Every frame an independent look | 38.3 % | 49.2 % |
 | Share of the place seen | 34.7 % | 47.0 % |
 
-The first two are not measurably apart. ECROM's term is our own implementation of one part of
+The first two are not measurably apart. ECROM's term is my own implementation of one part of
 [that system](https://arxiv.org/abs/2610.00330); its authors did not check it.
 
 ## Test your own rule
@@ -74,11 +74,11 @@ python -m benchmarks.absence.features reserve
 `benchmarks/data/absence/models/` under the names given there; the script refuses any other file.
 
 D-FINE ran on an Intel GPU through OpenVINO. Without one, set `ABSENCE_DFINE_ON_CPU=1`. The scores can
-then differ slightly from ours.
+then differ slightly from mine.
 
 ## Please keep in mind
 
-* The test rooms were blind only for our registered run. Whoever tunes on them now can overfit, so say how
+* The test rooms were blind only for my registered run. Whoever tunes on them now can overfit, so say how
   you chose your rule, and prefer the development rooms.
 * The annotations have gaps: of 48 confident detections far from any annotation, 14 to 20 showed a real
   object ([details](../../docs/ABSENCE_RESULTS.md#are-the-empty-places-empty)).

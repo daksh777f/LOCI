@@ -86,7 +86,7 @@ def _env_int(name: str, default: int) -> int:
 
 
 def load_config() -> ServerConfig:
-    """Read server configuration from the environment (validating as we go)."""
+    """Read server configuration from the environment (validating on the way)."""
     mode = os.environ.get("LOCI_MCP_MODE", "local").strip().lower() or "local"
     if mode not in _VALID_MODES:
         raise RuntimeError(f"LOCI_MCP_MODE must be one of {list(_VALID_MODES)}, got {mode!r}")

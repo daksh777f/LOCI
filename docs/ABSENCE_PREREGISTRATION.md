@@ -1,5 +1,8 @@
 # Pre-registration: when may a robot's memory say "No, it was not there"?
 
+> On 23 December 2026, after the test, I changed "we" to "I" on this page. The text as it was registered
+> is in commit [`b2f1609`](https://github.com/daksh777f/LOCI/commit/b2f1609).
+
 Registered 2026-12-23, before any image, depth map or box of a calibration or test room was
 downloaded. Results go to `docs/ABSENCE_RESULTS.md` and `benchmarks/results/absence.json`, including
 the ones that fail.
@@ -34,7 +37,7 @@ object that was there.
   [arXiv 2612.04232](https://arxiv.org/abs/2612.04232).
 * Conformal risk control: [arXiv 2208.02814](https://arxiv.org/abs/2208.02814).
 
-What we did not find in our search is a comparison of these evidence rules on real recordings, asked
+What I did not find in my search is a comparison of these evidence rules on real recordings, asked
 about a place and a time, with regions known to be empty, and with a bound on the wrong Nos in rooms
 the system has not seen. That is the result of a limited search, not proof that none exists.
 
@@ -95,12 +98,12 @@ the region rules out a No. The rules then rank the remaining queries by their ev
 | `coverage_veto` | `learned_coverage`, but never No where the detector gave even a weak score (a lower detection threshold) |
 | **`soft_evidence`** | `learned_coverage` plus the highest score the detector gave the class there |
 
-**Ours is `soft_evidence`.** It is a small model on known ingredients; what is tested is whether
+**Mine is `soft_evidence`.** It is a small model on known ingredients; what is tested is whether
 putting them together answers more questions at the same error rate.
 
-`score_times_opportunity` is our implementation of one term of ECROM, fitted on our development
+`score_times_opportunity` is my implementation of one term of ECROM, fitted on my development
 rooms. It is not the whole ECROM system, and the authors did not check it. It does not know how common
-a class is, and ours does. `score_opportunity_and_class` removes that difference.
+a class is, and mine does. `score_opportunity_and_class` removes that difference.
 
 Fitted parameters are in `benchmarks/absence/fitted.json` and `settings.json`. They come from the 30
 development rooms and are not changed afterwards.
@@ -142,7 +145,7 @@ Useful No, `soft_evidence` minus the rival, averaged over the two detectors, on 
 | `coverage_x_detector` | +0.165 [+0.073, +0.238] | +0.139 [+0.065, +0.201] |
 | `seen` | +0.179 [+0.091, +0.244] | +0.166 [+0.090, +0.222] |
 
-So we expect a small gain over `learned_coverage`, not established there, and **no** clear gain over
+So I expect a small gain over `learned_coverage`, not established there, and **no** clear gain over
 ECROM's term once it knows the class.
 
 Misses when frames count as independent looks, on the same 17 rooms. One case is an annotated object
@@ -177,7 +180,7 @@ after the fact. They are also reported per detector.
   whose predicted chance of a miss is at most 5 %: the detector misses at least twice as many as
   predicted. Supported for a detector if the lower end of the interval of observed / predicted is
   above 2, at 2 frames per second. 1 and 0.5 per second are reported too.
-* **S1 (secondary).** `soft_evidence` against `score_opportunity_and_class`, on the same measure. We
+* **S1 (secondary).** `soft_evidence` against `score_opportunity_and_class`, on the same measure. I
   do not predict a winner.
 
 Reported without a hypothesis: ECROM's bare term, `coverage_veto`, `score_and_class`, the
@@ -185,14 +188,14 @@ single-number rules, `split`, and results per class, window, region size and sha
 
 **The bound.** For every rule a threshold is chosen on the 30 calibration rooms by conformal risk
 control with a target of 10 % wrong No. If rooms are exchangeable, the *average* wrong No in new rooms
-is at most 10 % by mathematics, so this is not a hypothesis. We report the wrong and useful Nos on the
+is at most 10 % by mathematics, so this is not a hypothesis. I report the wrong and useful Nos on the
 test rooms at that threshold, and over 1,000 redraws of 30 calibration and 40 test rooms from the 70:
 the average, which checks the code, and how often a set of 40 rooms ends above 10 %, which shows how
 much a single deployment can differ from the average.
 
-**What would count against us.** If H1 fails, low scores add nothing measurable once coverage is
-modelled. If S1 shows no difference, a published term plus class frequency is as good as our rule, and
-we will say so. If `score_and_class` matches `soft_evidence`, then knowing where the camera looked
+**What would count against my rule.** If H1 fails, low scores add nothing measurable once coverage is
+modelled. If S1 shows no difference, a published term plus class frequency is as good as my rule, and
+I will say so. If `score_and_class` matches `soft_evidence`, then knowing where the camera looked
 adds little for places that were at least partly seen. Each of these will be stated at the top of the
 results.
 

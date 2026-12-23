@@ -289,7 +289,7 @@ class EdgeMemoryStore:
         }
 
     def apply_cloud_roles(self, updates: dict[str, dict]) -> None:
-        """Record the cloud's role verdict (merged / previous / current) on our own points.
+        """Record the cloud's role verdict (merged / previous / current) on this device's points.
 
         Roles are cloud metadata, not new content, so the device-owned ``version`` is untouched.
         """

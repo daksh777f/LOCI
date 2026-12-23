@@ -37,7 +37,7 @@ from benchmarks.absence.rules import DETECTORS, Feat, curves, measure
 CACHE = DATA / "bench"
 AGAINST = {  # what a new rule is compared with: name on the page -> rule of the study
     "ECROM's term plus class frequency": "score_opportunity_and_class",
-    "Low scores plus coverage (ours)": "soft_evidence",
+    "Low scores plus coverage (mine)": "soft_evidence",
     "Coverage and class, no scores": "learned_coverage",
     "ECROM's term alone": "score_times_opportunity",
     "Every frame an independent look": "independent_looks",

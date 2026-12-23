@@ -8,7 +8,7 @@ primary_region = "iad"
 [build]
   dockerfile = "api/Dockerfile"
   build-context = ".."
-  # Build context is repo root so we can COPY loci/ and pyproject.toml
+  # Build context is repo root so that the build can COPY loci/ and pyproject.toml
 
 [env]
   LOCI_VECTOR_SIZE    = "512"

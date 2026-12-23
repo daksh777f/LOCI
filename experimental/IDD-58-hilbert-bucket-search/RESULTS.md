@@ -2,7 +2,7 @@
 
 ## Executive Summary
 
-We evaluated 4 hypotheses for improving Hilbert-bucket vector search performance
+This experiment evaluated 4 hypotheses for improving Hilbert-bucket vector search performance
 in LOCI-DB. **Two approaches are recommended for production adoption:**
 
 1. **Hypothesis A (Rust 4D Enumeration)**: the **serial** implementation is

@@ -2,7 +2,7 @@
 
 The Judge agent is deliberately isolated from the original concept.
 It receives only:
-- The thesis (what we were trying to improve and why)
+- The thesis (what the experiment tried to improve and why)
 - The test results for each variant (scores + metrics)
 
 It MUST NOT see the original concept or the variant content.

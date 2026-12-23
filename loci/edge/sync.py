@@ -27,7 +27,9 @@ from loci.temporal.consolidation import ConsolidationPolicy, consolidate_states
 @dataclass
 class PullReport:
     pulled: int = 0
-    roles_updated: int = 0  # cloud verdicts (merged / previous / current) applied to our own points
+    roles_updated: int = (
+        0  # cloud verdicts (merged / previous / current) applied to this device's points
+    )
     bytes_received: int = 0
     link_down: bool = False
 
@@ -57,8 +59,8 @@ class SyncDiff:
     to_push: list[str] = field(default_factory=list)
     to_pull: list[str] = field(default_factory=list)
     in_sync: list[str] = field(default_factory=list)
-    reconcile: list[str] = field(default_factory=list)  # cloud copy is newer than ours
-    role_updates: list[str] = field(default_factory=list)  # cloud verdicts we have not applied
+    reconcile: list[str] = field(default_factory=list)  # cloud copy is newer than the local one
+    role_updates: list[str] = field(default_factory=list)  # cloud verdicts not applied yet
     held_local: dict[str, str] = field(default_factory=dict)  # id -> why it stays here
     awaiting_summary: list[str] = field(default_factory=list)
     local_digest: str = ""
@@ -243,8 +245,8 @@ class SyncEngine:
 
         * Other devices' memories (and cloud insights) go into the fleet mirror when
           missing or when the role revision is newer.
-        * For our own points, only the cloud's role verdict (merged / previous /
-          current) is applied; our content and version are never overwritten.
+        * For this device's own points, only the cloud's role verdict (merged / previous /
+          current) is applied; local content and version are never overwritten.
 
         Offline, it reports ``link_down`` and changes nothing.
         """
