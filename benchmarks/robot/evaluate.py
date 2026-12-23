@@ -24,6 +24,7 @@ SCENES, TEST = (2, 3, 4, 5, 6), (2, 4, 5, 6)
 NEAR_M, MOVED_M = 0.15, 0.30  # the same place; a place too close to be sure that it is another one
 HALF_M, HEIGHT_M = 0.10, 0.10  # the place: a box of 20 x 20 x 10 cm that stands on the label
 SURFACE_M, EDGE_M = 0.12, 0.05
+STACKED_M = 0.30  # an object can stand on another one
 YES = {"dfine": 0.4, "owlvit": 0.2}  # confident scores of the absence study
 MIN_SEEN, ENOUGH = 0.05, 0.5
 PARTS = 5
@@ -77,8 +78,8 @@ def load(scene: int) -> Visit:
     tables = (d / "labels" / "table.txt").read_text().split("center:")[1:]
     for k, table in enumerate(tables):
         labels = d / "labels" / f"{k}.anno"
-        if not labels.exists():
-            continue
+        if not labels.exists() or not labels.read_text().strip():
+            continue  # empty or missing: nobody says whether this surface was checked
         outline = numbers(table)[3:].reshape(-1, 3)
         height = float(re.search(r"height: ([\d.]+)", table)[1])  # type: ignore[index]
         rows = []
@@ -86,7 +87,7 @@ def load(scene: int) -> Visit:
             if m := re.match(r"(\d+)\S* \(\d+\): (.+)", line):
                 t = [float(x) for x in m[2].split()]
                 rows.append((int(m[1]), t[3], t[7], t[11]))
-        if any(abs(r[3] - height) > SURFACE_M for r in rows):
+        if any(not -SURFACE_M <= r[3] - height <= STACKED_M for r in rows):
             raise ValueError(f"scene {scene}: the labels {k}.anno are not on surface {k}")
         objects += rows
         v.surfaces.append(np.column_stack([outline[:, :2], np.full(len(outline), height)]))

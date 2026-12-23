@@ -13,6 +13,7 @@ import http.client
 import struct
 import sys
 import time
+import urllib.error
 import urllib.request
 import zlib
 from concurrent.futures import ThreadPoolExecutor
@@ -26,16 +27,19 @@ STEP = 1 << 20
 
 
 def part(url: str, start: int, n: int) -> bytes:
-    for t in range(100):
+    for _ in range(100):
+        wait = 5
         try:
             ask = urllib.request.Request(url, headers={"Range": f"bytes={start}-{start + n - 1}"})  # noqa: S310
             with urllib.request.urlopen(ask, timeout=90) as f:  # noqa: S310
                 data: bytes = f.read()
                 if f.status == 206 and len(data) == n:
                     return data
+        except urllib.error.HTTPError as e:  # 429: the server allows 90 requests per minute
+            wait = int(e.headers.get("Retry-After") or 60) + 2
         except (OSError, http.client.HTTPException):
             pass
-        time.sleep(min(5 * (t + 1), 120))
+        time.sleep(wait)
     raise SystemExit("the server does not answer; run the command again to continue")
 
 
@@ -57,7 +61,7 @@ def recording(scene: int) -> None:
 
     unpack, crc = zlib.decompressobj(-15), 0
     new = DATA / f"scene{scene}.tmp"
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(2) as pool:
         files = list(pool.map(get, range(-(-info.compress_size // STEP))))
     with open(new, "wb") as f:
         for p in files:

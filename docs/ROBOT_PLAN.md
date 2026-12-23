@@ -71,6 +71,17 @@ interval that draws whole objects.
   after I had seen that.
 * On visit 3, 1 of 13 well-seen cases had no detection by D-FINE and 2 of 13 by OWL-ViT.
 
+## Two repairs after the labels were opened, before any result
+
+The first run stopped at a check of the label files, before it computed anything. The rule, the
+names and the limits did not change.
+
+* In visit 6 a soup can stands on a coffee can, 13 cm above the counter. My check allowed 12 cm
+  between a label and its surface. It now allows 30 cm for objects on objects. A place that high
+  still counts as "surface not labelled", as before.
+* The label files of surface 1 in visits 2, 4 and 5 exist, but they are empty. The code would have
+  read that as "checked and empty". It now leaves them out, as the table above says.
+
 ## Limits known now
 
 * One kitchen, one robot, about six objects in a visit. This is a **case study**. It can show that the
