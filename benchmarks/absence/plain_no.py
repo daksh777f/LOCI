@@ -1,9 +1,10 @@
-"""Exploratory: how wrong is "nothing was detected there, so No", by how much of the place was seen?
+"""Exploratory: "nothing was detected there, so No", by how much of the place was seen.
 
     python -m benchmarks.absence.plain_no <part>
 
-No evidence rule: every query without a confident detection is answered No. Rooms weigh the same, as
-in the registered analysis; a room without a query of a kind is left out of that kind's average.
+No evidence rule: every query without a confident detection is answered No. Wrong No is the share of
+the places with the object that get a No, not the share of the Nos that are wrong. Rooms weigh the
+same, as in the registered analysis; a room without a query of a kind does not enter its average.
 Written after the test run; it changes no registered result.
 """
 

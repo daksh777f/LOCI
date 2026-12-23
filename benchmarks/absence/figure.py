@@ -132,11 +132,11 @@ def seen(d: dict) -> str:
     top = max(d[s][k]["wrong_no"]["value"] for s in ("dfine", "owlvit") for k in rows)
     x0, scale = 136, 400 / top
     out = [
-        text(20, 30, "“Not detected, so No” depends on how much was seen", 17, font_weight="600"),
+        text(20, 30, "How often an object that is there goes undetected", 17, font_weight="600"),
         text(
             20,
             50,
-            "How often that No is wrong, by the share of the place the camera saw",
+            "Places with the object where nothing was detected, by the share of the place seen",
             12,
             MUTED,
         ),

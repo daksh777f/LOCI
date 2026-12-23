@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 372" width="620" height="372" role="img" aria-label="Wrong No by share of the place seen" font-family="system-ui, Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="620" height="372" fill="#ffffff"/>
-<text x="20.0" y="30.0" font-size="17" fill="#191919" font-weight="600">“Not detected, so No” depends on how much was seen</text>
-<text x="20.0" y="50.0" font-size="12" fill="#666666">How often that No is wrong, by the share of the place the camera saw</text>
+<text x="20.0" y="30.0" font-size="17" fill="#191919" font-weight="600">How often an object that is there goes undetected</text>
+<text x="20.0" y="50.0" font-size="12" fill="#666666">Places with the object where nothing was detected, by the share of the place seen</text>
 <rect x="136" y="66" width="11" height="11" rx="2" fill="#257de0"/>
 <text x="153.0" y="76.0" font-size="12" fill="#666666">D-FINE</text>
 <rect x="226" y="66" width="11" height="11" rx="2" fill="#f47230"/>
