@@ -141,7 +141,7 @@ together, and answers the questions embodied systems actually ask:
 | Built for | any embedding | chat and text facts | **sensor and world-model embeddings in space and time** |
 | `(x, y, z, t)` as a first-class index | payload filters you wire up yourself | not applicable | **Hilbert-bucketed 4D address** |
 | Space + time + similarity in one call | DIY | not applicable | **one `query(...)`** |
-| "Is this new?" | not built in | not built in | **calibrated novelty score** |
+| "Is this new?" | not built in | not built in | **novelty score** (1 − best similarity) |
 | Trajectories and causal links | not built in | not built in | **built in** |
 | Memory that ages gracefully | TTL / delete | varies | **episodic → summary consolidation, bounded storage** |
 | Infra needed to try it | a server | varies | **none** (in-process), or Qdrant for production |
@@ -505,7 +505,7 @@ QDRANT_URL=http://localhost:6333 python benchmarks/vs_naive_qdrant.py  # against
 Results are written to `benchmarks/results/` and printed as markdown tables.
 See [docs/BENCHMARK_METHODOLOGY.md](docs/BENCHMARK_METHODOLOGY.md) for the
 replication guide and [RFC-0001](docs/RFC-0001-memory-for-world-models.md) for
-where we think the real moat is.
+the design.
 
 <details>
 <summary><b>How does LOCI compare to SpatCode and TANNS?</b></summary>
@@ -567,7 +567,7 @@ find it again.
 - [ARCHITECTURE.md](ARCHITECTURE.md): system design
 - [docs/MCP_SERVER.md](docs/MCP_SERVER.md): MCP server reference
 - [docs/WORLD_MODEL_INTEGRATION.md](docs/WORLD_MODEL_INTEGRATION.md): world-model integration guides
-- [docs/NOVELTY.md](docs/NOVELTY.md): novelty claims vs prior art
+- [docs/NOVELTY.md](docs/NOVELTY.md): LOCI next to related work
 - [docs/BENCHMARK_METHODOLOGY.md](docs/BENCHMARK_METHODOLOGY.md): benchmark replication guide
 - [docs/RFC-0001-memory-for-world-models.md](docs/RFC-0001-memory-for-world-models.md): strategic direction
 

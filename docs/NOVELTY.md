@@ -1,4 +1,9 @@
-# LOCI — Novelty Claims vs Prior Art
+# LOCI next to related work
+
+This page compares what the projects describe in their papers and documentation. A ✗ means "not part
+of that project's published description", not "impossible with it". Where we say we did not find
+something, that is the result of a limited search, not proof that it does not exist. Speed and
+accuracy statements refer to result files in `benchmarks/results/`.
 
 ## Comparison Table
 
@@ -12,7 +17,7 @@
 | World model adapters | ✓ | ✗ | ✗ | ✗ | ✗ |
 | Cross-session persistence | ✓ | ✗ | ✗ | ✗ | ✗ |
 
-## Per-Innovation Analysis
+## Part by part
 
 ### 1. 4D Hilbert Spatial Bucketing
 
@@ -28,7 +33,7 @@
 
 **What LOCI adds:** Points are encoded at three Hilbert resolutions (p=4, 8, 12). Queries use an integer Hilbert pre-filter with overlap_factor (default 1.2 = 20% expansion), then apply exact coordinate post-filtering. The default query path starts at the coarsest resolution, while `adaptive=True` can promote denser regions to finer stored resolutions.
 
-**Why it matters:** Preserves recall@k parity with brute-force search while maintaining the speed advantage of integer-set filtering. SpatCode sacrifices exact geometric range queries for soft retrieval; LOCI preserves deterministic spatial boundaries while fixing boundary-recall degradation through overlap plus authoritative exact filtering.
+**Why it matters:** The exact filter decides, so results respect the box you asked for. SpatCode makes a different trade: soft matching instead of exact boundaries. On Qdrant Edge the integer filter gave no speed benefit over plain range filters at the same recall ([FILTER_STRATEGIES.md](FILTER_STRATEGIES.md)), so the Edge store does not use it.
 
 ### 3. Bounded Temporal Storage with Episodic-to-Semantic Aging
 
@@ -36,31 +41,31 @@
 
 **What LOCI adds:** All raw states live in one payload-indexed `loci_data` collection; time-windowed queries use an indexed `timestamp_ms` range filter. Epochs are a logical unit of aging: when a raw epoch leaves the configured raw window, consolidation folds it into per-scene centroid summaries in a companion `loci_summary` collection, and retention purges expired raw points with cutoff-based deletes. Queries search raw and summary data together (concurrently in the async client), so old data stays findable at reduced fidelity while storage stays bounded.
 
-**Why it matters:** Enables a fixed storage budget over unbounded ingest (the flight-recorder property), cross-session persistence, and multi-agent memory sharing — with every operation O(1) in collection count. TANNS's single-graph approach cannot support these operational concerns.
+**Why it matters:** Enables a fixed storage budget over unbounded ingest (the flight-recorder property), cross-session persistence, and multi-agent memory sharing. TANNS addresses a different problem: fast search under time filters.
 
-### 4. Predict-Then-Retrieve (Strongest Claim)
+### 4. Predict-Then-Retrieve
 
-**What exists:** HyDE (ACL 2023) generates hypothetical documents for retrieval. No existing system applies this concept to spatiotemporal world models.
+**What exists:** HyDE (ACL 2023) generates hypothetical documents for retrieval. We did not find a memory layer that offers the same step for world-model states.
 
 **What LOCI adds:** An atomic pipeline: (1) call user's world model predictor to generate a predicted future-state embedding, (2) retrieve historical states matching that prediction, optionally constrained by spatial bounds or an explicit time window, (3) compute a combined similarity score, (4) return a prediction_novelty score.
 
-**Why it matters:** This turns a vector database into a novelty detector for physical agents. A robot with LOCI can answer "Have I seen a situation like what I'm about to encounter?" before acting. No prior system provides this primitive.
+**Why it matters:** A robot can ask "Have I seen a situation like what I'm about to encounter?" before acting. Whether this improves a robot's decisions is not yet measured.
 
 ### 5. Novelty Detection Score
 
-**What exists:** No existing vector database provides a quantified novelty metric from retrieval results.
+**What exists:** Distance to the nearest stored example is a standard novelty measure. Any vector database returns the similarity it can be computed from.
 
-**What LOCI adds:** `prediction_novelty ∈ [0, 1]` computed from the predict-then-retrieve pipeline. 0.0 = "I've seen this before" (strong historical match). 1.0 = "This is new territory" (no historical analog).
+**What LOCI adds:** `prediction_novelty ∈ [0, 1]` returned with every predict-then-retrieve call: 1 minus the best cosine similarity. 0.0 = "I've seen this before" (strong historical match). 1.0 = "This is new territory" (no historical analog).
 
-**Why it matters:** Enables autonomous agents to modulate behavior based on situational familiarity: use cached experience for known situations, proceed cautiously in novel ones.
+**Why it matters:** An agent can treat familiar and unfamiliar situations differently. The number is not calibrated: it is not a probability, and a useful cut-off depends on the embedding model.
 
 ### 6. World Model Adapters
 
-**What exists:** No existing spatiotemporal database provides ready-to-use integrations with specific world model architectures.
+**What exists:** World models ship their own data formats. Connecting one to a database is left to the user.
 
-**What LOCI adds:** Production adapters for V-JEPA 2 (Meta FAIR), DreamerV3 (Hafner et al.), and generic numpy/torch models. Each adapter handles the specific output format and maps it to LOCI's WorldState schema.
+**What LOCI adds:** Adapters for V-JEPA 2 (Meta FAIR), DreamerV3 (Hafner et al.), and generic numpy/torch models. Each adapter handles the specific output format and maps it to LOCI's WorldState schema.
 
-**Why it matters:** Reduces integration friction from days to minutes. A researcher can plug LOCI into their existing V-JEPA 2 or DreamerV3 pipeline with ~5 lines of code.
+**Why it matters:** Less glue code to write for these models.
 
 ### 7. Cross-Session Persistence
 
