@@ -10,7 +10,7 @@ trajectories.
 ## Install
 
 ```bash
-pip install "loci-stdb[mcp]"
+pip install "loci-stdb[mcp] @ git+https://github.com/daksh777f/LOCI.git"
 ```
 
 The `mcp` extra pulls in the official MCP Python SDK (`mcp>=1.2,<2`).
