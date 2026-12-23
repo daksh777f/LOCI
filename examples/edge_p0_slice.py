@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """P0 vertical slice: a patrol robot remembers offline, then syncs on reconnect.
 
     pip install -e ".[edge]" && python examples/edge_p0_slice.py

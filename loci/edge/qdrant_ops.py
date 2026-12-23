@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Every Qdrant Edge call, timed and recorded: the data behind the UI's "Qdrant Edge inspector".
 
 :class:`InstrumentedShard` is a transparent proxy around ``qdrant_edge.EdgeShard``. It forwards

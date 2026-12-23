@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """A box query on the edge store uses range conditions only and returns the exact top-k."""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 # ruff: noqa: E501  (caption strings are prose)
 """Scripted walkthrough of the mission-control UI: records a video and checks the story.
 

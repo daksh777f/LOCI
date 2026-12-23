@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Space-time conflict resolution: which sightings are the same thing, and where is it now?
 
 Two devices that saw the same object offline both report it. Instead of picking a

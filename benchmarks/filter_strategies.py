@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 # ruff: noqa: E501  (long lines are Markdown table rows in the report renderer)
 """Pre-registered comparison of filter strategies for spatiotemporal robot memory.
 

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Sightline memory: index what each observation looked at, not where the robot stood.
 
 Every observation stores its camera pose and a coarse depth grid (48 bytes at the

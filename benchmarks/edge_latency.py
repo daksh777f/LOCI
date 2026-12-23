@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Offline search latency and recall on the Qdrant Edge store.
 
     python benchmarks/edge_latency.py [--n 10000] [--dim 384] [--queries 200]

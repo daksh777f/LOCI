@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """One contract, every cloud: LocalCloud and QdrantServerCloud must behave identically.
 
 The Qdrant Server variant runs against qdrant-client's in-process engine (``:memory:``). Set
