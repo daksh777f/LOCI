@@ -1,0 +1,45 @@
+{
+  "source": "TUM RGB-D benchmark, CC BY 4.0, https://cvg.cit.tum.de/data/datasets/rgbd-dataset",
+  "image_model": "Qdrant/clip-ViT-B-32-vision",
+  "text_model": "Qdrant/clip-ViT-B-32-text",
+  "max_gt_gap_s": 0.02,
+  "max_frames": null,
+  "sequences": {
+    "pioneer_360": {
+      "sequence": "pioneer_360",
+      "url": "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/rgbd_dataset_freiburg2_pioneer_360.tgz",
+      "archive_sha256": "35bd9d764e29a52a90c166ae93fe648a1c540f636c5f690d87aca5f884e2c8ce",
+      "archive_bytes": 660816325,
+      "rgb_frames": 1225,
+      "frames_with_pose": 1225,
+      "seconds": 349.4
+    },
+    "pioneer_slam": {
+      "sequence": "pioneer_slam",
+      "url": "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/rgbd_dataset_freiburg2_pioneer_slam.tgz",
+      "archive_sha256": "f05a702c9aa0379de7d14067adeade21af1f23939de7cf7e5affa6a9fb896bf6",
+      "archive_bytes": 1626343043,
+      "rgb_frames": 2921,
+      "frames_with_pose": 2872,
+      "seconds": 744.9
+    },
+    "pioneer_slam2": {
+      "sequence": "pioneer_slam2",
+      "url": "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/rgbd_dataset_freiburg2_pioneer_slam2.tgz",
+      "archive_sha256": "67f6c8458e7d9010e0a816ee893f862d27da99fa9d86a711b8c70c4b84e1a077",
+      "archive_bytes": 1183281970,
+      "rgb_frames": 2113,
+      "frames_with_pose": 2074,
+      "seconds": 526.6
+    },
+    "pioneer_slam3": {
+      "sequence": "pioneer_slam3",
+      "url": "https://cvg.cit.tum.de/rgbd/dataset/freiburg2/rgbd_dataset_freiburg2_pioneer_slam3.tgz",
+      "archive_sha256": "d5f22fe467dca5ba59e8ba3c654633b367cded2d76c9ad40e5ba4512541e6533",
+      "archive_bytes": 1438276880,
+      "rgb_frames": 2544,
+      "frames_with_pose": 2488,
+      "seconds": 563.2
+    }
+  }
+}

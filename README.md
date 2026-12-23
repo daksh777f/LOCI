@@ -50,18 +50,33 @@ make setup     # no Docker, no Qdrant Server, no API key
 make fleet     # mission control + 2 edge-device processes at http://127.0.0.1:8765
 make verify    # 12 checks on synthetic ground truth, fails loudly
 make eval      # public human-labelled datasets (STS-B, MSRP, SICK), SHA-256 pinned
+make eval-real     # same, with all-MiniLM-L6-v2 (downloads the model)
+make eval-spatial  # spatiotemporal accuracy vs brute force (synthetic, minutes)
 ```
 
 | Measured | Result | Data |
 |:--|:--|:--|
-| Paraphrase retrieval on Qdrant Edge, 495 queries among 9,225 real sentences | hybrid recall@10 **0.988**, BM25 p95 1.3 ms | real, public |
-| Answer gate: answerable vs unanswerable questions | ROC-AUC 0.894 (answers 12% of unanswerable: reported, not hidden) | real, public |
+| **Spatiotemporal correctness.** Top-10 recall vs brute force for "memories inside this 3D box and time window" (8 seeds, 20,000 states each, 9 box and window sizes) | **100%** top-10 recall, **100%** set recall and precision. Class precision@10 **88.5 ± 1.9%**, equal to the exact oracle. A plain vector search with a post-filter reaches 1.2% (k=10) to 66.8% (k=1000). Chance: 8.3%. [result](benchmarks/results/spatiotemporal_accuracy.md) | synthetic, brute-force ground truth |
+| Text paraphrase retrieval on Qdrant Edge: 495 queries among 9,225 unique sentences from the STS-B, MSRP and SICK test sets (5 query samples) | all-MiniLM-L6-v2: dense recall@1 0.911 ± 0.015, recall@10 0.994 ± 0.006. BM25 alone: 0.894 ± 0.007 and 0.971 ± 0.011. Hybrid: 0.908 ± 0.010 and 0.994 ± 0.004. [result](benchmarks/results/edge_real_eval.md) | public, human-labelled, real embedder (STS-B Spearman 0.82) |
+| Answer gate: answerable vs unanswerable questions (same data) | ROC-AUC 0.966 ± 0.005; at threshold 0.5 answers 13.4% of unanswerable questions (reported, not hidden) | public, human-labelled, real embedder |
 | Bytes sent vs sending everything / events kept | **14.7%** / **100%** (place-blind dedupe: 88%) | synthetic ground truth |
 | Device process crash (`kill -9`) mid-outage | restart, backlog delivered, nothing lost | end-to-end test |
 | Conflict engine on labelled pairs | 80 / 80 | synthetic ground truth |
 
-Semantic numbers above use a labelled hashed stand-in embedder; set `LOCI_EMBEDDER=fastembed` for a
-real model. Read the [platform guide](docs/EDGE_PLATFORM.md) (goal-by-goal mapping, Qdrant features,
+**What these numbers do and do not show.**
+
+* The text rows measure paraphrase retrieval on text. They say nothing about place or time.
+* Fusion does not beat the dense model alone: hybrid and dense are within noise at recall@1 and
+  recall@10 (their 95% intervals overlap). Hybrid beats
+  BM25 by +0.013 ± 0.009 at recall@1 and +0.022 ± 0.012 at recall@10. Its median latency is 3.37 ms, against 1.81 ms for dense (first query sample).
+* BM25 alone already reaches recall@10 0.971. Keyword search is a strong baseline on this data.
+* The spatiotemporal row is a controlled test on synthetic trajectories. It shows the index returns exactly
+  what a brute-force scan returns. It does not show accuracy on a real robot or real video.
+* The earlier "recall@10 0.988" figure came from a lexical hashed stand-in embedder, not a language model.
+  That run is kept as `edge_real_eval_standin.md` and is labelled as a keyword baseline.
+* Methods, baselines, seeds and limitations: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+Read the [platform guide](docs/EDGE_PLATFORM.md) (goal-by-goal mapping, Qdrant features,
 data honesty, **known limitations**), the [demo script](docs/DEMO_SCRIPT.md), or watch the
 [2-minute recording](docs/assets/edge-demo.webm).
 
