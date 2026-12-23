@@ -71,17 +71,21 @@ not new; the results page names earlier work.
 
 Registered in [ABSENCE_PREREGISTRATION.md](ABSENCE_PREREGISTRATION.md), reported in
 [ABSENCE_RESULTS.md](ABSENCE_RESULTS.md). Real room scans recorded by hand (ARKitScenes), 40 test
-rooms, two object detectors, test run once.
+rooms, two object detectors, test run once. *Wrong No* means: of the places with the object, the share
+that get a No.
 
-* **Many looks do not multiply.** Where the product of per-frame misses predicts that D-FINE misses
-  0.6 % of the objects, it misses 7.6 %: 11.9 times as many [7.4, 17.3]. For OWL-ViT it is 11.5 times
-  [5.9, 18.8]. The chance per frame is about right; multiplying it is what fails.
-* **How much was seen decides.** "Not detected, so No" is wrong in 40.8 % of the cases when D-FINE saw
-  5 to 25 % of the place, and in 0.9 % when it saw at least 75 % (exploratory).
+* **Many looks do not multiply.** Take the cases that the product of per-frame misses calls at most 5 %
+  likely to be missed. It predicts 0.6 % missed for D-FINE and 1.0 % for OWL-ViT. By the registered
+  definition 7.6 % and 12.0 % were missed: 11.9 times [7.4, 17.3] and 11.5 times [5.9, 18.8] as many.
+  Forgiving every misplaced or neighbouring box still leaves 3.0 % and 5.7 % (exploratory). On average
+  the chance per frame is about right, so multiplying it is what fails (exploratory).
+* **How much was seen decides.** Of the places with the object, D-FINE had no detection for it in 40.8 %
+  when it saw 5 to 25 % of the place, and in 0.9 % when it saw at least 75 % (exploratory).
 * **Low scores help a little.** Using scores below the detection threshold adds 3.0 points [0.7, 5.7] of
   correct Nos at 5 % wrong ones, over a rule that only knows where the camera looked.
 * **A published idea does as well as ours.** Our rule is not measurably better than ECROM's evidence term
-  plus class frequency (+1.0 points [-0.9, 4.3]). `loci.spatial.absence` therefore uses that.
+  plus class frequency (+1.0 points [-0.9, 4.3]). `loci.spatial.absence` therefore uses a simpler form
+  of that.
 
 ## 6. What did not work
 

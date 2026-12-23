@@ -8,8 +8,9 @@ Data: real room scans (ARKitScenes), recorded by hand with a tablet, not by a ro
 thresholds, 40 other rooms are the test, one recording per room, no visit in two parts. Two detectors:
 D-FINE-M and OWL-ViT B/32. Intervals are 95 %, from resampling rooms.
 
-A *useful No* is a correct No: the share of truly empty places where the memory says so. A *wrong No*
-is the share of places with the object where the memory says No.
+Two numbers describe a rule. **Useful No**: of the places without the object, the share that get a No.
+**Wrong No**: of the places *with* the object, the share that get a No. Wrong No is not the share of
+the Nos that are wrong; that would also depend on how many places are empty.
 
 ## What speaks against us
 
@@ -20,9 +21,10 @@ is the share of places with the object where the memory says No.
    features, not the authors' system.
 2. **The gain from low scores is small.** See H1: 3.0 points at 5 % wrong No, and nothing measurable at
    10 %.
-3. **The bound holds for the average, not for each class.** At the threshold set for at most 10 % wrong
-   No, D-FINE with our rule is wrong in 7.6 % of the cases on average, but in 20.3 % for washers, 18.8 %
-   for ovens and 17.7 % for monitors. Seven of its 14 classes that occur are above 10 %.
+3. **The bound holds for the average, not for each class.** The threshold is set for at most 10 % wrong
+   No. With D-FINE and our rule the average over rooms is 7.6 %, but washers get 20.3 %, ovens 18.8 % and
+   monitors 17.7 %. Seven of the 14 classes that occur are above 10 %. These class rates pool overlapping
+   queries, some from few rooms, and have no intervals. They were not computed for the library's rule.
 4. **Some "empty" places are not empty.** See the check by eye below.
 5. **Alternating two detectors gave no gain** over D-FINE alone.
 
@@ -35,7 +37,17 @@ is the share of places with the object where the memory says No.
 | **S1.** Our rule against ECROM's term plus class frequency | +1.0 points [-0.9, +4.3] | no difference shown |
 
 At 10 % wrong No the gain of H1 is +0.6 [-0.7, +2.4]. At the threshold that a user would set on the
-calibration rooms, it is not visible either:
+calibration rooms, it is not visible either (last table of this section).
+
+Per detector, useful No at 5 % wrong No:
+
+| | D-FINE | OWL-ViT |
+|---|---|---|
+| H1: ours minus `learned_coverage` | +2.2 [+0.5, +5.4] | +3.9 [-0.4, +7.8] |
+| S1: ours minus ECROM's term + class | +2.1 [+0.0, +5.2] | -0.1 [-3.0, +4.9] |
+
+For OWL-ViT alone the interval of H1 includes 0. The area under the curve, the other registered
+measure, moves by +0.2 [+0.0, +0.4] for H1.
 
 | Rule at the calibrated threshold | D-FINE useful / wrong No | OWL-ViT useful / wrong No |
 |---|---|---|
@@ -57,6 +69,10 @@ rule.
 Our rule does beat the simpler ones: ECROM's term alone by 10.1 points [7.3, 13.9], the share of the
 place seen by 14.9 [11.3, 18.9] and independent looks by 11.3 [8.4, 15.0]. ECROM's term with class
 frequency is at the same level as ours, so this is not an advantage of our rule in particular.
+
+**Where the camera looked matters.** `score_and_class` knows the scores and the class but not how much of
+the place was seen. Our rule beats it by 6.4 points [5.0, 9.8], and with both detectors. The plan said
+that a tie here would mean that coverage adds little; it adds a lot.
 
 ## The main finding: many looks do not multiply
 
@@ -80,9 +96,10 @@ likely to be missed".
 The last four rows were added after registration
 ([`absence_why_missed.json`](../benchmarks/results/absence_why_missed.json)).
 
-* **The chance per frame is about right. Multiplying it is what fails.** The detectors did slightly
-  better per frame than predicted, and still missed objects many times more often than the product says.
-  An object that is hard to recognise in one frame stays hard in the next.
+* **On average the chance per frame is about right. Multiplying it is what fails.** Over all frames of
+  these cases the detectors did slightly better than predicted, and still missed objects many times more
+  often than the product says. That fits objects that are hard in one frame and stay hard in the next:
+  the average can be right while it is wrong for each object.
 * Some registered misses are detections placed more than half a metre off, or boxes of a neighbour. With
   all of those forgiven, the miss rate is still about five times the prediction. A detector may also have
   named the object as a similar class, such as a stool for a chair; that counts as a miss.
@@ -93,10 +110,11 @@ The last four rows were added after registration
 
 ## A rule of thumb (exploratory)
 
-How wrong is the simplest answer, "not detected there, so No"? Computed after the test
+The simplest rule answers No whenever nothing was detected. How many of the places *with* the object get
+a No from it? Computed after the test
 ([`absence_plain_no.json`](../benchmarks/results/absence_plain_no.json)).
 
-![Wrong No by share of the place seen](../benchmarks/results/absence_plain_no.svg)
+![Undetected objects by share of the place seen](../benchmarks/results/absence_plain_no.svg)
 
 | Share of the place seen | D-FINE wrong No | OWL-ViT wrong No |
 |---|---|---|
@@ -105,8 +123,8 @@ How wrong is the simplest answer, "not detected there, so No"? Computed after th
 | 50 to 75 % | 6.3 % [3.9, 8.9] | 15.8 % [11.5, 20.2] |
 | 75 to 100 % | 0.9 % [0.0, 2.3] | 5.5 % [1.7, 10.3] |
 
-With D-FINE, once at least half of the place was seen, saying No whenever nothing was detected is wrong
-in 4.8 % [3.0, 6.8] of the cases. There the five main rules all give the same 64.0 % useful Nos at 5 %
+With D-FINE and at least half of the place seen, 4.8 % [3.0, 6.8] of the places with the object get a
+wrong No from this rule. There the five main rules all give the same 64.0 % useful Nos at 5 %
 wrong No: evidence rules matter for places that were seen in part. OWL-ViT misses more, and for it
 they still help there.
 
@@ -123,11 +141,15 @@ just beside it counts; there one particular object must be found.
 5. Have a third answer: **cannot say**.
 
 `loci.spatial.absence` does this with ECROM's term and class frequency, because S1 gives no reason to
-ship something more complicated. It is a plainer form than the tested rule: 57.6 % useful at 7.3 %
-wrong No with D-FINE and 49.4 % at 6.4 % with OWL-ViT, on the same test rooms. A first version that
-ignored the size of the place reached 46.0 % and 32.8 %. It was corrected on the development rooms, so
-this is a check of the code and not an independent test
-([`absence_library_check.json`](../benchmarks/results/absence_library_check.json)).
+ship something more complicated. It is a simpler form of the tested rule: 57.6 % useful at 7.3 % wrong
+No with D-FINE and 49.4 % at 6.4 % with OWL-ViT, on the same test rooms
+([`absence_library_check.json`](../benchmarks/results/absence_library_check.json)). Two things to know:
+
+* This is a check of the code, not an independent test. A first version ignored the size of the place
+  and reached 46.0 % and 32.8 %; its code is not in the history. The calibration rooms showed what was
+  missing, and the correction was chosen on the development rooms.
+* As in the benchmark, the check also refuses a No when a confident detection lies just outside the
+  place. `AbsenceRule` sees one score per place, so the caller has to do that.
 
 ## Are the empty places empty?
 

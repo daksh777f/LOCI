@@ -93,15 +93,18 @@ were downloaded, and the test ran once.
 
 ![Predicted and observed misses](benchmarks/results/absence_misses.svg)
 
-* **Many looks do not multiply.** Where multiplying the misses per frame says that D-FINE overlooks 0.6 %
-  of the objects, it overlooks 7.6 %.
-* **How much was seen decides.** "Not detected, so No" is wrong in 40.8 % of the cases when D-FINE saw 5
-  to 25 % of the place, and in 0.9 % when it saw at least 75 % (computed after the registered test).
+* **Many looks do not multiply.** Take the objects that D-FINE should almost never miss, judged by
+  multiplying the misses per frame. The product predicts 0.6 % missed; 7.6 % were. Forgiving every
+  misplaced or neighbouring box still leaves 3.0 %. OWL-ViT: 1.0 % predicted, 12.0 % and 5.7 % missed.
+* **How much was seen decides.** Of the places with the object, D-FINE had no detection for it in 40.8 %
+  when it saw 5 to 25 % of the place, and in 0.9 % when it saw at least 75 % (computed after the
+  registered test).
 * **Our own rule is not measurably better than a published idea** (ECROM's evidence term) that also knows
-  how common each class is, so the library uses that one.
+  how common each class is, so the library uses a simpler form of that one.
 
 `loci.spatial.absence` answers *yes*, *no* or *cannot say*, with a threshold that keeps wrong Nos below a
-target on average over rooms. The average does not protect each class: all results and limits are in
+target on average over rooms (of the places with the object, the share that get a No). The average does
+not protect each class: all results and limits are in
 [docs/ABSENCE_RESULTS.md](docs/ABSENCE_RESULTS.md).
 
 ```python
