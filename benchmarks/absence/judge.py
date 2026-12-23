@@ -55,6 +55,7 @@ NAMES = {
     "washer": "washing machine",
 }
 PORT = 8765
+WIDTH = 640  # of the pictures in which the detections are given
 _lock = Lock()
 
 
@@ -83,6 +84,28 @@ def meets(lines: list[tuple], box: list[float], size: tuple[int, int]) -> bool:
         return False
     (x0, y0), (x1, y1) = xy.min(0), xy.max(0)
     return bool(x0 < box[2] and x1 > box[0] and y0 < box[3] and y1 > box[1])
+
+
+def rays_that_hit(p: dict, a: dict, side: int = 40) -> float:
+    """Share of the rays through the detection that enter an annotated object of the class.
+
+    Unlike ``meets`` it also works when the edges of a large object lie outside the picture.
+    """
+    view = Views(a, np.array([p["frame"]]))
+    fx, fy, cx, cy = view.K[0][2:6]
+    x0, y0, x1, y1 = np.array(p["box"]) * view.w / WIDTH
+    part = (np.arange(side) + 0.5) / side
+    u, v = (g.ravel() for g in np.meshgrid(x0 + part * (x1 - x0), y0 + part * (y1 - y0)))
+    rays = np.c_[(u - cx) / fx, (v - cy) / fy, np.ones(len(u))] @ view.R[0]
+    hit = np.zeros(len(rays), bool)
+    for k in np.flatnonzero(a["box_class"] == CLASSES.index(p["class"])):
+        axes, half = a["box_axes"][k], a["box_size"][k] / 2
+        start, step = axes @ (view.org[0] - a["box_center"][k]), rays @ axes.T
+        step = np.where(np.abs(step) < 1e-9, 1e-9, step)
+        ends = np.stack([(-half - start) / step, (half - start) / step])
+        enter, leave = ends.min(0).max(1), ends.max(0).min(1)
+        hit |= (leave >= enter) & (leave > 0)
+    return float(hit.mean())
 
 
 def close_up(im: Image.Image, box: list[float]) -> Image.Image:
@@ -195,6 +218,9 @@ def collect() -> None:
         p["verdict_model"] = model
         p["verdict_first_try"] = first[key]["verdict"]
         p["annotated_box_overlaps"] = blue[key]
+        with np.load(DATA / "rooms" / f"{p['video']}.npz") as z:
+            hit = rays_that_hit(p, {k: z[k] for k in z.files})
+        p["share_of_rays_that_hit_an_annotated_box"] = round(hit, 3)
     rows = audit["sampled"]
 
     def count(name: str) -> dict[str, int]:
@@ -215,6 +241,14 @@ def collect() -> None:
             "both_settled": len(settled),
             "same_verdict_where_both_settled": sum(
                 p["verdict"] == p["verdict_model"] for p in settled
+            ),
+        },
+        "annotated_box_at_the_detection": {
+            "by_drawing": sum(p["annotated_box_overlaps"] for p in rows),
+            "by_rays": sum(p["share_of_rays_that_hit_an_annotated_box"] > 0 for p in rows),
+            "same_answer": sum(
+                p["annotated_box_overlaps"] == (p["share_of_rays_that_hit_an_annotated_box"] > 0)
+                for p in rows
             ),
         },
         "first_try": {

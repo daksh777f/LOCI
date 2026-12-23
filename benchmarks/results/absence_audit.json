@@ -36,6 +36,11 @@
   "both_settled": 30,
   "same_verdict_where_both_settled": 24
  },
+ "annotated_box_at_the_detection": {
+  "by_drawing": 6,
+  "by_rays": 6,
+  "same_answer": 48
+ },
  "first_try": {
   "called_annotated": 30,
   "of_these_without_an_annotated_box_at_the_detection": 24
@@ -59,7 +64,8 @@
    "verdict": "other",
    "verdict_model": "unclear",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 2,
@@ -79,7 +85,8 @@
    "verdict": "other",
    "verdict_model": "unclear",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 3,
@@ -99,7 +106,8 @@
    "verdict": "other",
    "verdict_model": "unclear",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 4,
@@ -119,7 +127,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 5,
@@ -139,7 +148,8 @@
    "verdict": "other",
    "verdict_model": "unclear",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 6,
@@ -159,7 +169,8 @@
    "verdict": "there",
    "verdict_model": "unclear",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 7,
@@ -179,7 +190,8 @@
    "verdict": "there",
    "verdict_model": "other",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 8,
@@ -199,7 +211,8 @@
    "verdict": "other",
    "verdict_model": "annotated",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": true
+   "annotated_box_overlaps": true,
+   "share_of_rays_that_hit_an_annotated_box": 1.0
   },
   {
    "id": 9,
@@ -219,7 +232,8 @@
    "verdict": "mirror",
    "verdict_model": "other",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 10,
@@ -239,7 +253,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 11,
@@ -259,7 +274,8 @@
    "verdict": "there",
    "verdict_model": "there",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 12,
@@ -279,7 +295,8 @@
    "verdict": "there",
    "verdict_model": "other",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 13,
@@ -299,7 +316,8 @@
    "verdict": "unclear",
    "verdict_model": "unclear",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 14,
@@ -319,7 +337,8 @@
    "verdict": "mirror",
    "verdict_model": "mirror",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 15,
@@ -339,7 +358,8 @@
    "verdict": "there",
    "verdict_model": "there",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 16,
@@ -359,7 +379,8 @@
    "verdict": "annotated",
    "verdict_model": "there",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": true
+   "annotated_box_overlaps": true,
+   "share_of_rays_that_hit_an_annotated_box": 0.247
   },
   {
    "id": 17,
@@ -379,7 +400,8 @@
    "verdict": "unclear",
    "verdict_model": "there",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 18,
@@ -399,7 +421,8 @@
    "verdict": "there",
    "verdict_model": "there",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 19,
@@ -419,7 +442,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 20,
@@ -439,7 +463,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": true
+   "annotated_box_overlaps": true,
+   "share_of_rays_that_hit_an_annotated_box": 0.046
   },
   {
    "id": 21,
@@ -459,7 +484,8 @@
    "verdict": "there",
    "verdict_model": "there",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 22,
@@ -479,7 +505,8 @@
    "verdict": "unclear",
    "verdict_model": "unclear",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": true
+   "annotated_box_overlaps": true,
+   "share_of_rays_that_hit_an_annotated_box": 0.349
   },
   {
    "id": 23,
@@ -499,7 +526,8 @@
    "verdict": "there",
    "verdict_model": "unclear",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 24,
@@ -519,7 +547,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 25,
@@ -539,7 +568,8 @@
    "verdict": "mirror",
    "verdict_model": "unclear",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 26,
@@ -559,7 +589,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": true
+   "annotated_box_overlaps": true,
+   "share_of_rays_that_hit_an_annotated_box": 0.023
   },
   {
    "id": 27,
@@ -579,7 +610,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 28,
@@ -599,7 +631,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 29,
@@ -619,7 +652,8 @@
    "verdict": "annotated",
    "verdict_model": "annotated",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": true
+   "annotated_box_overlaps": true,
+   "share_of_rays_that_hit_an_annotated_box": 0.258
   },
   {
    "id": 30,
@@ -639,7 +673,8 @@
    "verdict": "other",
    "verdict_model": "unclear",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 31,
@@ -659,7 +694,8 @@
    "verdict": "there",
    "verdict_model": "unclear",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 32,
@@ -679,7 +715,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 33,
@@ -699,7 +736,8 @@
    "verdict": "there",
    "verdict_model": "there",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 34,
@@ -719,7 +757,8 @@
    "verdict": "there",
    "verdict_model": "there",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 35,
@@ -739,7 +778,8 @@
    "verdict": "unclear",
    "verdict_model": "unclear",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 36,
@@ -759,7 +799,8 @@
    "verdict": "other",
    "verdict_model": "unclear",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 37,
@@ -779,7 +820,8 @@
    "verdict": "there",
    "verdict_model": "other",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 38,
@@ -799,7 +841,8 @@
    "verdict": "other",
    "verdict_model": "unclear",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 39,
@@ -819,7 +862,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 40,
@@ -839,7 +883,8 @@
    "verdict": "unclear",
    "verdict_model": "other",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 41,
@@ -859,7 +904,8 @@
    "verdict": "there",
    "verdict_model": "there",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 42,
@@ -879,7 +925,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 43,
@@ -899,7 +946,8 @@
    "verdict": "mirror",
    "verdict_model": "mirror",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 44,
@@ -919,7 +967,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 45,
@@ -939,7 +988,8 @@
    "verdict": "unclear",
    "verdict_model": "other",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 46,
@@ -959,7 +1009,8 @@
    "verdict": "there",
    "verdict_model": "unclear",
    "verdict_first_try": "annotated",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 47,
@@ -979,7 +1030,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   },
   {
    "id": 48,
@@ -999,7 +1051,8 @@
    "verdict": "other",
    "verdict_model": "other",
    "verdict_first_try": "other",
-   "annotated_box_overlaps": false
+   "annotated_box_overlaps": false,
+   "share_of_rays_that_hit_an_annotated_box": 0.0
   }
  ]
 }
