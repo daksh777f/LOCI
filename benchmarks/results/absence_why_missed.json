@@ -1,0 +1,243 @@
+{
+ "part": "test",
+ "limit": 0.05,
+ "overlap": 0.2,
+ "dfine": {
+  "cases": 1944,
+  "found": 1796,
+  "placed_elsewhere": 23,
+  "confident_touching": 66,
+  "below_threshold": 59,
+  "never": 0,
+  "predicted_missed": 0.0064,
+  "missed_under_any_reading": 0.0303,
+  "observed_over_predicted_ci": [
+   2.6965,
+   7.5023
+  ],
+  "per_frame": {
+   "frames": 22212,
+   "predicted": 0.5518,
+   "observed": 0.5778
+  },
+  "classes": {
+   "bathtub": {
+    "found": 24,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 0,
+    "never": 0
+   },
+   "bed": {
+    "found": 40,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 0,
+    "never": 0
+   },
+   "cabinet_shelf": {
+    "found": 754,
+    "placed_elsewhere": 11,
+    "confident_touching": 50,
+    "below_threshold": 22,
+    "never": 0
+   },
+   "chair": {
+    "found": 280,
+    "placed_elsewhere": 1,
+    "confident_touching": 6,
+    "below_threshold": 3,
+    "never": 0
+   },
+   "oven": {
+    "found": 49,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 8,
+    "never": 0
+   },
+   "refrigerator": {
+    "found": 29,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 0,
+    "never": 0
+   },
+   "sink": {
+    "found": 105,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 8,
+    "never": 0
+   },
+   "sofa": {
+    "found": 141,
+    "placed_elsewhere": 0,
+    "confident_touching": 5,
+    "below_threshold": 1,
+    "never": 0
+   },
+   "stool": {
+    "found": 21,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 6,
+    "never": 0
+   },
+   "stove": {
+    "found": 40,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 4,
+    "never": 0
+   },
+   "table": {
+    "found": 172,
+    "placed_elsewhere": 11,
+    "confident_touching": 4,
+    "below_threshold": 1,
+    "never": 0
+   },
+   "toilet": {
+    "found": 39,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 0,
+    "never": 0
+   },
+   "tv_monitor": {
+    "found": 68,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 0,
+    "never": 0
+   },
+   "washer": {
+    "found": 34,
+    "placed_elsewhere": 0,
+    "confident_touching": 1,
+    "below_threshold": 6,
+    "never": 0
+   }
+  }
+ },
+ "owlvit": {
+  "cases": 1163,
+  "found": 1024,
+  "placed_elsewhere": 33,
+  "confident_touching": 40,
+  "below_threshold": 65,
+  "never": 1,
+  "predicted_missed": 0.0104,
+  "missed_under_any_reading": 0.0567,
+  "observed_over_predicted_ci": [
+   2.7142,
+   8.9736
+  ],
+  "per_frame": {
+   "frames": 16926,
+   "predicted": 0.3716,
+   "observed": 0.4067
+  },
+  "classes": {
+   "bathtub": {
+    "found": 13,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 1,
+    "never": 0
+   },
+   "bed": {
+    "found": 30,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 0,
+    "never": 0
+   },
+   "cabinet_shelf": {
+    "found": 332,
+    "placed_elsewhere": 10,
+    "confident_touching": 24,
+    "below_threshold": 43,
+    "never": 1
+   },
+   "chair": {
+    "found": 167,
+    "placed_elsewhere": 4,
+    "confident_touching": 8,
+    "below_threshold": 7,
+    "never": 0
+   },
+   "oven": {
+    "found": 42,
+    "placed_elsewhere": 0,
+    "confident_touching": 2,
+    "below_threshold": 3,
+    "never": 0
+   },
+   "refrigerator": {
+    "found": 27,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 0,
+    "never": 0
+   },
+   "sink": {
+    "found": 75,
+    "placed_elsewhere": 1,
+    "confident_touching": 0,
+    "below_threshold": 0,
+    "never": 0
+   },
+   "sofa": {
+    "found": 110,
+    "placed_elsewhere": 3,
+    "confident_touching": 2,
+    "below_threshold": 1,
+    "never": 0
+   },
+   "stool": {
+    "found": 2,
+    "placed_elsewhere": 0,
+    "confident_touching": 1,
+    "below_threshold": 3,
+    "never": 0
+   },
+   "stove": {
+    "found": 34,
+    "placed_elsewhere": 5,
+    "confident_touching": 1,
+    "below_threshold": 2,
+    "never": 0
+   },
+   "table": {
+    "found": 121,
+    "placed_elsewhere": 10,
+    "confident_touching": 2,
+    "below_threshold": 4,
+    "never": 0
+   },
+   "toilet": {
+    "found": 36,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 0,
+    "never": 0
+   },
+   "tv_monitor": {
+    "found": 12,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 0,
+    "never": 0
+   },
+   "washer": {
+    "found": 23,
+    "placed_elsewhere": 0,
+    "confident_touching": 0,
+    "below_threshold": 1,
+    "never": 0
+   }
+  }
+ }
+}
