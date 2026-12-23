@@ -1,0 +1,7 @@
+# To rebuild the absence study and the second-look experiment. Not needed by the library.
+numpy>=2.0
+pillow>=11
+onnxruntime==1.32.0
+openvino==2026.5.1
+tokenizers>=0.20
+numba>=0.61  # benchmarks/recheck only
