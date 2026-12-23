@@ -6,8 +6,8 @@ from unittest.mock import patch
 
 import pytest
 
-from loci.temporal import sharding
-from loci.temporal.sharding import collection_name, epoch_id, epochs_in_range
+from vestige.temporal import sharding
+from vestige.temporal.sharding import collection_name, epoch_id, epochs_in_range
 
 
 def test_epoch_id_basic() -> None:

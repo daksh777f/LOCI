@@ -3,7 +3,7 @@
 # ruff: noqa: E501
 """Real-data evaluation: public, human-labelled datasets through the real Qdrant Edge engine.
 
-    python benchmarks/edge_real_eval.py                         # embedder from LOCI_EMBEDDER (auto)
+    python benchmarks/edge_real_eval.py                         # embedder from VESTIGE_EMBEDDER (auto)
     python benchmarks/edge_real_eval.py --embedder fastembed    # all-MiniLM-L6-v2 via Qdrant's fastembed
     python benchmarks/edge_real_eval.py --embedder onnx:/models/minilm
     python benchmarks/edge_real_eval.py --embedder hash         # zero-download stand-in (labelled)
@@ -47,10 +47,10 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from loci.edge.embed import make_embedder  # noqa: E402
-from loci.edge.gate import AnswerGate, GateConfig  # noqa: E402
-from loci.edge.policy import PolicyConfig  # noqa: E402
-from loci.edge.store import EdgeMemoryStore, Memory  # noqa: E402
+from vestige.edge.embed import make_embedder  # noqa: E402
+from vestige.edge.gate import AnswerGate, GateConfig  # noqa: E402
+from vestige.edge.policy import PolicyConfig  # noqa: E402
+from vestige.edge.store import EdgeMemoryStore, Memory  # noqa: E402
 
 DATA = Path(__file__).parent / "data"
 RESULTS = Path(__file__).parent / "results"

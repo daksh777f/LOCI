@@ -7,7 +7,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from loci.spatial.sightline import Camera, SightlineIndex, coarse_depth, rotation_matrix
+from vestige.spatial.sightline import Camera, SightlineIndex, coarse_depth, rotation_matrix
 
 CAM = Camera(fx=500, fy=500, cx=320, cy=240, width=640, height=480)
 IDENTITY = np.array([0.0, 0.0, 0.0, 1.0])  # camera looks along world +z

@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import pytest
 
-from loci.temporal.retention import RetentionManager, RetentionPolicy, retention_cutoff_ms
+from vestige.temporal.retention import RetentionManager, RetentionPolicy, retention_cutoff_ms
 
 EPOCH_MS = 5000
 
@@ -192,7 +192,7 @@ async def test_retention_manager_async_awaits_future_returning_deleter():
 
 
 def _state(ts: int):
-    from loci.schema import WorldState
+    from vestige.schema import WorldState
 
     return WorldState(
         x=0.5, y=0.5, z=0.5, timestamp_ms=ts, vector=[1.0, 0.0, 0.0, 0.0], scene_id=""
@@ -200,9 +200,9 @@ def _state(ts: int):
 
 
 def _client(max_epochs: int):
-    from loci.local_client import LocalLociClient
+    from vestige.local_client import LocalVestigeClient
 
-    return LocalLociClient(
+    return LocalVestigeClient(
         vector_size=4,
         epoch_size_ms=EPOCH_MS,
         decay_lambda=0.0,
@@ -211,7 +211,7 @@ def _client(max_epochs: int):
 
 
 def _pinned(ts_ms: int):
-    return patch("loci.local_client.time.time", return_value=ts_ms / 1000.0)
+    return patch("vestige.local_client.time.time", return_value=ts_ms / 1000.0)
 
 
 def test_local_client_purges_expired_raw_points():

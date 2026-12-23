@@ -6,7 +6,7 @@ import math
 
 import pytest
 
-from loci.temporal.decay import (
+from vestige.temporal.decay import (
     DEFAULT_DECAY_LAMBDA,
     apply_decay,
     decay_score,

@@ -15,7 +15,7 @@ import pytest
 
 pytest.importorskip("qdrant_edge")
 
-from loci.edge import (  # noqa: E402
+from vestige.edge import (  # noqa: E402
     EdgeMemoryStore,
     Link,
     LinkedCloud,
@@ -24,10 +24,10 @@ from loci.edge import (  # noqa: E402
     Outbox,
     SyncEngine,
 )
-from loci.edge.cloud_ai import CloudBrain, LLMClient, LLMError  # noqa: E402
-from loci.edge.conflicts import ConflictLog, Reconciler  # noqa: E402
-from loci.edge.embed import HashEmbedder  # noqa: E402
-from loci.edge.gate import (  # noqa: E402
+from vestige.edge.cloud_ai import CloudBrain, LLMClient, LLMError  # noqa: E402
+from vestige.edge.conflicts import ConflictLog, Reconciler  # noqa: E402
+from vestige.edge.embed import HashEmbedder  # noqa: E402
+from vestige.edge.gate import (  # noqa: E402
     ABSTAIN,
     ANSWER_LOCAL,
     ESCALATE_CLOUD,
@@ -127,10 +127,10 @@ def test_llm_from_env_prefers_explicit_then_free_providers_and_none_without_keys
     assert LLMClient.from_env({}) is None
     g = LLMClient.from_env({"GROQ_API_KEY": "k"})
     assert g.provider == "groq" and "groq.com" in g.base_url
-    c = LLMClient.from_env({"CEREBRAS_API_KEY": "k", "LOCI_LLM_MODEL": "m"})
+    c = LLMClient.from_env({"CEREBRAS_API_KEY": "k", "VESTIGE_LLM_MODEL": "m"})
     assert c.provider == "cerebras" and c.model == "m"
     e = LLMClient.from_env(
-        {"LOCI_LLM_BASE_URL": "http://x/v1", "LOCI_LLM_API_KEY": "k", "GROQ_API_KEY": "g"}
+        {"VESTIGE_LLM_BASE_URL": "http://x/v1", "VESTIGE_LLM_API_KEY": "k", "GROQ_API_KEY": "g"}
     )
     assert e.provider == "custom" and e.base_url == "http://x/v1"
 

@@ -9,7 +9,7 @@ import pytest
 
 pytest.importorskip("qdrant_edge")
 
-from loci.edge import (  # noqa: E402
+from vestige.edge import (  # noqa: E402
     DecisionLog,
     EdgeMemoryStore,
     Link,
@@ -21,7 +21,7 @@ from loci.edge import (  # noqa: E402
     SyncEngine,
     SyncPolicy,
 )
-from loci.retrieval.novelty import NoveltyCalibrator  # noqa: E402
+from vestige.retrieval.novelty import NoveltyCalibrator  # noqa: E402
 
 DIM = 32
 

@@ -1,4 +1,4 @@
-"""Integration tests for the Cloud LOCI API (Phase 1).
+"""Integration tests for the Cloud Vestige API (Phase 1).
 
 Tests cover:
   - Auth: valid key, invalid key, missing key
@@ -17,7 +17,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-VECTOR_SIZE = int(os.environ.get("LOCI_VECTOR_SIZE", "4"))
+VECTOR_SIZE = int(os.environ.get("VESTIGE_VECTOR_SIZE", "4"))
 VEC = [0.1] * VECTOR_SIZE
 
 
@@ -48,7 +48,7 @@ def test_openapi_json_available(client):
 
 
 def test_swagger_ui_in_dev_mode(client):
-    """Swagger UI is available when LOCI_DEV_MODE=true."""
+    """Swagger UI is available when VESTIGE_DEV_MODE=true."""
     resp = client.get("/docs")
     assert resp.status_code == 200
 
@@ -471,7 +471,7 @@ def test_query_result_includes_metadata_scale_level_confidence(client):
         mock_client.query.return_value = []
 
 
-# ── Body size cap (LOCI_MAX_BODY_BYTES) ───────────────────────────────────
+# ── Body size cap (VESTIGE_MAX_BODY_BYTES) ───────────────────────────────────
 
 
 def test_oversized_content_length_rejected_413(client):

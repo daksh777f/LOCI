@@ -17,14 +17,14 @@ from pathlib import Path
 
 import numpy as np
 
-from loci.edge import EdgeMemoryStore, Link, LocalCloud, Memory, Outbox, SyncEngine
+from vestige.edge import EdgeMemoryStore, Link, LocalCloud, Memory, Outbox, SyncEngine
 
 DIM = 64
 
 
 def main() -> None:
     rng = np.random.default_rng(0)
-    work = Path(tempfile.mkdtemp(prefix="loci-edge-"))
+    work = Path(tempfile.mkdtemp(prefix="vestige-edge-"))
     link = Link(up=True)
     store = EdgeMemoryStore(work / "robot-a", DIM, "robot-a")
     outbox = Outbox(work / "outbox.db", backoff_base_s=0.2)

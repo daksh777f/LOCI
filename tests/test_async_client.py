@@ -1,4 +1,4 @@
-"""Tests for AsyncLociClient with mocked async Qdrant backend."""
+"""Tests for AsyncVestigeClient with mocked async Qdrant backend."""
 
 from __future__ import annotations
 
@@ -7,9 +7,9 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import httpx
 import pytest
 
-from loci.async_client import AsyncLociClient
-from loci.retrieval.predict import PredictRetrieveResult
-from loci.schema import ScoredWorldState, WorldState
+from vestige.async_client import AsyncVestigeClient
+from vestige.retrieval.predict import PredictRetrieveResult
+from vestige.schema import ScoredWorldState, WorldState
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -19,7 +19,7 @@ from loci.schema import ScoredWorldState, WorldState
 @pytest.fixture()
 def mock_async_qdrant():
     """Patch AsyncQdrantClient so no real Qdrant is needed."""
-    with patch("loci.async_client.AsyncQdrantClient") as MockCls:
+    with patch("vestige.async_client.AsyncQdrantClient") as MockCls:
         instance = MagicMock()
         MockCls.return_value = instance
 
@@ -50,7 +50,7 @@ def mock_async_qdrant():
 
 @pytest.fixture()
 def async_client(mock_async_qdrant):
-    return AsyncLociClient(
+    return AsyncVestigeClient(
         qdrant_url="http://fake:6333",
         epoch_size_ms=5000,
         spatial_resolution=4,
@@ -397,9 +397,9 @@ async def test_query_applies_exact_post_filter(async_client, mock_async_qdrant):
 
 @pytest.mark.asyncio
 async def test_adaptive_query_uses_finer_hilbert_field(mock_async_qdrant):
-    from loci.spatial.adaptive import AdaptiveResolution
+    from vestige.spatial.adaptive import AdaptiveResolution
 
-    async_client = AsyncLociClient(
+    async_client = AsyncVestigeClient(
         qdrant_url="http://fake:6333",
         epoch_size_ms=5000,
         spatial_resolution=4,
@@ -523,7 +523,7 @@ async def test_search_failure_logged_at_warning(async_client, mock_async_qdrant,
     async_client._collection_ready[async_client._summary_collection] = True
     mock_async_qdrant.query_points = AsyncMock(side_effect=RuntimeError("search down"))
 
-    with caplog.at_level(logging.WARNING, logger="loci.async_client"):
+    with caplog.at_level(logging.WARNING, logger="vestige.async_client"):
         results = await async_client.query(vector=[1.0, 2.0, 3.0, 4.0], time_window_ms=(0, 9_999))
 
     assert results == []
@@ -538,7 +538,7 @@ async def test_search_failure_logged_at_warning(async_client, mock_async_qdrant,
 
 def test_invalid_distance_raises():
     with pytest.raises(ValueError, match="distance"):
-        AsyncLociClient(
+        AsyncVestigeClient(
             qdrant_url="http://fake:6333",
             distance="manhattan",
         )
@@ -609,7 +609,7 @@ async def test_predict_and_retrieve_extended_path(
     predicted = [9.0, 8.0, 7.0, 6.0]
     predictor = MagicMock(return_value=predicted)
 
-    with patch("loci.async_client.time.time", return_value=now_ms / 1000.0):
+    with patch("vestige.async_client.time.time", return_value=now_ms / 1000.0):
         result = await async_client.predict_and_retrieve(
             context_vector=[1.0, 2.0, 3.0, 4.0],
             predictor_fn=predictor,
@@ -648,7 +648,7 @@ async def test_predict_and_retrieve_extended_path_uses_real_scores(async_client)
         ]
     )
 
-    with patch("loci.async_client.time.time", return_value=now_ms / 1000.0):
+    with patch("vestige.async_client.time.time", return_value=now_ms / 1000.0):
         result = await async_client.predict_and_retrieve(
             context_vector=[1.0, 2.0, 3.0, 4.0],
             predictor_fn=lambda _: [9.0, 8.0, 7.0, 6.0],
@@ -681,8 +681,8 @@ async def test_insert_batch_patches_next_link_in_data_collection(async_client, m
 
 @pytest.mark.asyncio
 async def test_context_manager(mock_async_qdrant):
-    async with AsyncLociClient(qdrant_url="http://fake:6333", vector_size=4) as client:
-        assert isinstance(client, AsyncLociClient)
+    async with AsyncVestigeClient(qdrant_url="http://fake:6333", vector_size=4) as client:
+        assert isinstance(client, AsyncVestigeClient)
     mock_async_qdrant.close.assert_called_once()
 
 
@@ -693,7 +693,7 @@ async def test_context_manager(mock_async_qdrant):
 
 @pytest.mark.asyncio
 async def test_collection_prefix_applied_on_insert(mock_async_qdrant):
-    client = AsyncLociClient(
+    client = AsyncVestigeClient(
         qdrant_url="http://fake:6333",
         epoch_size_ms=5000,
         vector_size=4,
@@ -710,7 +710,7 @@ async def test_collection_prefix_applied_on_insert(mock_async_qdrant):
 
 @pytest.mark.asyncio
 async def test_collection_prefix_applied_on_query(mock_async_qdrant):
-    client = AsyncLociClient(
+    client = AsyncVestigeClient(
         qdrant_url="http://fake:6333",
         vector_size=4,
         collection_prefix="tenant_a_",

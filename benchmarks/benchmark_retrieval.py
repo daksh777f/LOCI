@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LOCI retrieval benchmark — measures raw data-retrieval latency.
+"""Vestige retrieval benchmark — measures raw data-retrieval latency.
 
 Benchmarks the query path in isolation (no voice, no embedding, no camera)
 across dataset sizes and query types that match real usage.
@@ -20,8 +20,8 @@ import statistics
 import sys
 import time
 
-from loci.local_client import LocalLociClient
-from loci.schema import WorldState
+from vestige.local_client import LocalVestigeClient
+from vestige.schema import WorldState
 
 VECTOR_DIM = 128
 SEED = 42
@@ -85,13 +85,13 @@ def _summarise(latencies: list[float]) -> dict:
     }
 
 
-def bench_vector_only(client: LocalLociClient, dim: int) -> dict:
+def bench_vector_only(client: LocalVestigeClient, dim: int) -> dict:
     """ANN search across all shards, no spatial/temporal filter."""
     lats = _bench_latencies(lambda: client.query(vector=_random_query_vector(dim), limit=LIMIT))
     return _summarise(lats)
 
 
-def bench_temporal(client: LocalLociClient, dim: int, base_ms: int, n: int) -> dict:
+def bench_temporal(client: LocalVestigeClient, dim: int, base_ms: int, n: int) -> dict:
     """ANN search with time-window shard pruning."""
     span = n * 50
     window_start = base_ms + span // 4
@@ -106,7 +106,7 @@ def bench_temporal(client: LocalLociClient, dim: int, base_ms: int, n: int) -> d
     return _summarise(lats)
 
 
-def bench_label_filter(client: LocalLociClient, dim: int) -> dict:
+def bench_label_filter(client: LocalVestigeClient, dim: int) -> dict:
     """Payload-filtered search (demo 'where is X?' path)."""
     lats = _bench_latencies(
         lambda: client.query(
@@ -118,7 +118,7 @@ def bench_label_filter(client: LocalLociClient, dim: int) -> dict:
     return _summarise(lats)
 
 
-def bench_spatial(client: LocalLociClient, dim: int) -> dict:
+def bench_spatial(client: LocalVestigeClient, dim: int) -> dict:
     """Spatial bounding-box search with Hilbert pre-filter."""
     bounds = {
         "x_min": 0.3,
@@ -134,7 +134,7 @@ def bench_spatial(client: LocalLociClient, dim: int) -> dict:
     return _summarise(lats)
 
 
-def bench_spatial_temporal(client: LocalLociClient, dim: int, base_ms: int, n: int) -> dict:
+def bench_spatial_temporal(client: LocalVestigeClient, dim: int, base_ms: int, n: int) -> dict:
     """Combined spatial + temporal query."""
     span = n * 50
     window_start = base_ms + span // 4
@@ -172,7 +172,7 @@ BENCHMARKS = [
 
 def run_dataset_size(n: int, base_ms: int) -> dict:
     random.seed(SEED)
-    client = LocalLociClient(vector_size=VECTOR_DIM, epoch_size_ms=5000, decay_lambda=0)
+    client = LocalVestigeClient(vector_size=VECTOR_DIM, epoch_size_ms=5000, decay_lambda=0)
     states = _make_states(n, base_ms)
 
     t0 = time.perf_counter()
@@ -213,7 +213,7 @@ def _us_to_display(us: float) -> str:
 def print_results(all_results: dict) -> str:
     lines: list[str] = []
     lines.append("")
-    lines.append("## LOCI Retrieval Benchmark")
+    lines.append("## Vestige Retrieval Benchmark")
     lines.append("")
     lines.append(
         f"Configuration: {platform.machine()}, Python {platform.python_version()}, "
@@ -264,7 +264,7 @@ def main() -> None:
         dataset_sizes = [100, 500, 1_000]
 
     print("=" * 60)
-    print("  LOCI Retrieval Benchmark")
+    print("  Vestige Retrieval Benchmark")
     print(f"  dim={VECTOR_DIM}, {QUERIES_PER_TEST} queries/test")
     print("=" * 60)
 

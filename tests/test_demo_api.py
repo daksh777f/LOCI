@@ -1,4 +1,4 @@
-"""Smoke tests for the guided LOCI demo API."""
+"""Smoke tests for the guided Vestige demo API."""
 
 from __future__ import annotations
 

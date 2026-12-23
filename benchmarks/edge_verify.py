@@ -47,7 +47,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 import edge_latency  # noqa: E402
 
-from loci.edge import (  # noqa: E402
+from vestige.edge import (  # noqa: E402
     DecisionLog,
     EdgeMemoryStore,
     Link,
@@ -58,10 +58,10 @@ from loci.edge import (  # noqa: E402
     SyncEngine,
     SyncPolicy,
 )
-from loci.edge.cloud_server import QdrantServerCloud, open_cloud  # noqa: E402
-from loci.edge.conflicts import ConflictLog, Reconciler  # noqa: E402
-from loci.edge.embed import HashEmbedder  # noqa: E402
-from loci.edge.gate import ANSWER_LOCAL, AnswerGate, GateConfig  # noqa: E402
+from vestige.edge.cloud_server import QdrantServerCloud, open_cloud  # noqa: E402
+from vestige.edge.conflicts import ConflictLog, Reconciler  # noqa: E402
+from vestige.edge.embed import HashEmbedder  # noqa: E402
+from vestige.edge.gate import ANSWER_LOCAL, AnswerGate, GateConfig  # noqa: E402
 
 DIM = 64
 RESULTS = Path(__file__).parent / "results"
@@ -71,10 +71,10 @@ DEFAULT_THRESHOLD = 0.95
 
 
 def make_cloud(tmp: Path):
-    """The cloud under test. ``LOCI_QDRANT_URL`` (a server URL, or ``:memory:``) runs the whole
+    """The cloud under test. ``VESTIGE_QDRANT_URL`` (a server URL, or ``:memory:``) runs the whole
     harness against Qdrant Server; each call gets its own throw-away collection."""
     env = dict(os.environ)
-    env["LOCI_QDRANT_COLLECTION"] = f"loci_verify_{uuid.uuid4().hex[:10]}"
+    env["VESTIGE_QDRANT_COLLECTION"] = f"loci_verify_{uuid.uuid4().hex[:10]}"
     cloud, _ = open_cloud(tmp / "cloud", DIM, env)
     return cloud
 
@@ -501,7 +501,7 @@ def hero_svg(rows: list[dict], default_th: float) -> str:
         pts = []
         for r, x in zip(rows, xs, strict=True):
             v = r[key]["bytes_pct"] if metric == "bytes" else 100 * r[key]["recall"]
-            arm = "LOCI place-aware" if key == "place_aware" else "vector-only dedupe"
+            arm = "Vestige place-aware" if key == "place_aware" else "vector-only dedupe"
             what = "bytes sent" if metric == "bytes" else "events retrievable"
             pts.append((x, y(panel, v), f"{arm}, threshold {r['threshold']}: {v:.0f}% {what}"))
         return "M" + " L".join(f"{x:.1f} {yy:.1f}" for x, yy, _ in pts), pts
@@ -534,7 +534,7 @@ text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:var(-
     # legend
     lx = left
     for col, label in (
-        ("var(--s1)", "LOCI place-aware dedupe"),
+        ("var(--s1)", "Vestige place-aware dedupe"),
         ("var(--s2)", "vector-only dedupe (place-blind)"),
     ):
         o.append(

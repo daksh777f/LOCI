@@ -9,7 +9,7 @@ import pytest
 
 pytest.importorskip("qdrant_edge")
 
-from loci.edge import EdgeMemoryStore, Memory  # noqa: E402
+from vestige.edge import EdgeMemoryStore, Memory  # noqa: E402
 
 DIM = 16
 BOX = {"x_min": 0.25, "x_max": 0.5, "y_min": 0.1, "y_max": 0.6, "z_min": 0.0, "z_max": 0.5}

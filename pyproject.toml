@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 allow-direct-references = true
 
 [project]
-name = "loci-stdb"
+name = "vestige-robotics"
 version = "0.4.0"
 description = "Spatial memory for Physical AI: a 4D (x, y, z, t) vector memory that lets robots, drones and world models remember what they saw, where and when, and detect what's new."
 readme = "README.md"
@@ -53,11 +53,11 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/daksh777f/LOCI"
-Repository = "https://github.com/daksh777f/LOCI"
-Documentation = "https://github.com/daksh777f/LOCI#readme"
-Issues = "https://github.com/daksh777f/LOCI/issues"
-Changelog = "https://github.com/daksh777f/LOCI/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/daksh777f/Vestige"
+Repository = "https://github.com/daksh777f/Vestige"
+Documentation = "https://github.com/daksh777f/Vestige#readme"
+Issues = "https://github.com/daksh777f/Vestige/issues"
+Changelog = "https://github.com/daksh777f/Vestige/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 research = [
@@ -98,29 +98,32 @@ dev = [
 ]
 
 [project.scripts]
-loci = "loci.cli:main"
-loci-mcp = "loci.mcp.server:main"
+vestige = "vestige.cli:main"
+vestige-mcp = "vestige.mcp.server:main"
+# The old command names.
+loci = "vestige.cli:main"
+loci-mcp = "vestige.mcp.server:main"
 
 # The native Rust bindings are a local-only dependency GROUP (PEP 735), not a
-# published extra: `loci-core` is not registered on PyPI, so shipping it in
+# published extra: `vestige-core` is not registered on PyPI, so shipping it in
 # [project.optional-dependencies] would put an unregistered name in the
 # published metadata — a dependency-confusion vector where anyone squatting
-# the name gets code execution on `pip install "loci-stdb[native]"`.
+# the name gets code execution on `pip install "vestige-robotics[native]"`.
 # Install with uv:  uv sync --group native   (resolves via [tool.uv.sources])
-# Install with pip: pip install -e ./loci-core
+# Install with pip: pip install -e ./vestige-core
 [dependency-groups]
 native = [
-    "loci-core",
+    "vestige-core",
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["loci"]
+packages = ["vestige", "loci"]
 
-# uv-specific: resolve the `native` group's loci-core dependency to the local
+# uv-specific: resolve the `native` group's vestige-core dependency to the local
 # Rust crate instead of PyPI. pip ignores this table; see the comment on the
 # `native` dependency group above for the pip equivalent.
 [tool.uv.sources]
-loci-core = { path = "loci-core", editable = true }
+vestige-core = { path = "vestige-core", editable = true }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -162,7 +165,7 @@ module = [
     "hilbertcurve.*",
     # Optional native Rust extension: not installed in environments without the
     # `native` dependency group (e.g. the CI typecheck job) and ships no stubs.
-    "loci_core",
+    "vestige_core",
     # Optional extras (`edge`, `edge-ui`): not installed in the CI typecheck job.
     "qdrant_edge",
     "fastapi",

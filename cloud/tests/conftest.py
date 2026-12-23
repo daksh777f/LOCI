@@ -24,12 +24,12 @@ if _API_DIR not in sys.path:
 os.environ.setdefault("QDRANT_URL", "http://localhost:6333")
 os.environ.setdefault("QDRANT_API_KEY", "test-qdrant-key")
 os.environ.setdefault("DATABASE_URL", "postgresql://test:test@localhost/test")
-os.environ.setdefault("LOCI_VECTOR_SIZE", "4")  # tiny vectors for speed
-os.environ.setdefault("LOCI_DEV_MODE", "true")
+os.environ.setdefault("VESTIGE_VECTOR_SIZE", "4")  # tiny vectors for speed
+os.environ.setdefault("VESTIGE_DEV_MODE", "true")
 # Small body cap so the 413 middleware can be exercised without multi-MB bodies.
-os.environ.setdefault("LOCI_MAX_BODY_BYTES", "65536")
+os.environ.setdefault("VESTIGE_MAX_BODY_BYTES", "65536")
 
-VECTOR_SIZE = int(os.environ["LOCI_VECTOR_SIZE"])
+VECTOR_SIZE = int(os.environ["VESTIGE_VECTOR_SIZE"])
 TEST_NAMESPACE = "test_ns_abc"
 
 _MOCK_KEY_ROW: dict[str, Any] = {
@@ -55,7 +55,7 @@ _MOCK_ADMIN_KEY_ROW: dict[str, Any] = {
 
 @pytest.fixture(scope="session")
 def app():
-    """Return the FastAPI app with auth and LociClient dependencies mocked out."""
+    """Return the FastAPI app with auth and VestigeClient dependencies mocked out."""
     import auth
 
     import server as srv

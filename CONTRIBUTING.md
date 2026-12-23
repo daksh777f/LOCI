@@ -1,6 +1,6 @@
-# Contributing to loci-db
+# Contributing to vestige-db
 
-Thank you for your interest in contributing to loci-db!
+Thank you for your interest in contributing to vestige-db!
 
 ## Getting started
 
@@ -23,11 +23,11 @@ The highest-impact contributions right now are **integrations with the tools
 physical-AI builders already use**. Each one is self-contained and a great
 first project:
 
-- **ROS 2**: a node that turns odometry + camera embeddings into LOCI memories
+- **ROS 2**: a node that turns odometry + camera embeddings into Vestige memories
   and exposes recall/novelty as services.
 - **LeRobot**: a dataset loader and a policy-memory example.
 - **NVIDIA Isaac Sim / Habitat**: an end-to-end example with real embeddings.
-- **World-model adapters**: new models alongside `loci/adapters/` (V-JEPA 2,
+- **World-model adapters**: new models alongside `vestige/adapters/` (V-JEPA 2,
   DreamerV3 and a generic adapter exist today).
 - **Benchmarks**: the world-model memory benchmark described in
   [RFC-0001](docs/RFC-0001-memory-for-world-models.md) (R3).
@@ -36,7 +36,7 @@ Open an issue with the **Integration proposal** template first so that you and I
 on the shape. Smaller fixes (docs, examples, bugs) are always welcome without
 prior discussion.
 
-To see LOCI working end to end before diving in, run the demo:
+To see Vestige working end to end before diving in, run the demo:
 
 ```bash
 pip install -e . fastapi "uvicorn[standard]"
@@ -49,7 +49,7 @@ uvicorn demo.app.main:app   # http://localhost:8000
 - Create a branch from `main` with a descriptive name (e.g. `fix/cors-config`).
 - Keep commits focused; one logical change per commit.
 - Add or update tests for any new behaviour.
-- Run `ruff check .` and `mypy loci/` before pushing — CI will enforce both.
+- Run `ruff check .` and `mypy vestige/` before pushing — CI will enforce both.
 - Open a pull request against `main`. Fill in the PR template and link the relevant issue.
 
 ## Code style
@@ -65,12 +65,12 @@ uvicorn demo.app.main:app   # http://localhost:8000
 pytest
 
 # With coverage report
-pytest --cov=loci --cov-report=term-missing
+pytest --cov=vestige --cov-report=term-missing
 ```
 
 ## Reporting bugs
 
-Please open a [GitHub issue](https://github.com/daksh777f/LOCI/issues) and include:
+Please open a [GitHub issue](https://github.com/daksh777f/Vestige/issues) and include:
 
 - Python version and OS.
 - Steps to reproduce.

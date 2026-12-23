@@ -1,4 +1,4 @@
-"""FastAPI application for the LOCI-DB Spatial Memory Assistant.
+"""FastAPI application for the Vestige Spatial Memory Assistant.
 
 This is the Phase A demo backend: a stateful AI assistant that helps
 blind users track where they left objects using spatial episodic memory.
@@ -76,7 +76,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="LOCI-DB Spatial Memory Assistant",
+    title="Vestige Spatial Memory Assistant",
     description=(
         "Stateful AI assistant for the blind — tracks object locations "
         "using 4D spatiotemporal episodic memory."
@@ -110,7 +110,7 @@ async def index():
     idx = os.path.join(_static_dir, "index.html")
     if os.path.exists(idx):
         return FileResponse(idx, headers={"Cache-Control": "no-cache"})
-    return {"message": "LOCI Spatial Memory Assistant API", "docs": "/docs"}
+    return {"message": "Vestige Spatial Memory Assistant API", "docs": "/docs"}
 
 
 @app.get("/scanner")
@@ -373,7 +373,7 @@ async def list_objects():
 async def object_location(label: str, limit: int = 5):
     """Find the most recent observations of a specific object.
 
-    Uses LOCI-DB semantic + spatial search to retrieve the best matches.
+    Uses Vestige semantic + spatial search to retrieve the best matches.
     """
     results = memory.where_is(label, limit=limit)
     if not results:

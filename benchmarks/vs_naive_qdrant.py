@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Publication-quality benchmark: LOCI vs naive Qdrant.
+"""Publication-quality benchmark: Vestige vs naive Qdrant.
 
 Compares four query methods against brute-force ground truth:
 1. Naive Qdrant — single collection, 3 float-range filters (x, y, z) + timestamp
-2. LOCI r4 — historical fixed-r4 baseline without query-time 4D routing
-3. LOCI r4 + overlap — same with overlap_factor=1.2 (20% expanded search)
-4. LOCI current — the shipped query strategy (epoch-local 4D bounds,
+2. Vestige r4 — historical fixed-r4 baseline without query-time 4D routing
+3. Vestige r4 + overlap — same with overlap_factor=1.2 (20% expanded search)
+4. Vestige current — the shipped query strategy (epoch-local 4D bounds,
    overfetch, exact post-filtering, overlap-based Hilbert routing), run here
    over this benchmark's own hand-rolled per-epoch collections.  The shipped
    clients now store all raw points in a single ``loci_data`` collection and
@@ -45,11 +45,11 @@ from qdrant_client.models import (
     VectorParams,
 )
 
-from loci.spatial.filtering import exact_payload_match
-from loci.spatial.hilbert import HilbertIndex
-from loci.spatial.query_plan import bounds_for_epoch, choose_query_resolution
-from loci.temporal.decay import apply_decay
-from loci.temporal.sharding import epoch_id, epochs_in_range
+from vestige.spatial.filtering import exact_payload_match
+from vestige.spatial.hilbert import HilbertIndex
+from vestige.spatial.query_plan import bounds_for_epoch, choose_query_resolution
+from vestige.temporal.decay import apply_decay
+from vestige.temporal.sharding import epoch_id, epochs_in_range
 
 # ── Configuration ──────────────────────────────────────────────────────────
 VECTOR_DIM = 512
@@ -272,7 +272,7 @@ def query_naive(qdrant: QdrantClient, q: dict, collection: str = "benchmark_naiv
     return [str(h.id) for h in resp.points]
 
 
-# ── LOCI (Hilbert bucketing + temporal sharding) ──────────────────────────
+# ── Vestige (Hilbert bucketing + temporal sharding) ──────────────────────────
 
 
 def _normalise_time(timestamp_ms: int, ep: int) -> float:
@@ -281,8 +281,8 @@ def _normalise_time(timestamp_ms: int, ep: int) -> float:
     return min(1.0, max(0.0, offset / EPOCH_SIZE_MS))
 
 
-def setup_loci(
-    qdrant: QdrantClient, data: list[dict], prefix: str = "loci"
+def setup_vestige(
+    qdrant: QdrantClient, data: list[dict], prefix: str = "vestige"
 ) -> tuple[dict[str, int], set[str]]:
     """Insert all points into epoch-sharded collections with multi-res Hilbert payloads."""
     groups: dict[str, list[PointStruct]] = {}
@@ -331,14 +331,14 @@ def setup_loci(
     return id_map, known
 
 
-def query_loci(
+def query_vestige(
     qdrant: QdrantClient,
     q: dict,
     known_collections: set[str],
     overlap_factor: float = 1.0,
-    prefix: str = "loci",
+    prefix: str = "vestige",
 ) -> list[str]:
-    """Run a LOCI query: Hilbert MatchAny + exact post-filter + shard routing."""
+    """Run a Vestige query: Hilbert MatchAny + exact post-filter + shard routing."""
     epochs = epochs_in_range(q["t_start"], q["t_end"], EPOCH_SIZE_MS)
     collections = [f"{prefix}_{e}" for e in epochs]
 
@@ -391,16 +391,16 @@ def query_loci(
     return [h[0] for h in all_hits[:LIMIT]]
 
 
-def query_loci_current(
+def query_vestige_current(
     qdrant: QdrantClient,
     q: dict,
     known_collections: set[str],
-    prefix: str = "loci",
+    prefix: str = "vestige",
     overlap_factor: float = 1.2,
     now_ms: int | None = None,
     decay_lambda: float = DECAY_LAMBDA,
 ) -> list[str]:
-    """Run the shipped LOCI query strategy with epoch-local 4D Hilbert routing.
+    """Run the shipped Vestige query strategy with epoch-local 4D Hilbert routing.
 
     Uses this benchmark's hand-rolled per-epoch collections; the shipped
     clients apply the same Hilbert + timestamp filtering over one
@@ -536,10 +536,10 @@ def run_scenario(
     qdrant_url = os.environ.get("QDRANT_URL", "")
     if qdrant_url:
         naive_client = QdrantClient(url=qdrant_url, timeout=120)
-        loci_client = QdrantClient(url=qdrant_url, timeout=120)
+        vestige_client = QdrantClient(url=qdrant_url, timeout=120)
     else:
         naive_client = QdrantClient(location=":memory:")
-        loci_client = QdrantClient(location=":memory:")
+        vestige_client = QdrantClient(location=":memory:")
 
     # Insert
     t0 = time.perf_counter()
@@ -548,7 +548,7 @@ def run_scenario(
 
     t0 = time.perf_counter()
     loci_prefix = f"loci_{scenario_id}_{n_vectors}"
-    loci_id_map, known_collections = setup_loci(loci_client, data, loci_prefix)
+    loci_id_map, known_collections = setup_vestige(vestige_client, data, loci_prefix)
     loci_insert_s = time.perf_counter() - t0
 
     # Ground truth
@@ -574,20 +574,20 @@ def run_scenario(
         ),
         (
             "loci_r4",
-            lambda q: query_loci(loci_client, q, known_collections, 1.0, loci_prefix),
+            lambda q: query_vestige(vestige_client, q, known_collections, 1.0, loci_prefix),
             loci_id_map,
             None,
         ),
         (
             "loci_r4_overlap",
-            lambda q: query_loci(loci_client, q, known_collections, 1.2, loci_prefix),
+            lambda q: query_vestige(vestige_client, q, known_collections, 1.2, loci_prefix),
             loci_id_map,
             None,
         ),
         (
             "loci_current",
-            lambda q: query_loci_current(
-                loci_client,
+            lambda q: query_vestige_current(
+                vestige_client,
                 q,
                 known_collections,
                 loci_prefix,
@@ -649,7 +649,7 @@ def print_markdown_table(all_results: dict) -> str:
     """Print a markdown-formatted summary table."""
     lines = []
     lines.append("")
-    lines.append("## LOCI Benchmark Results")
+    lines.append("## Vestige Benchmark Results")
     lines.append("")
     lines.append(
         f"Configuration: dim={VECTOR_DIM}, queries={NUM_QUERIES}, "
@@ -677,9 +677,9 @@ def print_markdown_table(all_results: dict) -> str:
                 m = r[method]
                 method_label = {
                     "naive_qdrant": "Naive Qdrant",
-                    "loci_r4": "LOCI r4",
-                    "loci_r4_overlap": "LOCI r4+overlap",
-                    "loci_current": "LOCI current",
+                    "loci_r4": "Vestige r4",
+                    "loci_r4_overlap": "Vestige r4+overlap",
+                    "loci_current": "Vestige current",
                 }[method]
                 lines.append(
                     f"| {scenario_name} | {method_label} "
@@ -702,7 +702,7 @@ def print_markdown_table(all_results: dict) -> str:
 
 def main() -> None:
     print("=" * 70)
-    print("  LOCI Publication Benchmark")
+    print("  Vestige Publication Benchmark")
     print(f"  dim={VECTOR_DIM}, queries={NUM_QUERIES}, runs={N_RUNS}")
     print("=" * 70)
 

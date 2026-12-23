@@ -24,7 +24,7 @@ interval over seeds; recall@10 is measured against brute force.
 
 ### H3 is falsified on real data and at 200k
 
-On D2, both S1 (LOCI as shipped) and S2 (range filters only) return 0.979 ± 0.011 of the true top-10
+On D2, both S1 (Vestige as shipped) and S2 (range filters only) return 0.979 ± 0.011 of the true top-10
 when more than 20% of the stored frames match the box and window. The registered threshold is 0.99,
 so H3 fails. Interpretation, not tested here: S1 and S2 score exactly the same, which points at the
 shared vector search rather than at the filter. With a broad filter Qdrant searches the HNSW graph,
@@ -56,7 +56,7 @@ Post-filtering an unfiltered top-1000 (S4) returns 0.682 ± 0.007 on D2, 0.197 �
 * The 200k run shared the machine with tests and linters during seed 0, so that seed's latencies may
   be inflated. The S1/S2 ratio is computed within each seed.
 * The 200k run started at commit `6384cc0`. Commit `698d3a6`, which only adds type annotations to
-  `loci/spatial/sightline.py`, was made while it ran and is the one its result file records.
+  `vestige/spatial/sightline.py`, was made while it ran and is the one its result file records.
 * S5 finds position and time neighbours with a NumPy scan, so its latency is not comparable.
 * All latencies are from one laptop (Intel64 Family 6 Model 140, 8 logical CPUs, 8.3 GB RAM, Windows 11); see each result file.
 * The harness's "uncommitted changes" check ran `git status` with paths relative to the wrong

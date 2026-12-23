@@ -12,29 +12,29 @@ from unittest.mock import AsyncMock, MagicMock, patch
 import httpx
 import pytest
 
-from loci.async_client import AsyncLociClient
-from loci.client import _DISTANCE_MAP, LociClient
-from loci.local_client import LocalLociClient
-from loci.schema import WorldState
+from vestige.async_client import AsyncVestigeClient
+from vestige.client import _DISTANCE_MAP, VestigeClient
+from vestige.local_client import LocalVestigeClient
+from vestige.schema import WorldState
 
 
 def test_valid_distances():
     for name in ("cosine", "dot", "euclidean"):
-        with patch("loci.client.QdrantClient"):
-            client = LociClient(qdrant_url="http://fake:6333", distance=name)
+        with patch("vestige.client.QdrantClient"):
+            client = VestigeClient(qdrant_url="http://fake:6333", distance=name)
             assert client._distance == _DISTANCE_MAP[name]
 
 
 def test_invalid_distance_raises():
-    with pytest.raises(ValueError, match="distance"), patch("loci.client.QdrantClient"):
-        LociClient(qdrant_url="http://fake:6333", distance="hamming")
+    with pytest.raises(ValueError, match="distance"), patch("vestige.client.QdrantClient"):
+        VestigeClient(qdrant_url="http://fake:6333", distance="hamming")
 
 
 def test_collection_uses_configured_distance():
     from qdrant_client.http.exceptions import UnexpectedResponse
     from qdrant_client.models import Distance
 
-    with patch("loci.client.QdrantClient") as MockCls:
+    with patch("vestige.client.QdrantClient") as MockCls:
         instance = MagicMock()
         MockCls.return_value = instance
         instance.get_collection.side_effect = UnexpectedResponse(
@@ -44,7 +44,7 @@ def test_collection_uses_configured_distance():
             headers=httpx.Headers(),
         )
 
-        client = LociClient(
+        client = VestigeClient(
             qdrant_url="http://fake:6333",
             vector_size=128,
             distance="dot",
@@ -93,7 +93,7 @@ def _qdrant_euclid_hits() -> MagicMock:
 def test_sync_euclidean_ranking_and_truncation():
     from qdrant_client.http.exceptions import UnexpectedResponse
 
-    with patch("loci.client.QdrantClient") as MockCls:
+    with patch("vestige.client.QdrantClient") as MockCls:
         instance = MagicMock()
         MockCls.return_value = instance
         instance.query_points.return_value = _qdrant_euclid_hits()
@@ -102,7 +102,7 @@ def test_sync_euclidean_ranking_and_truncation():
             status_code=404, reason_phrase="Not Found", content=b"", headers=httpx.Headers()
         )
 
-        client = LociClient(
+        client = VestigeClient(
             qdrant_url="http://fake:6333",
             vector_size=4,
             distance="euclidean",
@@ -125,7 +125,7 @@ def test_sync_euclidean_ranking_and_truncation():
 async def test_async_euclidean_ranking_and_truncation():
     from qdrant_client.http.exceptions import UnexpectedResponse
 
-    with patch("loci.async_client.AsyncQdrantClient") as MockCls:
+    with patch("vestige.async_client.AsyncQdrantClient") as MockCls:
         instance = MagicMock()
         MockCls.return_value = instance
         instance.query_points = AsyncMock(return_value=_qdrant_euclid_hits())
@@ -136,7 +136,7 @@ async def test_async_euclidean_ranking_and_truncation():
             )
         )
 
-        client = AsyncLociClient(
+        client = AsyncVestigeClient(
             qdrant_url="http://fake:6333",
             vector_size=4,
             distance="euclidean",
@@ -154,7 +154,7 @@ async def test_async_euclidean_ranking_and_truncation():
 
 def test_local_euclidean_ranking():
     """The memory backend already returns negative distances (higher-is-better)."""
-    client = LocalLociClient(vector_size=4, distance="euclidean", decay_lambda=0.0)
+    client = LocalVestigeClient(vector_size=4, distance="euclidean", decay_lambda=0.0)
 
     def _state(ts: int, vector: list[float]) -> WorldState:
         return WorldState(x=0.5, y=0.5, z=0.5, timestamp_ms=ts, vector=vector, scene_id="")

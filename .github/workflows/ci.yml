@@ -49,7 +49,7 @@ jobs:
         run: pytest tests/test_edge_*.py tests/test_local_client_edge.py -v --tb=short
 
       - name: Whole suite on the Edge backend
-        run: LOCI_TEST_BACKEND=edge pytest tests/ -q --tb=short
+        run: VESTIGE_TEST_BACKEND=edge pytest tests/ -q --tb=short
 
       - name: Real-data evaluation (public datasets, stand-in embedder)
         run: python benchmarks/edge_real_eval.py --embedder hash --queries 300 --no-write
@@ -60,9 +60,9 @@ jobs:
       # Same harness with the cloud served through qdrant-client (in-process engine). A live
       # Qdrant Server is not started here; see `make verify-server` for that.
       - name: Verify headline claims through the Qdrant client path
-        run: LOCI_QDRANT_URL=":memory:" python benchmarks/edge_verify.py --quick --no-write
+        run: VESTIGE_QDRANT_URL=":memory:" python benchmarks/edge_verify.py --quick --no-write
 
-  # The cloud API imports the whole loci/ package, so its suite must run on
+  # The cloud API imports the whole vestige/ package, so its suite must run on
   # every change — not only when cloud/ paths change (see cloud-api.yml).
   cloud-tests:
     runs-on: ubuntu-latest
@@ -105,7 +105,7 @@ jobs:
         # No --ignore-missing-imports: pyproject.toml handles untyped
         # third-party modules with per-module overrides, so a genuinely
         # missing/misspelled import fails the build instead of being silenced.
-        run: mypy loci/
+        run: mypy vestige/
 
   lint:
     runs-on: ubuntu-latest
@@ -122,10 +122,10 @@ jobs:
 
       - name: Check formatting
         # TODO: extend to demos/research/benchmarks after a one-time reformat pass
-        run: ruff format --check loci/ tests/ cloud/
+        run: ruff format --check vestige/ tests/ cloud/
 
       - name: Lint
-        run: ruff check loci/ tests/ cloud/ research/ benchmarks/ demo/ demo_spatial/ examples/ server.py
+        run: ruff check vestige/ tests/ cloud/ research/ benchmarks/ demo/ demo_spatial/ examples/ server.py
 
   security:
     runs-on: ubuntu-latest
@@ -148,17 +148,17 @@ jobs:
           pip install -r cloud/api/requirements.txt
 
       - name: Run bandit (static security analysis)
-        run: bandit -r loci/ cloud/api/ server.py -ll -ii
+        run: bandit -r vestige/ cloud/api/ server.py -ll -ii
 
       - name: Audit dependencies for known CVEs
         # Environment mode: audits every installed distribution (library + dev
-        # + cloud API deps). --skip-editable excludes the local loci-stdb
+        # + cloud API deps). --skip-editable excludes the local vestige-robotics
         # checkout itself, which has no published metadata to audit.
         run: pip-audit --skip-editable
 
   # Regression net for the Docker quick start: build the root image from the
   # working tree and prove /insert and /query actually work against Qdrant.
-  # LOCI_VECTOR_SIZE=8 keeps the JSON payloads tiny; the server validates
+  # VESTIGE_VECTOR_SIZE=8 keeps the JSON payloads tiny; the server validates
   # vector length against this setting.
   docker-smoke:
     runs-on: ubuntu-latest
@@ -166,16 +166,16 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build image from working tree
-        run: docker build -t loci-smoke .
+        run: docker build -t vestige-smoke .
 
-      - name: Start Qdrant and LOCI
+      - name: Start Qdrant and Vestige
         run: |
-          docker network create loci-smoke-net
-          docker run -d --name qdrant --network loci-smoke-net qdrant/qdrant:v1.18.3
-          docker run -d --name loci --network loci-smoke-net -p 8000:8000 \
+          docker network create vestige-smoke-net
+          docker run -d --name qdrant --network vestige-smoke-net qdrant/qdrant:v1.18.3
+          docker run -d --name vestige --network vestige-smoke-net -p 8000:8000 \
             -e QDRANT_URL=http://qdrant:6333 \
-            -e LOCI_VECTOR_SIZE=8 \
-            loci-smoke
+            -e VESTIGE_VECTOR_SIZE=8 \
+            vestige-smoke
 
       - name: Wait for /health
         run: |
@@ -186,7 +186,7 @@ jobs:
             fi
             sleep 2
           done
-          echo "::error::LOCI API never became healthy"
+          echo "::error::Vestige API never became healthy"
           exit 1
 
       - name: Smoke test /insert
@@ -220,5 +220,5 @@ jobs:
       - name: Dump container logs on failure
         if: failure()
         run: |
-          docker logs loci || true
+          docker logs vestige || true
           docker logs qdrant || true

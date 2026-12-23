@@ -1,12 +1,22 @@
 # Changelog
 
-All notable changes to loci-db are documented here.  
+All notable changes to Vestige (formerly LOCI, `loci-db`) are documented here.  
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).  
-loci-db uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
 ## [0.4.0] — Unreleased
+
+### Changed — the project is now called Vestige
+- **Package:** `import vestige`; the distribution is `vestige-robotics` (was `loci-stdb`), the native
+  module `vestige-core`, the commands `vestige` and `vestige-mcp`.
+- **Classes:** `VestigeClient`, `LocalVestigeClient`, `AsyncVestigeClient`.
+- **Settings:** `VESTIGE_*` (was `LOCI_*`).
+- **The old names still work:** `import loci` gives the same objects with a `DeprecationWarning`, and the
+  old class names, commands and `LOCI_*` settings are still accepted. The new setting wins if both are set.
+- **Not renamed on purpose:** stored collections (`loci_data`, `loci_summary`), API keys (`loci_...`) and
+  the deployed service `loci-api`. Existing memories and keys stay valid.
 
 ### Changed — BREAKING
 - **Storage layout: bounded two-collection design** (RFC-0001 P1). Each

@@ -1,8 +1,8 @@
-"""Smoke tests for the `loci` CLI.
+"""Smoke tests for the `vestige` CLI.
 
-`loci cloud keys` is a thin wrapper over HTTP; the tests stub the HTTP layer and
+`vestige cloud keys` is a thin wrapper over HTTP; the tests stub the HTTP layer and
 verify argument parsing, auth resolution, and output formatting.
-`loci migrate-layout` is exercised against an in-memory fake Qdrant client
+`vestige migrate-layout` is exercised against an in-memory fake Qdrant client
 that records every write.
 """
 
@@ -12,12 +12,12 @@ from types import SimpleNamespace
 
 import pytest
 
-from loci import cli as loci_cli
+from vestige import cli as vestige_cli
 
 
 def test_create_calls_admin_keys_with_body(monkeypatch, capsys):
-    monkeypatch.setenv("LOCI_API_KEY", "loci_admin_xxx")
-    monkeypatch.setenv("LOCI_BASE_URL", "https://api.example.com")
+    monkeypatch.setenv("VESTIGE_API_KEY", "loci_admin_xxx")
+    monkeypatch.setenv("VESTIGE_BASE_URL", "https://api.example.com")
 
     captured: dict = {}
 
@@ -32,9 +32,9 @@ def test_create_calls_admin_keys_with_body(monkeypatch, capsys):
             "is_admin": False,
         }
 
-    monkeypatch.setattr(loci_cli, "_http", fake_http)
+    monkeypatch.setattr(vestige_cli, "_http", fake_http)
 
-    loci_cli.main(
+    vestige_cli.main(
         [
             "cloud",
             "keys",
@@ -63,7 +63,7 @@ def test_create_calls_admin_keys_with_body(monkeypatch, capsys):
 
 
 def test_list_parses_filters(monkeypatch, capsys):
-    monkeypatch.setenv("LOCI_API_KEY", "loci_admin_xxx")
+    monkeypatch.setenv("VESTIGE_API_KEY", "loci_admin_xxx")
 
     captured = {}
 
@@ -71,9 +71,9 @@ def test_list_parses_filters(monkeypatch, capsys):
         captured.update(method=method, path=path)
         return {"keys": []}
 
-    monkeypatch.setattr(loci_cli, "_http", fake_http)
+    monkeypatch.setattr(vestige_cli, "_http", fake_http)
 
-    loci_cli.main(
+    vestige_cli.main(
         [
             "cloud",
             "keys",
@@ -89,7 +89,7 @@ def test_list_parses_filters(monkeypatch, capsys):
 
 
 def test_revoke_calls_delete(monkeypatch, capsys):
-    monkeypatch.setenv("LOCI_API_KEY", "loci_admin_xxx")
+    monkeypatch.setenv("VESTIGE_API_KEY", "loci_admin_xxx")
 
     captured = {}
 
@@ -97,9 +97,9 @@ def test_revoke_calls_delete(monkeypatch, capsys):
         captured.update(method=method, path=path)
         return {"key_id": "kid-42", "revoked": True}
 
-    monkeypatch.setattr(loci_cli, "_http", fake_http)
+    monkeypatch.setattr(vestige_cli, "_http", fake_http)
 
-    loci_cli.main(["cloud", "keys", "revoke", "kid-42"])
+    vestige_cli.main(["cloud", "keys", "revoke", "kid-42"])
     assert captured["method"] == "DELETE"
     assert captured["path"] == "/admin/keys/kid-42"
 
@@ -108,14 +108,14 @@ def test_revoke_calls_delete(monkeypatch, capsys):
 
 
 def test_missing_api_key_exits(monkeypatch):
-    monkeypatch.delenv("LOCI_API_KEY", raising=False)
+    monkeypatch.delenv("VESTIGE_API_KEY", raising=False)
     with pytest.raises(SystemExit) as excinfo:
-        loci_cli.main(["cloud", "keys", "list"])
+        vestige_cli.main(["cloud", "keys", "list"])
     assert excinfo.value.code == 2
 
 
 # ---------------------------------------------------------------------------
-# `loci migrate-layout`
+# `vestige migrate-layout`
 # ---------------------------------------------------------------------------
 
 
@@ -212,8 +212,8 @@ def _legacy_store() -> FakeQdrant:
 
 
 def _run_migrate(monkeypatch, fake, *extra_args):
-    monkeypatch.setattr(loci_cli, "_qdrant_client", lambda url: fake)
-    loci_cli.main(["migrate-layout", "--qdrant-url", "http://localhost:6333", *extra_args])
+    monkeypatch.setattr(vestige_cli, "_qdrant_client", lambda url: fake)
+    vestige_cli.main(["migrate-layout", "--qdrant-url", "http://localhost:6333", *extra_args])
 
 
 def test_migrate_legacy_discovery_regex_and_prefix_isolation():
@@ -228,16 +228,16 @@ def test_migrate_legacy_discovery_regex_and_prefix_isolation():
         "loci_abc",  # non-numeric suffix — not legacy
         "other_loci_5",  # different tenant prefix
     ]
-    raw, summaries = loci_cli._legacy_collections(names, "")
+    raw, summaries = vestige_cli._legacy_collections(names, "")
     assert raw == [("loci_3", 3), ("loci_42", 42)]
     assert summaries == [("loci_sum_1", 1)]
 
-    raw, summaries = loci_cli._legacy_collections(names, "t2_")
+    raw, summaries = vestige_cli._legacy_collections(names, "t2_")
     assert raw == [("t2_loci_9", 9)]
     assert summaries == [("t2_loci_sum_2", 2)]
 
     # Regex metacharacters in the prefix are escaped, not interpreted.
-    raw, summaries = loci_cli._legacy_collections(["aXb_loci_1", "a.b_loci_2"], "a.b_")
+    raw, summaries = vestige_cli._legacy_collections(["aXb_loci_1", "a.b_loci_2"], "a.b_")
     assert raw == [("a.b_loci_2", 2)]
     assert summaries == []
 
@@ -309,10 +309,10 @@ def test_migrate_delete_old_drops_only_verified_legacy(monkeypatch):
 
 def test_migrate_verify_failure_blocks_delete_and_exits_nonzero(monkeypatch, capsys):
     fake = LossyQdrant(_legacy_store().collections)
-    monkeypatch.setattr(loci_cli, "_qdrant_client", lambda url: fake)
+    monkeypatch.setattr(vestige_cli, "_qdrant_client", lambda url: fake)
 
     with pytest.raises(SystemExit) as excinfo:
-        loci_cli.main(
+        vestige_cli.main(
             [
                 "migrate-layout",
                 "--qdrant-url",

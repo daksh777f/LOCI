@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the LOCI-DB Spatial Memory Assistant backend.
+# Start the Vestige Spatial Memory Assistant backend.
 #
 # Required env vars:
 #   OPENAI_API_KEY — enables Whisper STT, GPT-4o mini VLM, OpenAI TTS
@@ -34,14 +34,14 @@ if [[ ! -f "$CERTS_DIR/cert.pem" ]]; then
     -keyout "$CERTS_DIR/key.pem" \
     -out "$CERTS_DIR/cert.pem" \
     -days 365 \
-    -subj "/CN=LOCI Spatial Demo" \
+    -subj "/CN=Vestige Spatial Demo" \
     -addext "subjectAltName=DNS:localhost,IP:127.0.0.1,IP:${LOCAL_IP}" \
     2>/dev/null
   echo "✓ SSL cert generated at $CERTS_DIR/"
   echo ""
 fi
 
-echo "=== LOCI-DB Spatial Memory Assistant ==="
+echo "=== Vestige Spatial Memory Assistant ==="
 echo "Backend URL: https://localhost:${PORT}"
 echo "API docs:    https://localhost:${PORT}/docs"
 echo ""
@@ -68,9 +68,9 @@ if ! python -c "import fastapi" 2>/dev/null; then
   pip install -r requirements.txt
 fi
 
-# Install loci package in editable mode if not already installed
-if ! python -c "import loci" 2>/dev/null; then
-  echo "Installing loci package..."
+# Install vestige package in editable mode if not already installed
+if ! python -c "import vestige" 2>/dev/null; then
+  echo "Installing vestige package..."
   pip install -e "$REPO_ROOT"
 fi
 
@@ -81,4 +81,4 @@ exec uvicorn demo_spatial.app.main:app \
   --ssl-certfile "$CERTS_DIR/cert.pem" \
   --reload \
   --reload-dir "$REPO_ROOT/demo_spatial" \
-  --reload-dir "$REPO_ROOT/loci"
+  --reload-dir "$REPO_ROOT/vestige"

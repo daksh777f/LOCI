@@ -1,5 +1,5 @@
 /**
- * LOCI Cloud API — Cloudflare Workers Edge Layer
+ * Vestige Cloud API — Cloudflare Workers Edge Layer
  *
  * Responsibilities:
  *   1. Validate Authorization header format before forwarding to Fly.io

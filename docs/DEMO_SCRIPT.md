@@ -1,10 +1,10 @@
 # Three-minute demo script
 
 Setup (before the room fills): `make setup`, then
-`python -m loci.edge.ui --no-autosync --nodes 2` and open http://127.0.0.1:8765.
+`python -m vestige.edge.ui --no-autosync --nodes 2` and open http://127.0.0.1:8765.
 `--no-autosync` means the simulator robots sync only when you click, so the story is exactly what
 happens; the two process devices (robot-c, robot-d) run on their own. If you have a free-tier model
-download available, set `LOCI_EMBEDDER=fastembed` first for real semantic search.
+download available, set `VESTIGE_EMBEDDER=fastembed` first for real semantic search.
 Fallback if anything misbehaves: play [assets/edge-demo.webm](assets/edge-demo.webm) (about 2 min)
 and talk over it.
 
@@ -27,13 +27,13 @@ the sync, the decisions and every number on screen are real."**
 ## Questions you will probably get
 
 * **"Is this using a real Qdrant Server?"** By default the cloud is a local stand-in because a
-  server is not guaranteed at the venue. `QdrantServerCloud` (`LOCI_QDRANT_URL=...`,
+  server is not guaranteed at the venue. `QdrantServerCloud` (`VESTIGE_QDRANT_URL=...`,
   `make ui-server`) is built and tested on qdrant-client's in-process engine and against HTTP error
   paths; the header chip shows which cloud is live. Say plainly: I have not yet run it against a
   live server. With Docker at the venue: `make qdrant-up ui-server`.
 * **"Are the devices real?"** robot-c and robot-d are separate OS processes with their own data
-  directories, talking HTTP; `python -m loci.edge.node` runs one on another machine
-  (`LOCI_CLOUD_TOKEN` secures it). Their sensors are simulated.
+  directories, talking HTTP; `python -m vestige.edge.node` runs one on another machine
+  (`VESTIGE_CLOUD_TOKEN` secures it). Their sensors are simulated.
 * **"Is the data real?"** The retrieval, dedupe and abstention numbers are on public datasets with
   human labels (STS-B, MSRP, SICK). The bandwidth numbers use synthetic patrols, because they need
   ground truth about which object was where. The default embedder is a labelled stand-in.

@@ -8,9 +8,9 @@ import time
 from dataclasses import dataclass, field
 from typing import Any
 
-from loci import LocalLociClient, WorldState
-from loci.temporal.retention import RetentionPolicy
-from loci.temporal.sharding import epoch_id
+from vestige import LocalVestigeClient, WorldState
+from vestige.temporal.retention import RetentionPolicy
+from vestige.temporal.sharding import epoch_id
 
 from .embeddings import EMBEDDING_DIM, generate_embedding
 
@@ -106,7 +106,7 @@ def generate_patrol_route() -> list[tuple[int, int]]:
 class Simulation:
     """Manages the warehouse, robot, and Vestige memory."""
 
-    client: LocalLociClient = field(init=False)
+    client: LocalVestigeClient = field(init=False)
     warehouse: list[WarehouseObject] = field(init=False)
     warehouse_grid: dict[tuple[int, int], str] = field(init=False)
     patrol_route: list[tuple[int, int]] = field(init=False)
@@ -132,7 +132,7 @@ class Simulation:
     memory_max_epochs: int = MEMORY_MAX_EPOCHS
 
     def __post_init__(self) -> None:
-        self.client = LocalLociClient(
+        self.client = LocalVestigeClient(
             vector_size=EMBEDDING_DIM,
             epoch_size_ms=EPOCH_SIZE_MS,
             decay_lambda=1e-4,

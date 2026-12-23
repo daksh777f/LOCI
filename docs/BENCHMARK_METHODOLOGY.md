@@ -2,14 +2,14 @@
 
 ## Overview
 
-LOCI benchmarks compare four query methods against a brute-force ground truth to measure both speed and recall. The checked-in script is tuned for fast local iteration; publication runs should keep the same method definitions but increase sample counts.
+Vestige benchmarks compare four query methods against a brute-force ground truth to measure both speed and recall. The checked-in script is tuned for fast local iteration; publication runs should keep the same method definitions but increase sample counts.
 
 ## Comparison Methods
 
 1. **Naive Qdrant** — Single collection, 3 independent float-range payload filters (x, y, z) + timestamp range + HNSW vector search.
-2. **LOCI r4** — Historical fixed-`r4` Hilbert baseline: single `MatchAny` integer pre-filter + timestamp range filter + exact payload post-filter + HNSW.
-3. **LOCI r4 + overlap** — Same as above with `overlap_factor=1.2` (20% expanded spatial search region to catch boundary points) before exact post-filtering.
-4. **LOCI current** — Mirrors the shipped query path: indexed timestamp-range filtering, epoch-local 4D Hilbert bounds for single-epoch windows (spatial-only cover otherwise), candidate overfetch, exact payload post-filtering, overlap-based Hilbert bucket expansion, and decay-weighted re-ranking before top-k truncation.
+2. **Vestige r4** — Historical fixed-`r4` Hilbert baseline: single `MatchAny` integer pre-filter + timestamp range filter + exact payload post-filter + HNSW.
+3. **Vestige r4 + overlap** — Same as above with `overlap_factor=1.2` (20% expanded spatial search region to catch boundary points) before exact post-filtering.
+4. **Vestige current** — Mirrors the shipped query path: indexed timestamp-range filtering, epoch-local 4D Hilbert bounds for single-epoch windows (spatial-only cover otherwise), candidate overfetch, exact payload post-filtering, overlap-based Hilbert bucket expansion, and decay-weighted re-ranking before top-k truncation.
 
 ## Dataset Generation
 
@@ -32,7 +32,7 @@ Ground truth for recall@k is computed via brute-force exact search:
 3. Return top-k results sorted by similarity.
 4. Recall@k = |retrieved ∩ ground_truth| / k.
 
-For the `LOCI current` row, the checked-in benchmark applies the same decay-weighted re-ranking as the shipped client before truncating to top-k, so its recall is measured against a decay-aware brute-force ranking.
+For the `Vestige current` row, the checked-in benchmark applies the same decay-weighted re-ranking as the shipped client before truncating to top-k, so its recall is measured against a decay-aware brute-force ranking.
 
 ## Benchmark Scenarios
 
@@ -41,12 +41,12 @@ Measured results below are p50 latencies from `benchmarks/results/latest.json`
 
 | Scenario | Description | Spatial Radius | Temporal Window | Measured result (latest.json) |
 |---|---|---|---|---|
-| A | Tight spatial query | 0.05 | full | Naive Qdrant faster: LOCI 4.9x slower at N=1k (20.5ms vs 4.2ms), 3.7x slower at N=10k (162ms vs 44ms) |
-| B | Wide spatial query | 0.5 | full | Naive Qdrant much faster: LOCI 23x slower at N=1k, 16x slower at N=10k |
-| C | Combined spatial + temporal | 0.05 | tight | LOCI's best case: ~2x faster at N=10k (22.6ms vs 44.9ms, recall@10 0.99); still 2.1x slower at N=1k |
-| D | Broader spatial radius, short time window | 0.3 | 1000ms | Naive Qdrant faster: LOCI 7.9x slower at N=1k, 1.8x slower at N=10k |
+| A | Tight spatial query | 0.05 | full | Naive Qdrant faster: Vestige 4.9x slower at N=1k (20.5ms vs 4.2ms), 3.7x slower at N=10k (162ms vs 44ms) |
+| B | Wide spatial query | 0.5 | full | Naive Qdrant much faster: Vestige 23x slower at N=1k, 16x slower at N=10k |
+| C | Combined spatial + temporal | 0.05 | tight | Vestige's best case: ~2x faster at N=10k (22.6ms vs 44.9ms, recall@10 0.99); still 2.1x slower at N=1k |
+| D | Broader spatial radius, short time window | 0.3 | 1000ms | Naive Qdrant faster: Vestige 7.9x slower at N=1k, 1.8x slower at N=10k |
 
-LOCI's relative performance improves with dataset size in every scenario, but
+Vestige's relative performance improves with dataset size in every scenario, but
 the only measured win is the combined tight spatial + temporal case (C) at
 N=10,000 — where indexed temporal filtering and the Hilbert pre-filter compose.
 Pure spatial filtering is not currently a speedup over naive float-range
@@ -58,7 +58,7 @@ This benchmark script measures the retrieval path only. Scenario D is a broader-
 
 `benchmarks/world_model_harness.py` complements the raw retrieval benchmarks
 with a deterministic product-level proof. It creates a closed-loop patrol
-episode in `LocalLociClient` and reports whether LOCI can:
+episode in `LocalVestigeClient` and reports whether Vestige can:
 
 - retrieve a historical analog for the current state,
 - retrieve the predicted future phase better than a current-state query,

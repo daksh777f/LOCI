@@ -1,4 +1,4 @@
-"""Tests for memory consolidation — pure core and LocalLociClient wiring.
+"""Tests for memory consolidation — pure core and LocalVestigeClient wiring.
 
 All timestamps are injected and ``time.time`` is patched at the client's
 module seam, so nothing here depends on the wall clock.
@@ -12,9 +12,9 @@ from unittest.mock import patch
 import numpy as np
 import pytest
 
-from loci.local_client import LocalLociClient
-from loci.schema import WorldState
-from loci.temporal.consolidation import (
+from vestige.local_client import LocalVestigeClient
+from vestige.schema import WorldState
+from vestige.temporal.consolidation import (
     ConsolidationPolicy,
     coarse_id,
     coarse_time_range,
@@ -24,7 +24,7 @@ from loci.temporal.consolidation import (
     fold_cutoff_ms,
     summary_collection_name,
 )
-from loci.temporal.retention import RetentionPolicy
+from vestige.temporal.retention import RetentionPolicy
 
 VEC_SIZE = 4
 EPOCH_MS = 5000
@@ -55,7 +55,7 @@ def _state(
 @contextlib.contextmanager
 def _now(ts_ms: int):
     """Pin the client's wall clock (maintenance + decay) to *ts_ms*."""
-    with patch("loci.local_client.time.time", return_value=ts_ms / 1000.0):
+    with patch("vestige.local_client.time.time", return_value=ts_ms / 1000.0):
         yield
 
 
@@ -300,7 +300,7 @@ class TestConsolidateStates:
 
 
 # ---------------------------------------------------------------------------
-# End-to-end: LocalLociClient wiring
+# End-to-end: LocalVestigeClient wiring
 # ---------------------------------------------------------------------------
 
 SCENE_VECTORS = {"a": [1.0, 0.0], "b": [0.0, 1.0]}
@@ -313,13 +313,13 @@ def _scene_vector(scene: str, i: int) -> list[float]:
     return [base[0], base[1], 0.01 * i, 0.0]
 
 
-def _raw_epochs(client: LocalLociClient) -> list[int]:
+def _raw_epochs(client: LocalVestigeClient) -> list[int]:
     """Distinct logical epochs of the raw points in loci_data."""
     hits = client.store.scroll(client._data_collection, limit=100_000)
     return sorted({p["payload"]["timestamp_ms"] // client._epoch_size_ms for p in hits})
 
 
-def _summary_points(client: LocalLociClient, coarse: int | None = None) -> list[dict]:
+def _summary_points(client: LocalVestigeClient, coarse: int | None = None) -> list[dict]:
     """Summary points, optionally restricted to one coarse group's time range."""
     policy = client._consolidation_policy
     assert policy is not None
@@ -332,7 +332,7 @@ def _summary_points(client: LocalLociClient, coarse: int | None = None) -> list[
 
 def _build_client(
     retention_policy: RetentionPolicy | None = None,
-) -> tuple[LocalLociClient, dict[int, list[str]]]:
+) -> tuple[LocalVestigeClient, dict[int, list[str]]]:
     """Insert 10 epochs x 2 scenes x 5 states, advancing the pinned clock.
 
     With raw_window_epochs=2 and summary_epoch_ratio=4, epochs 0-7 end up
@@ -340,7 +340,7 @@ def _build_client(
     group 1 (epochs 4-7) — leaving epochs 8 and 9 raw in loci_data.
     """
     policy = ConsolidationPolicy(raw_window_epochs=2, summary_epoch_ratio=4, max_states_per_scene=3)
-    client = LocalLociClient(
+    client = LocalVestigeClient(
         vector_size=VEC_SIZE,
         epoch_size_ms=EPOCH_MS,
         decay_lambda=0.0,
@@ -514,7 +514,7 @@ class TestClientConsolidation:
         assert source_count_after == source_count_before + 1
 
     def test_summaries_deterministic_across_identical_builds(self):
-        def _summary_snapshot(client: LocalLociClient) -> set[tuple]:
+        def _summary_snapshot(client: LocalVestigeClient) -> set[tuple]:
             points = []
             for p in _summary_points(client):
                 payload = p["payload"]
@@ -536,7 +536,7 @@ class TestClientConsolidation:
         policy = ConsolidationPolicy(
             raw_window_epochs=1, summary_epoch_ratio=2, max_states_per_scene=2
         )
-        client = LocalLociClient(
+        client = LocalVestigeClient(
             vector_size=VEC_SIZE,
             epoch_size_ms=EPOCH_MS,
             decay_lambda=0.0,
@@ -573,7 +573,7 @@ class TestBoundedMemory:
         policy = ConsolidationPolicy(
             raw_window_epochs=3, summary_epoch_ratio=10, max_states_per_scene=2
         )
-        client = LocalLociClient(
+        client = LocalVestigeClient(
             vector_size=VEC_SIZE,
             epoch_size_ms=epoch_ms,
             decay_lambda=0.0,

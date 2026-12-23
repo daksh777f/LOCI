@@ -1,11 +1,11 @@
-# Loci Architecture
+# Vestige Architecture
 
 ## Four-Layer Design
 
 ```
 ┌───────────────────────────────────────────────┐
 │              Application Layer                │
-│  LociClient / AsyncLociClient / LocalLociClient│
+│  VestigeClient / AsyncVestigeClient / LocalVestigeClient│
 │  insert · query · predict_and_retrieve        │
 ├───────────────────────────────────────────────┤
 │              Retrieval Layer                  │
@@ -62,7 +62,7 @@ deployment has been ingesting: **O(1) in collection count**.
 
 Distance metric is configurable: `cosine` (default), `dot`, or `euclidean`.
 
-`LocalLociClient` swaps Qdrant for **`MemoryStore`**, an in-process backend
+`LocalVestigeClient` swaps Qdrant for **`MemoryStore`**, an in-process backend
 with the same two-collection/Hilbert layout — no external infrastructure
 required.
 
@@ -113,18 +113,18 @@ returns results at the finest available granularity.
 **temporal decay** — Re-ranks results using exponential decay:
 `score = similarity × exp(-λ × age_ms)`.  λ defaults to
 `DEFAULT_DECAY_LAMBDA`, a **one-hour half-life**; derive custom rates from a
-half-life with `loci.temporal.decay.lambda_from_half_life()` rather than
+half-life with `vestige.temporal.decay.lambda_from_half_life()` rather than
 setting the per-millisecond `decay_lambda` directly.
 
 ### Layer 4: Application
 
 Three client implementations share identical APIs:
 
-- **`LociClient`** — Synchronous.  Sequential data + summary searches.
-- **`AsyncLociClient`** — Asynchronous.  Runs the data and summary searches
+- **`VestigeClient`** — Synchronous.  Sequential data + summary searches.
+- **`AsyncVestigeClient`** — Asynchronous.  Runs the data and summary searches
   concurrently via `asyncio.gather`; async-safe collection creation with
   per-collection locks.
-- **`LocalLociClient`** — Synchronous, backed by the in-process `MemoryStore`.
+- **`LocalVestigeClient`** — Synchronous, backed by the in-process `MemoryStore`.
   Zero infrastructure: no Qdrant server needed.
 
 Both support:
@@ -168,7 +168,7 @@ predict_and_retrieve(context_vector, predictor_fn, horizon)
 
 ## Causal Linking
 
-On `insert()`, Loci automatically finds the most recent state in the
+On `insert()`, Vestige automatically finds the most recent state in the
 same `scene_id` and links `prev_state_id` / `next_state_id`.  On
 `insert_batch()`, states are sorted by `(scene_id, timestamp_ms)` and
 linked within the batch.  This enables `get_trajectory()` to walk the
@@ -177,10 +177,10 @@ causal chain forward and backward from any anchor state.
 ## Known Limitations and Planned Refactors
 
 One structural issue is known and deliberately deferred; it is tracked in
-[ROADMAP.md](ROADMAP.md) alongside the `loci-core` distribution decision:
+[ROADMAP.md](ROADMAP.md) alongside the `vestige-core` distribution decision:
 
-1. **Hand-maintained client parity.** `LociClient`, `AsyncLociClient`, and
-   `LocalLociClient` implement the same API surface with roughly 77% duplicated
+1. **Hand-maintained client parity.** `VestigeClient`, `AsyncVestigeClient`, and
+   `LocalVestigeClient` implement the same API surface with roughly 77% duplicated
    logic, so every behavioral fix must be applied three times and parity drifts.
    Planned fix: extract a shared core (query planning, filter construction,
    result assembly) with thin sync/async/local transport shells.

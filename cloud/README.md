@@ -1,6 +1,6 @@
-# LOCI Cloud API
+# Vestige Cloud API
 
-This directory contains the infrastructure and service code for running LOCI as a managed cloud API — similar to Pinecone or Weaviate Cloud.
+This directory contains the infrastructure and service code for running Vestige as a managed cloud API — similar to Pinecone or Weaviate Cloud.
 
 **New to the Cloud API?** Start with the [Quickstart guide](./docs/quickstart.md) — API keys, curl examples, and Python SDK usage in under five minutes.
 
@@ -32,7 +32,7 @@ This directory contains the infrastructure and service code for running LOCI as 
 cloud/
 ├── README.md                     # This file
 ├── fly.toml                      # Fly.io app config (health checks, metrics, scaling)
-├── api/                          # Hardened LOCI API service
+├── api/                          # Hardened Vestige API service
 │   ├── server.py                 # FastAPI app with auth, namespacing, rate limiting, metrics
 │   ├── auth.py                   # API key middleware (Supabase lookup)
 │   ├── generate_key.py           # Key generation utility
@@ -69,7 +69,7 @@ cloud/
 | 0 | PoC — Fly.io + Supabase + Qdrant Cloud end-to-end | ✅ Done |
 | 1 | API hardening (auth, namespacing, rate limiting, input validation, tests) | ✅ Done |
 | 2 | Infrastructure maturity (CI/CD deploy, Cloudflare edge, Supabase RLS, monitoring, secrets runbook) | ✅ Done |
-| 3 | Developer experience (SDK cloud mode, admin endpoints, `loci` CLI, quickstart) | ✅ Done |
+| 3 | Developer experience (SDK cloud mode, admin endpoints, `vestige` CLI, quickstart) | ✅ Done |
 | 4 | Billing & metering (Stripe, usage tracking, tier enforcement) | Planned |
 | 5 | Production hardening (multi-region, load testing, security audit) | Planned |
 
@@ -81,7 +81,7 @@ cd cloud/api
 QDRANT_URL=http://localhost:6333 \
 QDRANT_API_KEY=local \
 DATABASE_URL=postgresql://... \
-LOCI_DEV_MODE=true \
+VESTIGE_DEV_MODE=true \
 uvicorn server:app --reload
 ```
 
@@ -92,16 +92,16 @@ uvicorn server:app --reload
 | `QDRANT_URL` | Qdrant Cloud endpoint | Fly.io secret |
 | `QDRANT_API_KEY` | Qdrant Cloud API key | Fly.io secret |
 | `DATABASE_URL` | Supabase Postgres connection string | Fly.io secret |
-| `LOCI_CORS_ORIGINS` | Comma-separated allowed origins | Fly.io secret |
-| `LOCI_DEV_MODE` | Enable Swagger/ReDoc UI (`true`/`false`) | Fly.io secret |
-| `LOCI_MAX_BODY_BYTES` | Max request body size, enforced with 413 (default 5 MB) | Fly.io env |
-| `LOCI_MAX_METADATA_BYTES` | Max `metadata` size JSON-serialized (default 16 KB) | Fly.io env |
+| `VESTIGE_CORS_ORIGINS` | Comma-separated allowed origins | Fly.io secret |
+| `VESTIGE_DEV_MODE` | Enable Swagger/ReDoc UI (`true`/`false`) | Fly.io secret |
+| `VESTIGE_MAX_BODY_BYTES` | Max request body size, enforced with 413 (default 5 MB) | Fly.io env |
+| `VESTIGE_MAX_METADATA_BYTES` | Max `metadata` size JSON-serialized (default 16 KB) | Fly.io env |
 
 ## CI/CD
 
 GitHub Actions (`.github/workflows/cloud-api.yml`):
 
-1. **test** — runs on every push/PR touching `cloud/**` or `loci/client.py`
+1. **test** — runs on every push/PR touching `cloud/**` or `vestige/client.py`
 2. **deploy** — runs `flyctl deploy --remote-only` on push to `main`, gated on tests passing
 
 **Required GitHub secret:** `FLY_API_TOKEN` — generate with `flyctl auth token` and add in repo Settings → Secrets → Actions.

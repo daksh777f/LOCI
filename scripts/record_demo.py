@@ -68,7 +68,7 @@ def main() -> int:
         [
             sys.executable,
             "-m",
-            "loci.edge.ui",
+            "vestige.edge.ui",
             "--port",
             str(port),
             "--no-autosync",
@@ -81,7 +81,7 @@ def main() -> int:
         env={
             **os.environ,
             "PYTHONPATH": str(ROOT),
-            "LOCI_NODES_DIR": tempfile.mkdtemp(prefix="loci-demo-nodes-"),
+            "VESTIGE_NODES_DIR": tempfile.mkdtemp(prefix="vestige-demo-nodes-"),
         },
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,

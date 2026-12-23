@@ -9,6 +9,6 @@ import pytest
 
 def test_memory_of_this_process_is_plausible():
     pytest.importorskip("qdrant_edge")
-    from loci.edge.node import rss_mb
+    from vestige.edge.node import rss_mb
 
     assert 10 < rss_mb() < 100_000

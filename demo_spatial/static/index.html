@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCI Spatial Memory Assistant — For the Blind</title>
+<title>Vestige Spatial Memory Assistant — For the Blind</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -165,12 +165,12 @@ button.danger.active{background:var(--red);color:#fff}
 <!-- ── Header ── -->
 <header class="header" role="banner">
   <div class="brand">
-    <div class="kicker">LOCI-DB · Spatial Memory</div>
+    <div class="kicker">Vestige · Spatial Memory</div>
     <h1>Where Did I Leave My Keys?</h1>
     <div class="subtitle">Stateful AI assistant for the visually impaired</div>
   </div>
   <div class="narrative" aria-live="polite" id="narrative-text">
-    <strong>Phase A Demo:</strong> LOCI-DB watches the room, remembers every object and where it was seen,
+    <strong>Phase A Demo:</strong> Vestige watches the room, remembers every object and where it was seen,
     and answers voice questions — even after objects have moved. This demonstrates the core "spatial episodic memory"
     that enables an AI assistant to help blind users navigate their environment.
     <div class="pill-row">
@@ -178,7 +178,7 @@ button.danger.active{background:var(--red);color:#fff}
       <span class="pill" aria-label="YOLOv8 object detection">YOLOv8 detection</span>
       <span class="pill" aria-label="Whisper voice recognition">Whisper STT</span>
       <span class="pill" aria-label="Text to speech output">TTS output</span>
-      <span class="pill" aria-label="Zero latency local inference">LocalLociClient</span>
+      <span class="pill" aria-label="Zero latency local inference">LocalVestigeClient</span>
       <span class="pill" aria-label="iPhone LiDAR 3D scanner" style="background:rgba(90,209,123,.15);border-color:rgba(90,209,123,.3);color:#b9ffcc">iPhone LiDAR 3D</span>
     </div>
   </div>
@@ -427,9 +427,9 @@ let lastFps = 0, fpsTimer = 0, fpsFrames = 0;
 // Demo guide steps
 const GUIDE_STEPS = [
   { step: 'Step 1 of 4', title: 'Start the Camera', body: 'Click "Start Camera" below the feed to activate your webcam.', next: '→ Then start scanning' },
-  { step: 'Step 2 of 4', title: 'Scan the Room', body: 'Click "Start Scanning". Place objects in view — LOCI-DB will detect and remember each one with its position.', next: '→ Watch the map fill in' },
+  { step: 'Step 2 of 4', title: 'Scan the Room', body: 'Click "Start Scanning". Place objects in view — Vestige will detect and remember each one with its position.', next: '→ Watch the map fill in' },
   { step: 'Step 3 of 4', title: 'Move an Object', body: 'Move an object (keys, phone, cup) out of the camera frame — or to a different spot.', next: '→ Then ask where it is' },
-  { step: 'Step 4 of 4', title: 'Ask a Question', body: 'Click the 🎤 mic button and say "Where are my keys?" — LOCI answers from memory, even if the object is no longer visible.', next: '→ The AI remembers!' },
+  { step: 'Step 4 of 4', title: 'Ask a Question', body: 'Click the 🎤 mic button and say "Where are my keys?" — Vestige answers from memory, even if the object is no longer visible.', next: '→ The AI remembers!' },
 ];
 let guideStep = 0;
 

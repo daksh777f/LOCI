@@ -1,13 +1,13 @@
-# LOCI Demo — Warehouse Robot Memory
+# Vestige Demo — Warehouse Robot Memory
 
-An interactive demo showing how LOCI's spatiotemporal vector database works,
+An interactive demo showing how Vestige's spatiotemporal vector database works,
 using a simulated warehouse robot that builds episodic memory as it patrols.
 
 ## What This Is
 
 A full-stack web app that simulates an autonomous robot navigating a 2D
 warehouse floor. The robot stores everything it "sees" as episodic memory
-in LOCI, and you can interactively query that memory across three modes:
+in Vestige, and you can interactively query that memory across three modes:
 
 1. **Where & When** — Draw a bounding box + time range to query spatial+temporal memories
 2. **What's Similar?** — Click a point to find the most similar memories nearby
@@ -30,8 +30,8 @@ uvicorn demo.app.main:app --reload
 
 ```bash
 # From the repo root:
-docker build -f demo/Dockerfile -t loci-demo .
-docker run -p 8000:8000 loci-demo
+docker build -f demo/Dockerfile -t vestige-demo .
+docker run -p 8000:8000 vestige-demo
 
 # Open http://localhost:8000
 ```
@@ -49,11 +49,11 @@ Railway will auto-detect the Dockerfile at `demo/Dockerfile`.
 ## Architecture
 
 ```
-Browser (vanilla JS)  <-->  FastAPI backend  <-->  LOCI (LocalLociClient)
+Browser (vanilla JS)  <-->  FastAPI backend  <-->  Vestige (LocalVestigeClient)
 ```
 
-- **Zero infrastructure** — uses `LocalLociClient` (in-memory, no Qdrant needed)
-- **Single container** — Python 3.11 + FastAPI + LOCI, no external services
+- **Zero infrastructure** — uses `LocalVestigeClient` (in-memory, no Qdrant needed)
+- **Single container** — Python 3.11 + FastAPI + Vestige, no external services
 - **Real-time** — WebSocket streams robot position and observations at 2 Hz
 - **128-dim embeddings** — deterministic mock vectors from position + visible objects
 
@@ -61,5 +61,5 @@ Browser (vanilla JS)  <-->  FastAPI backend  <-->  LOCI (LocalLociClient)
 
 - The warehouse is a 20x20 grid with shelves, charging stations, loading docks, and obstacles
 - The robot follows a predefined patrol route through the aisles
-- Every 500ms tick, it observes objects within a 3-cell radius and stores a WorldState in LOCI
+- Every 500ms tick, it observes objects within a 3-cell radius and stores a WorldState in Vestige
 - You can place anomalies to see novelty scores spike when the robot encounters them

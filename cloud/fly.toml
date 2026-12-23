@@ -1,4 +1,4 @@
-# Fly.io deployment config for LOCI Cloud API
+# Fly.io deployment config for Vestige Cloud API
 # Secrets (never stored here): DATABASE_URL, QDRANT_URL, QDRANT_API_KEY, LOGTAIL_TOKEN
 # Set with: flyctl secrets set KEY=value
 
@@ -8,12 +8,12 @@ primary_region = "iad"
 [build]
   dockerfile = "api/Dockerfile"
   build-context = ".."
-  # Build context is repo root so that the build can COPY loci/ and pyproject.toml
+  # Build context is repo root so that the build can COPY vestige/ and pyproject.toml
 
 [env]
-  LOCI_VECTOR_SIZE    = "512"
-  LOCI_EPOCH_SIZE_MS  = "5000"
-  LOCI_DISTANCE       = "cosine"
+  VESTIGE_VECTOR_SIZE    = "512"
+  VESTIGE_EPOCH_SIZE_MS  = "5000"
+  VESTIGE_DISTANCE       = "cosine"
 
 [http_service]
   internal_port        = 8000

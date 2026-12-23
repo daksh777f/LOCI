@@ -1,4 +1,4 @@
-# LOCI Edge: offline-first memory and intelligence for robot fleets, on Qdrant Edge
+# Vestige Edge: offline-first memory and intelligence for robot fleets, on Qdrant Edge
 
 > **A robot's memory is a place and a moment, so deciding what to send, what is a duplicate,
 > and what is a conflict are geometric questions. Only surprise crosses the wire.**
@@ -14,7 +14,7 @@ machines) talking to the cloud over HTTP.
 ## Quickstart (no Docker, no Qdrant Server, no API key)
 
 ```bash
-git clone https://github.com/daksh777f/LOCI.git && cd LOCI
+git clone https://github.com/daksh777f/Vestige.git && cd Vestige
 make setup                        # pip install -e ".[dev,edge-ui]"
 make fleet                        # mission control + 2 edge-device processes -> http://127.0.0.1:8765
 make verify                       # 12 checks on synthetic streams, about 40 s, fails loudly
@@ -37,8 +37,8 @@ Nothing is hardcoded: the UI's evidence panel reads the result files, and each r
 written only by its benchmark script.
 
 **Embedder.** Semantic numbers need a learned model. The default is a hashed bag-of-words
-**stand-in** (zero downloads; the UI flags it). For real embeddings set `LOCI_EMBEDDER=fastembed`
-(Qdrant's `fastembed`, all-MiniLM-L6-v2, 384-d) or `LOCI_EMBEDDER=onnx:/path/to/model`. The
+**stand-in** (zero downloads; the UI flags it). For real embeddings set `VESTIGE_EMBEDDER=fastembed`
+(Qdrant's `fastembed`, all-MiniLM-L6-v2, 384-d) or `VESTIGE_EMBEDDER=onnx:/path/to/model`. The
 committed real-data results were produced with the stand-in and are labelled so; this sandbox could
 not download model weights. Re-running `make eval` with a real model is the one measurement still
 owed (the script checks the model against its published STS-B score, about 0.82).
@@ -47,7 +47,7 @@ owed (the script checks the model against its published STS-B score, about 0.82)
 
 | PS03 goal | What implements it | Evidence |
 |---|---|---|
-| Searchable semantic memory on the device | `EdgeMemoryStore`: Qdrant Edge shards (writable + fleet mirror), named dense + BM25 sparse vectors, integer Hilbert-cell and time payload indexes, provenance and versions on every record | the whole pre-existing LOCI suite also passes on Edge (`make test BACKEND=edge`) |
+| Searchable semantic memory on the device | `EdgeMemoryStore`: Qdrant Edge shards (writable + fleet mirror), named dense + BM25 sparse vectors, integer Hilbert-cell and time payload indexes, provenance and versions on every record | the whole pre-existing Vestige suite also passes on Edge (`make test BACKEND=edge`) |
 | Low-latency vector and hybrid search offline | dense HNSW + Qdrant's built-in BM25, fused with RRF; on-device **recency decay** (Qdrant `Formula` + `Decay`) and **MMR** diversity | real data: recall@10 0.988 (hybrid), BM25 p95 1.3 ms over 9,225 sentences; synthetic 5,000 x 384-d: recall@10 1.0 vs exact, hybrid p95 2.1 ms |
 | Decide what stays local and what syncs | `SyncPolicy` (private / urgent / duplicate / moved / new / ambiguous), judged against the device's own shard **and** the fleet mirror; every verdict stored with its evidence | 14.7% of bytes with 100% of events kept (synthetic ground truth); 0% of 300 genuinely new memories suppressed |
 | Sync with the server when connectivity returns | durable SQLite outbox (backoff + jitter), idempotent push, delta pull; cloud = local stand-in, **Qdrant Server** (`QdrantServerCloud`) or **HTTP** (`cloud_http`) | one contract suite passes on all three cloud backends (31 tests) |
@@ -58,7 +58,7 @@ owed (the script checks the model against its published STS-B score, about 0.82)
 
 ## Qdrant, visibly at the core
 
-Every Qdrant call in the fleet goes through a thin proxy (`loci/edge/qdrant_ops.py`) that times it
+Every Qdrant call in the fleet goes through a thin proxy (`vestige/edge/qdrant_ops.py`) that times it
 and records what it was, read from the request itself. The inspector shows these live, so a judge
 can watch the engine work. Capabilities in use:
 
@@ -73,19 +73,19 @@ can watch the engine work. Capabilities in use:
 | MMR | diverse results instead of near-duplicates |
 | Facets | on-device counts for dashboards (sync state, roles) |
 | WAL durability | crash safety, verified with `kill -9` |
-| Qdrant Server via `qdrant-client` | optional cloud (`LOCI_QDRANT_URL`); same contract |
+| Qdrant Server via `qdrant-client` | optional cloud (`VESTIGE_QDRANT_URL`); same contract |
 | `fastembed` | the recommended real embedder |
 
 ## Edge computing, for real
 
-`python -m loci.edge.node --name robot-c --cloud http://<mission-control>:8765` starts a device as
+`python -m vestige.edge.node --name robot-c --cloud http://<mission-control>:8765` starts a device as
 its own process with its own data directory, Qdrant Edge shards, outbox and patrol loop. It sends
 telemetry in heartbeats (PID, RSS, CPU, allocated disk, per-call Qdrant latencies, queue, position,
 recent decisions) and takes commands in the reply (drop the uplink for N seconds, report an event).
 `make fleet` launches two of them next to mission control. During an outage the device keeps
 deciding and remembering and its heartbeats really stop. Kill it and restart it: memories, the
 outbox and the decision history are on its disk. For devices on other machines, set
-`LOCI_CLOUD_TOKEN` on both sides (bearer token on every cloud call).
+`VESTIGE_CLOUD_TOKEN` on both sides (bearer token on every cloud call).
 
 Measured footprint of a device process in this setup: about 114 MB RSS (Python + Qdrant Edge),
 under 1 MB of disk for a few hundred memories, 1 to 3% CPU at one step per second.
@@ -157,7 +157,7 @@ make ui-server        # mission control on it; the "cloud" chip shows which clou
 make test-server      # the cloud contract suite against the live server
 ```
 
-or set `LOCI_QDRANT_URL` (+ `LOCI_QDRANT_API_KEY`, `LOCI_QDRANT_COLLECTION`). An unreachable
+or set `VESTIGE_QDRANT_URL` (+ `VESTIGE_QDRANT_API_KEY`, `VESTIGE_QDRANT_COLLECTION`). An unreachable
 server falls back to the local stand-in **visibly**. Outages (refused, timeout, 5xx, 429) become
 `LinkDown`, so the device outbox keeps everything; a wrong API key is reported as an error.
 
@@ -167,11 +167,11 @@ daemon in the build environment). Run `make qdrant-up test-server verify-server`
 
 ## Configuration
 
-* `LOCI_EMBEDDER` = `hash:64` (default) | `fastembed[:model]` | `onnx:/dir`
-* `LOCI_QDRANT_URL`, `LOCI_QDRANT_API_KEY`, `LOCI_QDRANT_COLLECTION`: cloud on Qdrant Server
-* `LOCI_CLOUD_TOKEN`: bearer token between devices and mission control
+* `VESTIGE_EMBEDDER` = `hash:64` (default) | `fastembed[:model]` | `onnx:/dir`
+* `VESTIGE_QDRANT_URL`, `VESTIGE_QDRANT_API_KEY`, `VESTIGE_QDRANT_COLLECTION`: cloud on Qdrant Server
+* `VESTIGE_CLOUD_TOKEN`: bearer token between devices and mission control
 * LLM briefings (cloud side only, private memories never reach it): `GROQ_API_KEY`,
-  `CEREBRAS_API_KEY` or `GEMINI_API_KEY`, or `LOCI_LLM_BASE_URL` + `LOCI_LLM_API_KEY`
+  `CEREBRAS_API_KEY` or `GEMINI_API_KEY`, or `VESTIGE_LLM_BASE_URL` + `VESTIGE_LLM_API_KEY`
 * `PolicyConfig`: `dedupe_similarity` 0.95, `same_place_radius` 0.05, `ambiguous_similarity` 0.85,
   `hold_back_familiar` off. `GateConfig.answer_threshold` 0.5.
 
@@ -187,7 +187,7 @@ daemon in the build environment). Run `make qdrant-up test-server verify-server`
 
 ## Where things live
 
-`loci/edge/`: `store.py` (Edge shards, hybrid/decay/MMR/facets), `qdrant_ops.py` (inspector),
+`vestige/edge/`: `store.py` (Edge shards, hybrid/decay/MMR/facets), `qdrant_ops.py` (inspector),
 `policy.py`, `sync.py`, `outbox.py`, `conflicts.py`, `gate.py`, `cloud_ai.py`, `cloud.py`,
 `cloud_server.py`, `cloud_http.py`, `node.py`, `embed.py`, `sim.py`, `ui/`. Benchmarks:
 `benchmarks/edge_verify.py`, `edge_real_eval.py`, `edge_quantization.py`, `edge_latency.py`.

@@ -38,15 +38,15 @@ pip install anthropic
 # Optimize a Python file using LLM scoring
 python -m research.cli run \
     --input path/to/code.py \
-    --context "Production web handler for the LOCI vector DB API" \
+    --context "Production web handler for the Vestige vector DB API" \
     --variants 5
 
 # Optimize with a real test suite
 python -m research.cli run \
-    --input loci/temporal/sharding.py \
+    --input vestige/temporal/sharding.py \
     --runner code \
     --test-cmd "pytest tests/ -q" \
-    --work-dir /path/to/loci-db \
+    --work-dir /path/to/vestige-db \
     --variants 3
 
 # Optimize marketing copy (piped)

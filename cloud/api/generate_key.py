@@ -4,7 +4,7 @@
 Usage:
     DATABASE_URL=<supabase_postgres_url> python generate_key.py \
         --name "Board Admin" \
-        --email "admin@loci.ai" \
+        --email "admin@vestige.ai" \
         --label "board-admin-key"
 
 Outputs the raw API key once. Store it securely — it cannot be recovered.
@@ -55,7 +55,7 @@ def main() -> None:
     except ImportError:
         sys.exit("Install psycopg2-binary: pip install psycopg2-binary")
 
-    parser = argparse.ArgumentParser(description="Generate a LOCI API key (admin or regular)")
+    parser = argparse.ArgumentParser(description="Generate a Vestige API key (admin or regular)")
     parser.add_argument("--name", required=True, help="Tenant display name")
     parser.add_argument("--email", required=True, help="Tenant email (unique)")
     parser.add_argument("--label", default="admin", help="Key label (default: admin)")

@@ -82,7 +82,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.target == 'testpypi'
     environment:
       name: testpypi
-      url: https://test.pypi.org/p/loci-stdb
+      url: https://test.pypi.org/p/vestige-robotics
     permissions:
       id-token: write
     steps:
@@ -103,7 +103,7 @@ jobs:
     if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && github.event.inputs.target == 'pypi')
     environment:
       name: pypi
-      url: https://pypi.org/p/loci-stdb
+      url: https://pypi.org/p/vestige-robotics
     permissions:
       id-token: write
     steps:

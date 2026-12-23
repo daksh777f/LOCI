@@ -1,4 +1,4 @@
-"""Tests for the LOCI world-model proof harness."""
+"""Tests for the Vestige world-model proof harness."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ def test_world_model_harness_markdown_contains_headline() -> None:
 
     markdown = format_markdown(result)
 
-    assert "LOCI World-Model Harness" in markdown
+    assert "Vestige World-Model Harness" in markdown
     assert "prediction-grounded retrieval reduced future-step error" in markdown
 
 

@@ -1,6 +1,6 @@
 """Wiring tests for memory consolidation on the Qdrant clients (mock-based).
 
-Mirrors the LocalLociClient contract in tests/test_consolidation.py at the
+Mirrors the LocalVestigeClient contract in tests/test_consolidation.py at the
 wiring level, using the mocked-Qdrant patterns of tests/test_client.py and
 tests/test_async_client.py, against the bounded two-collection layout:
 raw points in ``{prefix}loci_data``, summaries in ``{prefix}loci_summary``.
@@ -27,10 +27,10 @@ import httpx
 import pytest
 from qdrant_client.http.exceptions import UnexpectedResponse
 
-from loci.async_client import AsyncLociClient
-from loci.client import LociClient
-from loci.temporal.consolidation import ConsolidationPolicy
-from loci.temporal.retention import RetentionPolicy
+from vestige.async_client import AsyncVestigeClient
+from vestige.client import VestigeClient
+from vestige.temporal.consolidation import ConsolidationPolicy
+from vestige.temporal.retention import RetentionPolicy
 
 VEC_SIZE = 4
 EPOCH_MS = 5000
@@ -55,7 +55,7 @@ def _not_found() -> UnexpectedResponse:
 @pytest.fixture()
 def mock_qdrant():
     """Patch QdrantClient so no real Qdrant is needed."""
-    with patch("loci.client.QdrantClient") as MockCls:
+    with patch("vestige.client.QdrantClient") as MockCls:
         instance = MagicMock()
         MockCls.return_value = instance
 
@@ -71,7 +71,7 @@ def mock_qdrant():
 @pytest.fixture()
 def mock_async_qdrant():
     """Patch AsyncQdrantClient so no real Qdrant is needed."""
-    with patch("loci.async_client.AsyncQdrantClient") as MockCls:
+    with patch("vestige.async_client.AsyncQdrantClient") as MockCls:
         instance = MagicMock()
         MockCls.return_value = instance
 
@@ -92,7 +92,7 @@ def mock_async_qdrant():
         yield instance
 
 
-def _make_client(**overrides) -> LociClient:
+def _make_client(**overrides) -> VestigeClient:
     kwargs: dict = {
         "qdrant_url": "http://fake:6333",
         "epoch_size_ms": EPOCH_MS,
@@ -101,10 +101,10 @@ def _make_client(**overrides) -> LociClient:
         "consolidation_policy": POLICY,
     }
     kwargs.update(overrides)
-    return LociClient(**kwargs)
+    return VestigeClient(**kwargs)
 
 
-def _make_async_client(**overrides) -> AsyncLociClient:
+def _make_async_client(**overrides) -> AsyncVestigeClient:
     kwargs: dict = {
         "qdrant_url": "http://fake:6333",
         "epoch_size_ms": EPOCH_MS,
@@ -113,7 +113,7 @@ def _make_async_client(**overrides) -> AsyncLociClient:
         "consolidation_policy": POLICY,
     }
     kwargs.update(overrides)
-    return AsyncLociClient(**kwargs)
+    return AsyncVestigeClient(**kwargs)
 
 
 @contextlib.contextmanager
@@ -130,7 +130,7 @@ def _record(
     vector: list[float] | None = None,
     metadata: dict | None = None,
 ) -> MagicMock:
-    """A scrolled Qdrant point (Record-shaped) with a full Loci payload."""
+    """A scrolled Qdrant point (Record-shaped) with a full Vestige payload."""
     point = MagicMock()
     point.id = pid
     point.score = 0.9
@@ -254,7 +254,7 @@ class TestSyncConsolidationTrigger:
         client = _make_client()
         stored = _wire_store(mock_qdrant, _raw_points())
 
-        with _now("loci.client", 5 * EPOCH_MS + 100):
+        with _now("vestige.client", 5 * EPOCH_MS + 100):
             client._maybe_purge()
 
         # Raw points beyond the window are gone; the in-window point survives.
@@ -276,7 +276,7 @@ class TestSyncConsolidationTrigger:
         client = _make_client()
         _wire_store(mock_qdrant, _raw_points())
 
-        with _now("loci.client", 5 * EPOCH_MS + 100):
+        with _now("vestige.client", 5 * EPOCH_MS + 100):
             client._maybe_purge()
 
         created = {
@@ -313,7 +313,7 @@ class TestSyncConsolidationTrigger:
         )
         client._collection_ready[client._summary_collection] = True
 
-        with _now("loci.client", 5 * EPOCH_MS + 100):
+        with _now("vestige.client", 5 * EPOCH_MS + 100):
             client._maybe_purge()
 
         assert stored["loci_data"] == []
@@ -330,7 +330,7 @@ class TestSyncConsolidationTrigger:
             {"loci_data": [_record("keep", 5 * EPOCH_MS + 100, scene="a")]},
         )
 
-        with _now("loci.client", 5 * EPOCH_MS + 100):
+        with _now("vestige.client", 5 * EPOCH_MS + 100):
             client._maybe_purge()
 
         mock_qdrant.upsert.assert_not_called()
@@ -341,7 +341,7 @@ class TestSyncConsolidationTrigger:
         client = _make_client(consolidation_policy=None)
         stored = _wire_store(mock_qdrant, _raw_points())
 
-        with _now("loci.client", 5 * EPOCH_MS + 100):
+        with _now("vestige.client", 5 * EPOCH_MS + 100):
             client._maybe_purge()
 
         mock_qdrant.upsert.assert_not_called()
@@ -355,7 +355,7 @@ class TestSyncConsolidationTrigger:
 
 
 class TestSyncQueryFilters:
-    def _client(self, mock_qdrant) -> LociClient:
+    def _client(self, mock_qdrant) -> VestigeClient:
         client = _make_client()
         client._collection_ready["loci_data"] = True
         client._collection_ready["loci_summary"] = True
@@ -453,7 +453,7 @@ class TestSyncQueryFilters:
 
 
 class TestSyncNavigationExclusion:
-    def _client_with_anchor(self, mock_qdrant) -> LociClient:
+    def _client_with_anchor(self, mock_qdrant) -> VestigeClient:
         client = _make_client()
         anchor = _record("anchor", 8 * EPOCH_MS + 100)
         mock_qdrant.retrieve.side_effect = lambda collection_name, **kw: (
@@ -503,7 +503,7 @@ class TestSyncRetentionInterplay:
             },
         )
 
-        with _now("loci.client", 5 * EPOCH_MS + 100):
+        with _now("vestige.client", 5 * EPOCH_MS + 100):
             client._maybe_purge()
 
         deleted = {c.kwargs["collection_name"] for c in mock_qdrant.delete.call_args_list}
@@ -524,7 +524,7 @@ class TestSyncRetentionInterplay:
             },
         )
 
-        with _now("loci.client", 5 * EPOCH_MS + 100):
+        with _now("vestige.client", 5 * EPOCH_MS + 100):
             client._maybe_purge()
 
         # Consolidation folds epoch 3 (stale) into the summary collection;
@@ -548,7 +548,7 @@ class TestSyncPrefix:
         client = _make_client(collection_prefix="t_")
         stored = _wire_store(mock_qdrant, _raw_points(prefix="t_"))
 
-        with _now("loci.client", 5 * EPOCH_MS + 100):
+        with _now("vestige.client", 5 * EPOCH_MS + 100):
             client._maybe_purge()
 
         assert "t_loci_summary" in stored
@@ -574,7 +574,7 @@ class TestAsyncConsolidationTrigger:
         client = _make_async_client()
         stored = _wire_store(mock_async_qdrant, _raw_points())
 
-        with _now("loci.async_client", 5 * EPOCH_MS + 100):
+        with _now("vestige.async_client", 5 * EPOCH_MS + 100):
             await client._maybe_purge()
 
         assert _timestamps(stored["loci_data"]) == [5 * EPOCH_MS + 100]
@@ -594,7 +594,7 @@ class TestAsyncConsolidationTrigger:
         client = _make_async_client()
         _wire_store(mock_async_qdrant, _raw_points())
 
-        with _now("loci.async_client", 5 * EPOCH_MS + 100):
+        with _now("vestige.async_client", 5 * EPOCH_MS + 100):
             await client._maybe_purge()
 
         created = {
@@ -618,7 +618,7 @@ class TestAsyncConsolidationTrigger:
             {"loci_data": [_record("keep", 5 * EPOCH_MS + 100, scene="a")]},
         )
 
-        with _now("loci.async_client", 5 * EPOCH_MS + 100):
+        with _now("vestige.async_client", 5 * EPOCH_MS + 100):
             await client._maybe_purge()
 
         mock_async_qdrant.upsert.assert_not_called()
@@ -632,7 +632,7 @@ class TestAsyncConsolidationTrigger:
 
 
 class TestAsyncQueryFilters:
-    def _client(self, mock_async_qdrant) -> AsyncLociClient:
+    def _client(self, mock_async_qdrant) -> AsyncVestigeClient:
         client = _make_async_client()
         client._collection_ready["loci_data"] = True
         client._collection_ready["loci_summary"] = True
@@ -704,7 +704,7 @@ class TestAsyncQueryFilters:
 
 
 class TestAsyncNavigationExclusion:
-    def _client_with_anchor(self, mock_async_qdrant) -> AsyncLociClient:
+    def _client_with_anchor(self, mock_async_qdrant) -> AsyncVestigeClient:
         client = _make_async_client()
         anchor = _record("anchor", 8 * EPOCH_MS + 100)
         mock_async_qdrant.retrieve = AsyncMock(
@@ -762,7 +762,7 @@ class TestAsyncRetentionAndPrefix:
             },
         )
 
-        with _now("loci.async_client", 5 * EPOCH_MS + 100):
+        with _now("vestige.async_client", 5 * EPOCH_MS + 100):
             await client._maybe_purge()
 
         deleted = {c.kwargs["collection_name"] for c in mock_async_qdrant.delete.call_args_list}
@@ -784,7 +784,7 @@ class TestAsyncRetentionAndPrefix:
             },
         )
 
-        with _now("loci.async_client", 5 * EPOCH_MS + 100):
+        with _now("vestige.async_client", 5 * EPOCH_MS + 100):
             await client._maybe_purge()
 
         assert _timestamps(stored["loci_data"]) == [5 * EPOCH_MS + 100]
@@ -799,7 +799,7 @@ class TestAsyncRetentionAndPrefix:
         client = _make_async_client(collection_prefix="t_")
         stored = _wire_store(mock_async_qdrant, _raw_points(prefix="t_"))
 
-        with _now("loci.async_client", 5 * EPOCH_MS + 100):
+        with _now("vestige.async_client", 5 * EPOCH_MS + 100):
             await client._maybe_purge()
 
         assert "t_loci_summary" in stored

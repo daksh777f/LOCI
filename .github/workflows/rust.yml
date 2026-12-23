@@ -1,15 +1,15 @@
-name: Rust (loci-core)
+name: Rust (vestige-core)
 
 on:
   push:
     branches: [main, "claude/**"]
     paths:
-      - "loci-core/**"
+      - "vestige-core/**"
       - ".github/workflows/rust.yml"
   pull_request:
     branches: [main]
     paths:
-      - "loci-core/**"
+      - "vestige-core/**"
       - ".github/workflows/rust.yml"
 
 permissions:
@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: loci-core
+        working-directory: vestige-core
     steps:
       - uses: actions/checkout@v4
 

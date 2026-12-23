@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest a capability LOCI should have.
+description: Suggest a capability Vestige should have.
 labels: ["enhancement"]
 body:
   - type: textarea

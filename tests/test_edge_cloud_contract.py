@@ -3,7 +3,7 @@
 """One contract, every cloud: LocalCloud and QdrantServerCloud must behave identically.
 
 The Qdrant Server variant runs against qdrant-client's in-process engine (``:memory:``). Set
-``LOCI_TEST_QDRANT_URL=http://localhost:6333`` to run the same suite against a live server
+``VESTIGE_TEST_QDRANT_URL=http://localhost:6333`` to run the same suite against a live server
 (each test gets its own throw-away collection).
 """
 
@@ -18,7 +18,7 @@ import pytest
 pytest.importorskip("qdrant_edge")
 pytest.importorskip("qdrant_client")
 
-from loci.edge import (  # noqa: E402
+from vestige.edge import (  # noqa: E402
     EdgeMemoryStore,
     Link,
     LinkDown,
@@ -28,13 +28,13 @@ from loci.edge import (  # noqa: E402
     Outbox,
     SyncEngine,
 )
-from loci.edge.cloud_ai import CloudBrain  # noqa: E402
-from loci.edge.cloud_server import QdrantServerCloud, open_cloud  # noqa: E402
-from loci.edge.conflicts import ConflictLog, Reconciler  # noqa: E402
-from loci.edge.embed import HashEmbedder  # noqa: E402
+from vestige.edge.cloud_ai import CloudBrain  # noqa: E402
+from vestige.edge.cloud_server import QdrantServerCloud, open_cloud  # noqa: E402
+from vestige.edge.conflicts import ConflictLog, Reconciler  # noqa: E402
+from vestige.edge.embed import HashEmbedder  # noqa: E402
 
 DIM = 16
-LIVE = os.environ.get("LOCI_TEST_QDRANT_URL")
+LIVE = os.environ.get("VESTIGE_TEST_QDRANT_URL")
 PARAMS = ["local", "server-memory", "http", *(["server-live"] if LIVE else [])]
 
 
@@ -86,7 +86,7 @@ class _HttpUnderTest:
         import uvicorn
         from fastapi import FastAPI
 
-        from loci.edge.cloud_http import HttpCloud, cloud_router
+        from vestige.edge.cloud_http import HttpCloud, cloud_router
 
         self.backing = backing
         app = FastAPI()
@@ -288,11 +288,11 @@ def test_open_cloud_picks_the_server_when_configured_and_says_so_when_it_cannot(
     c, why = open_cloud(tmp_path / "a", DIM, {})
     assert isinstance(c, LocalCloud) and "no Qdrant Server configured" in why
     c.close()
-    c, why = open_cloud(tmp_path / "b", DIM, {"LOCI_QDRANT_URL": ":memory:"})
+    c, why = open_cloud(tmp_path / "b", DIM, {"VESTIGE_QDRANT_URL": ":memory:"})
     assert isinstance(c, QdrantServerCloud) and "qdrant-server" in why
     c.close()
     c, why = open_cloud(
-        tmp_path / "c", DIM, {"LOCI_QDRANT_URL": "http://127.0.0.1:1"}
+        tmp_path / "c", DIM, {"VESTIGE_QDRANT_URL": "http://127.0.0.1:1"}
     )  # nothing there
     assert isinstance(c, LocalCloud) and "unreachable" in why  # falls back visibly, never silently
     c.close()
@@ -347,7 +347,7 @@ def test_http_401_is_a_real_error_not_an_outage():
 
 def test_http_cloud_rejects_a_bad_token_and_reports_outage_as_linkdown(tmp_path):
     pytest.importorskip("fastapi")
-    from loci.edge.cloud_http import HttpCloud
+    from vestige.edge.cloud_http import HttpCloud
 
     c = _HttpUnderTest(LocalCloud(tmp_path / "cloud", DIM))
     bad = HttpCloud(c.http.base.rsplit("/cloud", 1)[0], token="wrong")

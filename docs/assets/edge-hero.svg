@@ -13,7 +13,7 @@ text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:var(-
 <text class="h" x="64" y="24">Place-aware dedupe keeps the events that place-blind dedupe loses</text>
 <line x1="64" y1="52" x2="82" y2="52" stroke="var(--s1)" stroke-width="2" stroke-linecap="round"/>
 <circle cx="73" cy="52" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>
-<text x="90" y="56">LOCI place-aware dedupe</text>
+<text x="90" y="56">Vestige place-aware dedupe</text>
 <line x1="314" y1="52" x2="332" y2="52" stroke="var(--s2)" stroke-width="2" stroke-linecap="round"/>
 <circle cx="323" cy="52" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"/>
 <text x="340" y="56">vector-only dedupe (place-blind)</text>
@@ -31,14 +31,14 @@ text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:var(-
 <line class="grid" x1="225.7" y1="112" x2="225.7" y2="282" style="stroke:var(--ref)"/>
 <text x="638" y="116.0">send everything</text>
 <path class="ln" d="M64.0 112.0 L144.9 158.5 L225.7 256.9 L306.6 261.2 L387.4 261.2 L468.3 262.3 L549.1 263.4 L630.0 263.4" stroke="var(--s1)"/>
-<circle cx="64.0" cy="112.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.99: 100% bytes sent</title></circle>
-<circle cx="144.9" cy="158.5" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.97: 73% bytes sent</title></circle>
-<circle cx="225.7" cy="256.9" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.95: 15% bytes sent</title></circle>
-<circle cx="306.6" cy="261.2" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.92: 12% bytes sent</title></circle>
-<circle cx="387.4" cy="261.2" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.9: 12% bytes sent</title></circle>
-<circle cx="468.3" cy="262.3" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.85: 12% bytes sent</title></circle>
-<circle cx="549.1" cy="263.4" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.8: 11% bytes sent</title></circle>
-<circle cx="630.0" cy="263.4" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.7: 11% bytes sent</title></circle>
+<circle cx="64.0" cy="112.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.99: 100% bytes sent</title></circle>
+<circle cx="144.9" cy="158.5" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.97: 73% bytes sent</title></circle>
+<circle cx="225.7" cy="256.9" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.95: 15% bytes sent</title></circle>
+<circle cx="306.6" cy="261.2" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.92: 12% bytes sent</title></circle>
+<circle cx="387.4" cy="261.2" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.9: 12% bytes sent</title></circle>
+<circle cx="468.3" cy="262.3" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.85: 12% bytes sent</title></circle>
+<circle cx="549.1" cy="263.4" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.8: 11% bytes sent</title></circle>
+<circle cx="630.0" cy="263.4" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.7: 11% bytes sent</title></circle>
 <path class="ln" d="M64.0 112.0 L144.9 160.8 L225.7 265.1 L306.6 270.4 L387.4 270.4 L468.3 270.8 L549.1 274.0 L630.0 274.0" stroke="var(--s2)"/>
 <circle cx="64.0" cy="112.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>vector-only dedupe, threshold 0.99: 100% bytes sent</title></circle>
 <circle cx="144.9" cy="160.8" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>vector-only dedupe, threshold 0.97: 71% bytes sent</title></circle>
@@ -62,14 +62,14 @@ text{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;fill:var(-
 <line class="grid" x1="225.7" y1="352" x2="225.7" y2="522" style="stroke:var(--ref)"/>
 <text x="225.7" y="554" text-anchor="middle">default</text>
 <path class="ln" d="M64.0 352.0 L144.9 352.0 L225.7 352.0 L306.6 352.0 L387.4 352.0 L468.3 356.2 L549.1 369.0 L630.0 369.0" stroke="var(--s1)"/>
-<circle cx="64.0" cy="352.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.99: 100% events retrievable</title></circle>
-<circle cx="144.9" cy="352.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.97: 100% events retrievable</title></circle>
-<circle cx="225.7" cy="352.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.95: 100% events retrievable</title></circle>
-<circle cx="306.6" cy="352.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.92: 100% events retrievable</title></circle>
-<circle cx="387.4" cy="352.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.9: 100% events retrievable</title></circle>
-<circle cx="468.3" cy="356.2" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.85: 98% events retrievable</title></circle>
-<circle cx="549.1" cy="369.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.8: 90% events retrievable</title></circle>
-<circle cx="630.0" cy="369.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>LOCI place-aware, threshold 0.7: 90% events retrievable</title></circle>
+<circle cx="64.0" cy="352.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.99: 100% events retrievable</title></circle>
+<circle cx="144.9" cy="352.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.97: 100% events retrievable</title></circle>
+<circle cx="225.7" cy="352.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.95: 100% events retrievable</title></circle>
+<circle cx="306.6" cy="352.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.92: 100% events retrievable</title></circle>
+<circle cx="387.4" cy="352.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.9: 100% events retrievable</title></circle>
+<circle cx="468.3" cy="356.2" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.85: 98% events retrievable</title></circle>
+<circle cx="549.1" cy="369.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.8: 90% events retrievable</title></circle>
+<circle cx="630.0" cy="369.0" r="4" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"><title>Vestige place-aware, threshold 0.7: 90% events retrievable</title></circle>
 <path class="ln" d="M64.0 352.0 L144.9 356.2 L225.7 373.2 L306.6 386.0 L387.4 386.0 L468.3 390.2 L549.1 428.5 L630.0 428.5" stroke="var(--s2)"/>
 <circle cx="64.0" cy="352.0" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>vector-only dedupe, threshold 0.99: 100% events retrievable</title></circle>
 <circle cx="144.9" cy="356.2" r="4" fill="var(--s2)" stroke="var(--surface)" stroke-width="2"><title>vector-only dedupe, threshold 0.97: 98% events retrievable</title></circle>

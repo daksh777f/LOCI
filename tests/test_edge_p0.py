@@ -11,7 +11,7 @@ import pytest
 
 pytest.importorskip("qdrant_edge")
 
-from loci.edge import EdgeMemoryStore, Link, LocalCloud, Memory, Outbox, SyncEngine  # noqa: E402
+from vestige.edge import EdgeMemoryStore, Link, LocalCloud, Memory, Outbox, SyncEngine  # noqa: E402
 
 DIM = 16
 

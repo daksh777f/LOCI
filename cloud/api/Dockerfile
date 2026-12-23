@@ -11,8 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY cloud/api/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Install loci package from repo root
-COPY loci/ ./loci/
+# Install vestige package from repo root
+COPY vestige/ ./vestige/
 COPY pyproject.toml ./pyproject.toml
 COPY README.md ./README.md
 RUN pip install --no-cache-dir .

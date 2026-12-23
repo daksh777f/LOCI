@@ -13,13 +13,13 @@ from unittest.mock import patch
 
 import pytest
 
-from loci.cloud_transport import (
+from vestige.cloud_transport import (
     CloudTransport,
     _insert_payload,
     _parse_query_results,
     _query_payload,
 )
-from loci.schema import WorldState
+from vestige.schema import WorldState
 
 # ── _insert_payload ──────────────────────────────────────────────────────────
 

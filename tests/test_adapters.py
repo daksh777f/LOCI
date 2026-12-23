@@ -3,10 +3,10 @@
 import numpy as np
 import pytest
 
-from loci.adapters.dreamer import DreamerV3Adapter
-from loci.adapters.generic import GenericAdapter
-from loci.adapters.vjepa2 import VJEPA2Adapter
-from loci.schema import WorldState
+from vestige.adapters.dreamer import DreamerV3Adapter
+from vestige.adapters.generic import GenericAdapter
+from vestige.adapters.vjepa2 import VJEPA2Adapter
+from vestige.schema import WorldState
 
 
 class TestVJEPA2Adapter:

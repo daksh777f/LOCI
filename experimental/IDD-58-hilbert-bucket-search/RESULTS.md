@@ -3,7 +3,7 @@
 ## Executive Summary
 
 This experiment evaluated 4 hypotheses for improving Hilbert-bucket vector search performance
-in LOCI-DB. **Two approaches are recommended for production adoption:**
+in Vestige. **Two approaches are recommended for production adoption:**
 
 1. **Hypothesis A (Rust 4D Enumeration)**: the **serial** implementation is
    10-150x faster than the current Python path. Drop-in replacement. Score: 22/25.
@@ -93,7 +93,7 @@ which the aligned case suggests is a promising follow-up).
 
 All experimental code lives in the repository:
 
-- **Rust implementations**: `loci-core/src/hilbert_experiments.rs`
+- **Rust implementations**: `vestige-core/src/hilbert_experiments.rs`
   - `spatial_bounds_to_buckets_4d()` — Serial 4D enumeration
   - `spatial_bounds_to_buckets_4d_parallel()` — Parallel 4D enumeration
   - `cluster_into_ranges()` — Range clustering
@@ -101,10 +101,10 @@ All experimental code lives in the repository:
   - `hierarchical_buckets_3d/4d()` — Hierarchical approach
   - `sampled_buckets_3d/4d()` — Sampling approach
 
-- **Benchmarks**: `loci-core/benches/hilbert_experiments_bench.rs`
+- **Benchmarks**: `vestige-core/benches/hilbert_experiments_bench.rs`
   - 70+ individual benchmarks across all hypotheses, resolutions, and scenarios
 
-- **Evaluation tests**: `loci-core/tests/hilbert_experiments_eval.rs`
+- **Evaluation tests**: `vestige-core/tests/hilbert_experiments_eval.rs`
   - Correctness, recall, compression ratio measurements
 
 - **Research docs**: `experimental/IDD-58-hilbert-bucket-search/`
@@ -116,7 +116,7 @@ All experimental code lives in the repository:
 
 ### Immediate (Hypothesis A integration)
 1. Add PyO3 binding for `spatial_bounds_to_buckets_4d()`
-2. Call from `HilbertIndex.query_buckets()` when `loci_core` is available
+2. Call from `HilbertIndex.query_buckets()` when `vestige_core` is available
 3. Remove Python `itertools.product` fallback for resolutions with Rust support
 
 ### Short-term (Hypothesis B integration)

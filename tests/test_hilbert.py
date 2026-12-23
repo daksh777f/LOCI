@@ -10,15 +10,15 @@ from hilbertcurve.hilbertcurve import HilbertCurve
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-import loci.spatial.hilbert as hilbert_module
-from loci.spatial.hilbert import HilbertIndex, SpatialBounds, _clamp, decode, encode
+import vestige.spatial.hilbert as hilbert_module
+from vestige.spatial.hilbert import HilbertIndex, SpatialBounds, _clamp, decode, encode
 
 try:
-    import loci_core as _rust
+    import vestige_core as _rust
 except ImportError:
     _rust = None
 
-requires_rust = pytest.mark.skipif(_rust is None, reason="loci_core extension not importable")
+requires_rust = pytest.mark.skipif(_rust is None, reason="vestige_core extension not importable")
 
 # ------------------------------------------------------------------
 # Roundtrip property test
@@ -106,7 +106,7 @@ def test_lut_matches_direct_computation() -> None:
 
     from hilbertcurve.hilbertcurve import HilbertCurve
 
-    from loci.spatial.hilbert import HilbertIndex, SpatialBounds, _clamp
+    from vestige.spatial.hilbert import HilbertIndex, SpatialBounds, _clamp
 
     index = HilbertIndex(resolutions=[4])
     bounds = SpatialBounds(
@@ -158,7 +158,7 @@ def test_lut_matches_direct_computation() -> None:
 
 def test_query_buckets_fallback_without_lut() -> None:
     """query_buckets works for resolutions without a precomputed LUT."""
-    from loci.spatial.hilbert import HilbertIndex, SpatialBounds
+    from vestige.spatial.hilbert import HilbertIndex, SpatialBounds
 
     index = HilbertIndex(resolutions=[4, 8])
     bounds = SpatialBounds(
@@ -178,19 +178,19 @@ def test_query_buckets_fallback_without_lut() -> None:
 
 
 @pytest.mark.skipif(
-    os.environ.get("LOCI_PERF_TESTS") != "1",
-    reason="Wall-clock perf test; opt-in via LOCI_PERF_TESTS=1",
+    os.environ.get("VESTIGE_PERF_TESTS") != "1",
+    reason="Wall-clock perf test; opt-in via VESTIGE_PERF_TESTS=1",
 )
 def test_lut_performance() -> None:
     """LUT-based query_buckets stays well below the pre-LUT baseline (~47ms).
 
     This is a regression guard, not a hard SLO. Wall-clock assertions are
     intrinsically flaky on shared CI runners, so the test is opt-in. Set
-    ``LOCI_PERF_TESTS=1`` to enable it locally or in a dedicated perf job.
+    ``VESTIGE_PERF_TESTS=1`` to enable it locally or in a dedicated perf job.
     """
     import time
 
-    from loci.spatial.hilbert import HilbertIndex, SpatialBounds
+    from vestige.spatial.hilbert import HilbertIndex, SpatialBounds
 
     index = HilbertIndex(resolutions=[4])
     bounds = SpatialBounds(

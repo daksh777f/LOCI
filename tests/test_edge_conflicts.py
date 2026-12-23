@@ -11,7 +11,7 @@ import pytest
 
 pytest.importorskip("qdrant_edge")
 
-from loci.edge import (  # noqa: E402
+from vestige.edge import (  # noqa: E402
     DecisionLog,
     EdgeMemoryStore,
     Link,
@@ -21,7 +21,7 @@ from loci.edge import (  # noqa: E402
     Outbox,
     SyncEngine,
 )
-from loci.edge.conflicts import (  # noqa: E402
+from vestige.edge.conflicts import (  # noqa: E402
     ConflictConfig,
     ConflictLog,
     Reconciler,

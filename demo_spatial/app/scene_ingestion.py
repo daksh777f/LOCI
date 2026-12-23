@@ -1,4 +1,4 @@
-"""Scene ingestion pipeline: camera frames → object detections → LOCI-DB.
+"""Scene ingestion pipeline: camera frames → object detections → Vestige.
 
 Supports two modes:
   1. Frame push (default): frontend sends frames via HTTP/WebSocket
@@ -112,7 +112,7 @@ class Detection:
 
 
 class SceneIngestion:
-    """Processes camera frames, extracts object detections, stores in LOCI-DB.
+    """Processes camera frames, extracts object detections, stores in Vestige.
 
     Usage::
 
@@ -367,7 +367,7 @@ class SceneIngestion:
         use_vlm: bool | None = None,
         depth_samples: dict[str, float] | None = None,
     ) -> list[Detection]:
-        """Process a single camera frame and store detections in LOCI-DB.
+        """Process a single camera frame and store detections in Vestige.
 
         Args:
             image_bytes: Raw JPEG/PNG image data.

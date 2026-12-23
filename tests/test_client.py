@@ -1,4 +1,4 @@
-"""Integration tests for LociClient with a mocked Qdrant backend."""
+"""Integration tests for VestigeClient with a mocked Qdrant backend."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from loci.client import LociClient
-from loci.retrieval.predict import PredictRetrieveResult
-from loci.schema import ScoredWorldState, WorldState
+from vestige.client import VestigeClient
+from vestige.retrieval.predict import PredictRetrieveResult
+from vestige.schema import ScoredWorldState, WorldState
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -20,7 +20,7 @@ from loci.schema import ScoredWorldState, WorldState
 @pytest.fixture()
 def mock_qdrant():
     """Patch QdrantClient so no real Qdrant is needed."""
-    with patch("loci.client.QdrantClient") as MockCls:
+    with patch("vestige.client.QdrantClient") as MockCls:
         instance = MagicMock()
         MockCls.return_value = instance
 
@@ -48,7 +48,7 @@ def mock_qdrant():
 
 @pytest.fixture()
 def client(mock_qdrant):
-    return LociClient(
+    return VestigeClient(
         qdrant_url="http://fake:6333",
         epoch_size_ms=5000,
         spatial_resolution=4,
@@ -453,9 +453,9 @@ class TestQuery:
         assert [result.id for result in results] == ["inside"]
 
     def test_adaptive_query_uses_finer_hilbert_field(self, mock_qdrant):
-        from loci.spatial.adaptive import AdaptiveResolution
+        from vestige.spatial.adaptive import AdaptiveResolution
 
-        client = LociClient(
+        client = VestigeClient(
             qdrant_url="http://fake:6333",
             epoch_size_ms=5000,
             spatial_resolution=4,
@@ -632,7 +632,7 @@ class TestMinConfidence:
 
 class TestDecayOverfetch:
     def test_decay_active_triggers_overfetch(self, mock_qdrant):
-        client = LociClient(
+        client = VestigeClient(
             qdrant_url="http://fake:6333",
             epoch_size_ms=5000,
             vector_size=4,
@@ -704,7 +704,7 @@ class TestSearchFailureLogging:
 
         import logging
 
-        with caplog.at_level(logging.WARNING, logger="loci.client"):
+        with caplog.at_level(logging.WARNING, logger="vestige.client"):
             results = client.query(vector=[1.0, 2.0, 3.0, 4.0], time_window_ms=(0, 9_999))
 
         assert results == []
@@ -721,7 +721,7 @@ class TestSearchFailureLogging:
 
         import logging
 
-        with caplog.at_level(logging.WARNING, logger="loci.client"):
+        with caplog.at_level(logging.WARNING, logger="vestige.client"):
             results = client.query(vector=[1.0, 2.0, 3.0, 4.0], time_window_ms=(0, 9_999))
 
         assert results == []
@@ -739,8 +739,8 @@ class TestClose:
         mock_qdrant.close.assert_called_once()
 
     def test_context_manager_closes(self, mock_qdrant):
-        with LociClient(qdrant_url="http://fake:6333", vector_size=4) as client:
-            assert isinstance(client, LociClient)
+        with VestigeClient(qdrant_url="http://fake:6333", vector_size=4) as client:
+            assert isinstance(client, VestigeClient)
         mock_qdrant.close.assert_called_once()
 
 
@@ -751,10 +751,10 @@ class TestClose:
 
 class TestRetentionWiring:
     def test_purge_deletes_raw_points_below_cutoff(self, mock_qdrant):
-        from loci.temporal.retention import RetentionPolicy
+        from vestige.temporal.retention import RetentionPolicy
 
-        with patch("loci.client.time.time", return_value=1.0):
-            client = LociClient(
+        with patch("vestige.client.time.time", return_value=1.0):
+            client = VestigeClient(
                 qdrant_url="http://fake:6333",
                 epoch_size_ms=5000,
                 vector_size=4,
@@ -777,16 +777,16 @@ class TestRetentionWiring:
         # A late insert into the purged range must not crash — there is no
         # per-epoch collection to recreate any more.
         mock_qdrant.create_collection.reset_mock()
-        with patch("loci.client.time.time", return_value=1.0):
+        with patch("vestige.client.time.time", return_value=1.0):
             late_id = client.insert(_make_state(timestamp_ms=2000))
         assert isinstance(late_id, str)
         mock_qdrant.create_collection.assert_not_called()
 
     def test_retention_never_touches_summary_collection(self, mock_qdrant):
-        from loci.temporal.retention import RetentionPolicy
+        from vestige.temporal.retention import RetentionPolicy
 
-        with patch("loci.client.time.time", return_value=1.0):
-            client = LociClient(
+        with patch("vestige.client.time.time", return_value=1.0):
+            client = VestigeClient(
                 qdrant_url="http://fake:6333",
                 epoch_size_ms=5000,
                 vector_size=4,
@@ -808,7 +808,7 @@ class TestRetentionWiring:
 
 class TestSpatialResolution:
     def test_spatial_resolution_used_for_payload_keys(self, mock_qdrant):
-        client = LociClient(
+        client = VestigeClient(
             qdrant_url="http://fake:6333",
             vector_size=4,
             spatial_resolution=6,
@@ -819,7 +819,7 @@ class TestSpatialResolution:
         assert "hilbert_r4" not in payload
 
     def test_explicit_resolutions_win(self, mock_qdrant):
-        client = LociClient(
+        client = VestigeClient(
             qdrant_url="http://fake:6333",
             vector_size=4,
             spatial_resolution=6,
@@ -868,7 +868,7 @@ class TestPredictAndRetrieve:
             ]
         )
 
-        with patch("loci.retrieval.predict.time.time", return_value=10.0):
+        with patch("vestige.retrieval.predict.time.time", return_value=10.0):
             result = client.predict_and_retrieve(
                 context_vector=[1.0, 2.0, 3.0, 4.0],
                 predictor_fn=lambda _: [9.0, 8.0, 7.0, 6.0],
@@ -890,8 +890,8 @@ class TestBoundingBoxConsistency:
     def test_point_inside_box_is_found(self):
         """A point encoded with round() must be in the Hilbert IDs
         produced by expand_bounding_box for a box that contains it."""
-        from loci.spatial.buckets import expand_bounding_box
-        from loci.spatial.hilbert import encode
+        from vestige.spatial.buckets import expand_bounding_box
+        from vestige.spatial.hilbert import encode
 
         # The bug: x=0.53, side=15 → round(7.95)=8 but int(7.95)=7
         x, y, z, t = 0.53, 0.5, 0.5, 0.5

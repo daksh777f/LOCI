@@ -57,7 +57,7 @@ def dir_bytes(path: Path) -> int:
 
 def child(shard_dir: str, vec_file: str, queries: int) -> None:
     """Open a built shard in this fresh process and measure serving it."""
-    from loci.edge import EdgeMemoryStore
+    from vestige.edge import EdgeMemoryStore
 
     vecs = np.load(vec_file)
     rng = np.random.default_rng(1)
@@ -105,7 +105,7 @@ def main() -> None:
         child(args.child[0], args.child[1], args.queries)
         return
 
-    from loci.edge import EdgeMemoryStore, Memory
+    from vestige.edge import EdgeMemoryStore, Memory
 
     rng = np.random.default_rng(0)
     centers = rng.normal(size=(50, args.dim))

@@ -162,12 +162,12 @@ Rust serial at p=4 takes 34-501 us — a **10-150x speedup over Python** dependi
 ## Recommended Implementation Plan
 
 ### Phase 1 (Immediate): Hypothesis A
-- Add `spatial_bounds_to_buckets_4d()` to loci_core PyO3 bindings
+- Add `spatial_bounds_to_buckets_4d()` to vestige_core PyO3 bindings
 - Replace Python `itertools.product` path in `HilbertIndex.query_buckets()`
 - Expected impact: 10-150x speedup for all 4D queries
 
 ### Phase 2 (Short-term): Hypothesis B
-- Add `cluster_into_ranges()` to loci_core PyO3 bindings
+- Add `cluster_into_ranges()` to vestige_core PyO3 bindings
 - Modify Qdrant filter construction to use Range filters for large bucket sets
 - Prototype: if num_ranges < num_ids / 4, use ranges; else use MatchAny
 - Expected impact: 3x-40x lower filter cardinality on typical bounds, bringing some over-limit queries under the 10K cap. Does not by itself make p=8 feasible — enumeration cost remains the binding constraint there (see RESULTS.md caveat)

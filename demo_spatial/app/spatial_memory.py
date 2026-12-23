@@ -1,4 +1,4 @@
-"""LOCI-DB spatial memory wrapper for the assistive AI demo.
+"""Vestige spatial memory wrapper for the assistive AI demo.
 
 Provides a high-level API for tracking object positions over time and
 answering natural-language location queries ("where did I leave my keys?").
@@ -12,8 +12,8 @@ import struct
 import time
 from dataclasses import dataclass
 
-from loci import LocalLociClient
-from loci.schema import WorldState
+from vestige import LocalVestigeClient
+from vestige.schema import WorldState
 
 EMBED_DIM = 128
 
@@ -145,9 +145,9 @@ def _iou_proxy(cx1: float, cy1: float, cx2: float, cy2: float, box_size: float =
 
 
 class SpatialMemory:
-    """Thread-compatible wrapper around LocalLociClient for object tracking.
+    """Thread-compatible wrapper around LocalVestigeClient for object tracking.
 
-    Uses LOCI-DB's spatial + temporal indexing to answer questions like:
+    Uses Vestige's spatial + temporal indexing to answer questions like:
       - "Where is my water bottle?" (latest known position)
       - "Where was my phone last Tuesday?" (temporal history)
       - "What objects are in the left side of the room?" (spatial range query)
@@ -160,7 +160,7 @@ class SpatialMemory:
         dedup_iou_threshold: float = 0.5,
         dedup_window_ms: int = 5000,
     ) -> None:
-        self._client = LocalLociClient(
+        self._client = LocalVestigeClient(
             epoch_size_ms=epoch_size_ms,
             vector_size=EMBED_DIM,
             distance="cosine",

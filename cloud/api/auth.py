@@ -16,11 +16,13 @@ import asyncpg
 from fastapi import HTTPException, Request, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
+from vestige._settings import setting
+
 DATABASE_URL: str = os.environ["DATABASE_URL"]
 
 # Max failed auth attempts per client IP per minute before the API stops hitting the
 # database and return 429. Blunts API-key brute-forcing.
-AUTH_FAIL_RPM: int = int(os.environ.get("LOCI_AUTH_FAIL_RPM", "60"))
+AUTH_FAIL_RPM: int = int(setting("VESTIGE_AUTH_FAIL_RPM", "60"))
 
 _pool: asyncpg.Pool | None = None
 

@@ -1,10 +1,10 @@
-"""Tests for loci.payload_filters translation helpers."""
+"""Tests for vestige.payload_filters translation helpers."""
 
 from __future__ import annotations
 
 from qdrant_client.models import FieldCondition, MatchAny, MatchValue
 
-from loci.payload_filters import extra_filter_to_conditions, extra_filter_to_memory
+from vestige.payload_filters import extra_filter_to_conditions, extra_filter_to_memory
 
 # ---------------------------------------------------------------------------
 # extra_filter_to_conditions

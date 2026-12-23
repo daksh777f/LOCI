@@ -2,7 +2,7 @@
 
 ## Pledge
 
-Contributors and maintainers pledge to make participation in loci-db a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
+Contributors and maintainers pledge to make participation in vestige-db a harassment-free experience for everyone, regardless of age, body size, disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
 
 ## Standards
 
@@ -24,7 +24,7 @@ Contributors and maintainers pledge to make participation in loci-db a harassmen
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported by opening a [GitHub issue](https://github.com/daksh777f/LOCI/issues) marked **[conduct]**, or by contacting the maintainers directly. All complaints will be reviewed and investigated promptly and fairly. Maintainers are obligated to respect the privacy of the reporter.
+Instances of abusive, harassing, or otherwise unacceptable behaviour may be reported by opening a [GitHub issue](https://github.com/daksh777f/Vestige/issues) marked **[conduct]**, or by contacting the maintainers directly. All complaints will be reviewed and investigated promptly and fairly. Maintainers are obligated to respect the privacy of the reporter.
 
 ## Attribution
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Loci local usage — zero dependencies, no Docker required.
+"""Vestige local usage — zero dependencies, no Docker required.
 
-Demonstrates the full Loci API using LocalLociClient backed by
+Demonstrates the full Vestige API using LocalVestigeClient backed by
 the pure-Python in-memory store.
 """
 
@@ -10,14 +10,14 @@ from __future__ import annotations
 import random
 import time
 
-from loci import LocalLociClient, WorldState
+from vestige import LocalVestigeClient, WorldState
 
 VECTOR_DIM = 128
 NUM_STATES = 100
 
 
 def main() -> None:
-    client = LocalLociClient(
+    client = LocalVestigeClient(
         epoch_size_ms=5000,
         spatial_resolution=4,
         vector_size=VECTOR_DIM,

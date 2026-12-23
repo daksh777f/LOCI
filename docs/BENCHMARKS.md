@@ -1,6 +1,6 @@
 # Benchmarks: what is measured, what is not
 
-This page states every claim LOCI makes with numbers, how each number was produced, what it does not
+This page states every claim Vestige makes with numbers, how each number was produced, what it does not
 show, and how to reproduce it. Every number links to a result file produced by a script in this repo.
 
 ## Summary of claims and their strength
@@ -17,7 +17,7 @@ show, and how to reproduce it. Every number links to a result file produced by a
 
 ## 1. Spatiotemporal accuracy (`benchmarks/spatiotemporal_accuracy.py`)
 
-**Question.** When a robot asks for "what I saw inside this 3D box during this time window", does LOCI
+**Question.** When a robot asks for "what I saw inside this 3D box during this time window", does Vestige
 return the right memories?
 
 **World.** 20 episodes of a robot walking a smooth path through the unit cube. A map has 120 landmarks,
@@ -54,14 +54,14 @@ oracle. Post-filtered vector search: 1.2 ± 0.2% (k=10), 10.5 ± 1.1% (k=100), 6
   payload fields on x, y, z and t. That stronger baseline is not yet measured.
 * Latency in the same file is machine-dependent (this run: 32.7 ms mean top-10 on a Windows laptop).
 
-**A bug this benchmark found.** `LocalLociClient.query` fetched 3 times the requested hits, then dropped
+**A bug this benchmark found.** `LocalVestigeClient.query` fetched 3 times the requested hits, then dropped
 those outside the exact box. The Hilbert cover is a superset of the box, so the nearest hits were often
 outside it, and about 1 query in 8 silently returned fewer than the true top 10 (patch author's before-fix
 measurement: top-10 recall 92.8%). The fix widens a truncated, under-filled search. Regression test:
 `tests/test_local_client.py::TestExactFilterRecall`. The before-fix result file is not committed here,
 because it must be regenerated on the old code.
 
-**Known gap.** `loci/client.py` and `loci/async_client.py` (the Qdrant Server clients) contain the same
+**Known gap.** `vestige/client.py` and `vestige/async_client.py` (the Qdrant Server clients) contain the same
 fixed 3x over-fetch and are not yet fixed or tested against a live server.
 
 ## 2. Text retrieval (`benchmarks/edge_real_eval.py`)

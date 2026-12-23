@@ -13,7 +13,7 @@ import pytest
 
 pytest.importorskip("qdrant_edge")
 
-from loci.edge import EdgeMemoryStore, Memory  # noqa: E402
+from vestige.edge import EdgeMemoryStore, Memory  # noqa: E402
 
 DIM = 128
 
