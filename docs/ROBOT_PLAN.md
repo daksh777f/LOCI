@@ -1,5 +1,7 @@
 # On a real robot, does the memory say "gone" only when an object is gone? Plan
 
+**The results are in [ROBOT_RESULTS.md](ROBOT_RESULTS.md).**
+
 I wrote this before I opened the labels of the four test visits. The commit time on GitHub shows
 when. The result will be published, also if it is bad.
 

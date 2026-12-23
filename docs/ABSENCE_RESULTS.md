@@ -131,6 +131,10 @@ they still help there.
 This does not contradict the main finding. Here any confident detection of the class in the place or
 just beside it counts; there one particular object must be found.
 
+**Tested later on a robot, and it did not hold.** With small objects and four visits of one robot, 2 of 15
+(D-FINE) and 4 of 12 (OWL-ViT) answers for places with the object were wrong; I had allowed 10 %. See
+[ROBOT_RESULTS.md](ROBOT_RESULTS.md).
+
 ## What this suggests for a robot's memory
 
 1. Store **how much of a place was seen**, not only that nothing was detected.

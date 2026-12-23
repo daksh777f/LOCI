@@ -209,6 +209,11 @@ def count(rows: list[dict]) -> dict:
             r["truth"] == "there" and not r["detected"] for r in partly
         ),
         "hardly_seen": sum(r["seen"] < MIN_SEEN for r in rows),
+        # For description: "gone" whenever nothing was detected, however little was seen.
+        "all_there": sum(r["truth"] == "there" for r in rows),
+        "all_there_without_detection": sum(
+            r["truth"] == "there" and not r["detected"] for r in rows
+        ),
     }
     out["interval_wrong_gone"] = interval(there)
     return out
