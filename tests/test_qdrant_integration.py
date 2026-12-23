@@ -1,4 +1,4 @@
-"""Integration tests for LociClient/AsyncLociClient against the REAL qdrant-client local engine.
+"""Integration tests: VestigeClient/AsyncVestigeClient against the real qdrant-client local engine.
 
 Unlike tests/test_client.py (MagicMock-based), these tests run every operation through
 ``QdrantClient(location=":memory:")`` — qdrant-client's server-free local engine — and pin
@@ -9,7 +9,7 @@ two-collection layout, and tenant isolation via collection_prefix.
 
 Notes on the local engine:
 
-* Each ``:memory:`` instance is a private store, so LociClient instances that must see each
+* Each ``:memory:`` instance is a private store, so VestigeClient instances that must see each
   other's data share ONE underlying Qdrant client (injected by patching the class the same
   way the mock-based tests do).
 * The clients probe collection existence with ``get_collection``, handling both the real
@@ -35,11 +35,11 @@ import pytest
 from qdrant_client import AsyncQdrantClient, QdrantClient
 from qdrant_client.http.exceptions import UnexpectedResponse
 
-from loci.async_client import AsyncLociClient
-from loci.client import LociClient
-from loci.schema import WorldState
-from loci.temporal.consolidation import ConsolidationPolicy
-from loci.temporal.retention import RetentionPolicy
+from vestige.async_client import AsyncVestigeClient
+from vestige.client import VestigeClient
+from vestige.schema import WorldState
+from vestige.temporal.consolidation import ConsolidationPolicy
+from vestige.temporal.retention import RetentionPolicy
 
 VECTOR_SIZE = 8
 EPOCH_MS = 5000
@@ -78,8 +78,8 @@ class _ServerLikeAsyncQdrantClient(AsyncQdrantClient):
             raise
 
 
-def _make_client(store: QdrantClient, **overrides) -> LociClient:
-    """Build a LociClient whose ``_qdrant`` is the shared real local engine."""
+def _make_client(store: QdrantClient, **overrides) -> VestigeClient:
+    """Build a VestigeClient whose ``_qdrant`` is the shared real local engine."""
     kwargs: dict = {
         "qdrant_url": "http://unused:6333",
         "epoch_size_ms": EPOCH_MS,
@@ -87,11 +87,11 @@ def _make_client(store: QdrantClient, **overrides) -> LociClient:
         "decay_lambda": 0.0,  # deterministic ordering, independent of wall clock
     }
     kwargs.update(overrides)
-    with mock.patch("loci.client.QdrantClient", return_value=store):
-        return LociClient(**kwargs)
+    with mock.patch("vestige.client.QdrantClient", return_value=store):
+        return VestigeClient(**kwargs)
 
 
-def _make_async_client(store: AsyncQdrantClient, **overrides) -> AsyncLociClient:
+def _make_async_client(store: AsyncQdrantClient, **overrides) -> AsyncVestigeClient:
     kwargs: dict = {
         "qdrant_url": "http://unused:6333",
         "epoch_size_ms": EPOCH_MS,
@@ -99,8 +99,8 @@ def _make_async_client(store: AsyncQdrantClient, **overrides) -> AsyncLociClient
         "decay_lambda": 0.0,
     }
     kwargs.update(overrides)
-    with mock.patch("loci.async_client.AsyncQdrantClient", return_value=store):
-        return AsyncLociClient(**kwargs)
+    with mock.patch("vestige.async_client.AsyncQdrantClient", return_value=store):
+        return AsyncVestigeClient(**kwargs)
 
 
 def _planar(theta: float) -> list[float]:
@@ -308,7 +308,7 @@ class TestRetention:
         client = _make_client(store, retention_policy=RetentionPolicy(max_epochs=2))
         for ep in range(5):
             ts = ep * EPOCH_MS + 2_500
-            with _pinned_now("loci.client", ts):
+            with _pinned_now("vestige.client", ts):
                 client.insert(_state(timestamp_ms=ts, scene_id="ret"))
 
         # Bounded collection set: points expire, never collections.
@@ -320,13 +320,13 @@ class TestRetention:
         # Late insert older than the applied cutoff: must not raise; the point
         # lands in the (single) data collection and is swept up when the
         # cutoff next advances.
-        with _pinned_now("loci.client", 4 * EPOCH_MS + 2_600):
+        with _pinned_now("vestige.client", 4 * EPOCH_MS + 2_600):
             late_id = client.insert(_state(timestamp_ms=100, scene_id="ret"))
         assert late_id
 
         # Store stays consistent: the retained states are still queryable and
         # new inserts keep working; the straggler is purged on the advance.
-        with _pinned_now("loci.client", 5 * EPOCH_MS + 2_500):
+        with _pinned_now("vestige.client", 5 * EPOCH_MS + 2_500):
             client.insert(_state(timestamp_ms=5 * EPOCH_MS + 2_500, scene_id="ret"))
         kept = {p.payload["timestamp_ms"] for p in store.scroll("loci_data", limit=100)[0]}
         assert kept == {22_500, 27_500}
@@ -433,7 +433,7 @@ class TestEuclideanOrdering:
 
 
 # ---------------------------------------------------------------------------
-# 9. AsyncLociClient against AsyncQdrantClient(":memory:")
+# 9. AsyncVestigeClient against AsyncQdrantClient(":memory:")
 # ---------------------------------------------------------------------------
 
 
@@ -564,14 +564,14 @@ class TestConsolidation:
     STATES_PER_SCENE_PER_EPOCH = 5
     POLICY = ConsolidationPolicy(raw_window_epochs=2, summary_epoch_ratio=4, max_states_per_scene=3)
 
-    def _fill(self, store: QdrantClient) -> tuple[LociClient, dict[int, list[str]]]:
+    def _fill(self, store: QdrantClient) -> tuple[VestigeClient, dict[int, list[str]]]:
         client = _make_client(store, consolidation_policy=self.POLICY)
         ids_by_epoch: dict[int, list[str]] = {}
         for e in range(self.N_EPOCHS):
             for scene in ("a", "b"):
                 for i in range(self.STATES_PER_SCENE_PER_EPOCH):
                     ts = e * EPOCH_MS + i * 100
-                    with _pinned_now("loci.client", ts):
+                    with _pinned_now("vestige.client", ts):
                         sid = client.insert(
                             _state(timestamp_ms=ts, scene_id=scene, vector=_scene_planar(scene, i))
                         )
@@ -618,7 +618,7 @@ class TestConsolidation:
     def test_old_data_findable_via_summaries(self, store):
         client, _ = self._fill(store)
         old_window = (0, 4 * EPOCH_MS - 1)  # epochs 0-3, all raw collections dropped
-        with _pinned_now("loci.client", 9 * EPOCH_MS + 400):
+        with _pinned_now("vestige.client", 9 * EPOCH_MS + 400):
             results = client.query(_scene_planar("a", 0), time_window_ms=old_window, limit=10)
         assert results
         for s in results:
@@ -630,7 +630,7 @@ class TestConsolidation:
     def test_recent_data_returns_raw(self, store):
         client, ids_by_epoch = self._fill(store)
         recent_window = (8 * EPOCH_MS, 10 * EPOCH_MS)
-        with _pinned_now("loci.client", 9 * EPOCH_MS + 400):
+        with _pinned_now("vestige.client", 9 * EPOCH_MS + 400):
             results = client.query(_scene_planar("a", 0), time_window_ms=recent_window, limit=20)
         assert results
         raw_ids = set(ids_by_epoch[8]) | set(ids_by_epoch[9])
@@ -640,7 +640,7 @@ class TestConsolidation:
 
     def test_unwindowed_query_spans_raw_and_summaries(self, store):
         client, _ = self._fill(store)
-        with _pinned_now("loci.client", 9 * EPOCH_MS + 400):
+        with _pinned_now("vestige.client", 9 * EPOCH_MS + 400):
             results = client.query(_scene_planar("a", 0), limit=50)
         flags = {bool(s.metadata.get("consolidated")) for s in results}
         assert flags == {True, False}
@@ -669,7 +669,7 @@ class TestAsyncConsolidation:
         for e in range(4):
             for i in range(3):
                 ts = e * EPOCH_MS + i * 100
-                with _pinned_now("loci.async_client", ts):
+                with _pinned_now("vestige.async_client", ts):
                     sid = await client.insert(
                         _state(timestamp_ms=ts, scene_id="s", vector=_planar(0.05 * (3 * e + i)))
                     )
@@ -701,13 +701,13 @@ class TestAsyncConsolidation:
             assert all(p.payload["metadata"]["consolidated"] is True for p in points)
 
         # Old data findable via summaries within a time window.
-        with _pinned_now("loci.async_client", 3 * EPOCH_MS + 200):
+        with _pinned_now("vestige.async_client", 3 * EPOCH_MS + 200):
             old = await client.query(_planar(0.0), time_window_ms=(0, 2 * EPOCH_MS - 1), limit=10)
         assert old
         assert all(s.metadata["consolidated"] is True for s in old)
 
         # Recent data stays raw; trajectory ignores summaries.
-        with _pinned_now("loci.async_client", 3 * EPOCH_MS + 200):
+        with _pinned_now("vestige.async_client", 3 * EPOCH_MS + 200):
             recent = await client.query(
                 _planar(0.05 * 9), time_window_ms=(3 * EPOCH_MS, 4 * EPOCH_MS - 1), limit=10
             )

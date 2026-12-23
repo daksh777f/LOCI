@@ -1,4 +1,4 @@
-"""Integration tests for LocalLociClient — full Loci with no Qdrant."""
+"""Integration tests for LocalVestigeClient — full Vestige with no Qdrant."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from loci.local_client import LocalLociClient
-from loci.schema import ScoredWorldState, WorldState
+from vestige.local_client import LocalVestigeClient
+from vestige.schema import ScoredWorldState, WorldState
 
 # ---------------------------------------------------------------------------
 # Fixtures
@@ -37,7 +37,7 @@ def _make_state(
 
 @pytest.fixture()
 def client():
-    return LocalLociClient(
+    return LocalVestigeClient(
         epoch_size_ms=5000,
         spatial_resolution=4,
         vector_size=VEC_SIZE,
@@ -214,7 +214,7 @@ class TestQueryStats:
         assert client.last_query_stats.decay_applied is False
 
     def test_stats_decay_enabled(self):
-        c = LocalLociClient(vector_size=VEC_SIZE, decay_lambda=1e-4)
+        c = LocalVestigeClient(vector_size=VEC_SIZE, decay_lambda=1e-4)
         c.insert(_make_state())
         c.query(vector=[1, 0, 0, 0])
         assert c.last_query_stats.decay_applied is True
@@ -230,7 +230,7 @@ class TestQueryStats:
 
 class TestDecay:
     def test_decay_reranks_results(self):
-        c = LocalLociClient(vector_size=VEC_SIZE, decay_lambda=0.01)
+        c = LocalVestigeClient(vector_size=VEC_SIZE, decay_lambda=0.01)
         # Insert old and new states with same vector
         c.insert(_make_state(ts=1000, vector=[1, 0, 0, 0]))
         now_ms = int(time.time() * 1000)
@@ -339,7 +339,7 @@ class TestPredictAndRetrieve:
             ]
         )
 
-        with patch("loci.retrieval.predict.time.time", return_value=10.0):
+        with patch("vestige.retrieval.predict.time.time", return_value=10.0):
             result = client.predict_and_retrieve(
                 context_vector=[1.0, 2.0, 3.0, 4.0],
                 predictor_fn=lambda _: [9.0, 8.0, 7.0, 6.0],
@@ -384,7 +384,7 @@ class TestVectorValidation:
 
 class TestMinConfidence:
     def test_full_limit_returned_when_enough_matches(self):
-        client = LocalLociClient(vector_size=VEC_SIZE, decay_lambda=0.0)
+        client = LocalVestigeClient(vector_size=VEC_SIZE, decay_lambda=0.0)
         for i in range(10):
             state = _make_state(ts=1000 + i, scene=f"s{i}")
             state.confidence = 0.9
@@ -400,7 +400,7 @@ class TestMinConfidence:
         assert len(results) == 5
 
     def test_low_confidence_excluded(self):
-        client = LocalLociClient(vector_size=VEC_SIZE, decay_lambda=0.0)
+        client = LocalVestigeClient(vector_size=VEC_SIZE, decay_lambda=0.0)
         low = _make_state(ts=1000, scene="a")
         low.confidence = 0.2
         high = _make_state(ts=1001, scene="b")
@@ -435,7 +435,7 @@ class TestDecayAwareMerge:
         half_life_ms = 60_000.0
         lam = math.log(2) / half_life_ms
         epoch_ms = 3_600_000  # one-hour epochs → wide intra-epoch age spread
-        client = LocalLociClient(vector_size=VEC_SIZE, decay_lambda=lam, epoch_size_ms=epoch_ms)
+        client = LocalVestigeClient(vector_size=VEC_SIZE, decay_lambda=lam, epoch_size_ms=epoch_ms)
 
         epoch_start = 10 * epoch_ms
         fixed_now_ms = epoch_start + 3_500_000  # deep into epoch 10
@@ -450,7 +450,7 @@ class TestDecayAwareMerge:
         # Previous epoch: weak old match.
         client.insert(_make_state(ts=epoch_start - 1, scene="s2", vector=[0.3, 0.95, 0.0, 0.0]))
 
-        with patch("loci.local_client.time.time", return_value=fixed_now_ms / 1000.0):
+        with patch("vestige.local_client.time.time", return_value=fixed_now_ms / 1000.0):
             results = client.query(vector=[1.0, 0.0, 0.0, 0.0], limit=1)
 
         assert len(results) == 1
@@ -464,7 +464,7 @@ class TestDecayAwareMerge:
 
 class TestSpatialResolution:
     def test_spatial_resolution_produces_matching_payload_keys(self):
-        client = LocalLociClient(vector_size=VEC_SIZE, spatial_resolution=6)
+        client = LocalVestigeClient(vector_size=VEC_SIZE, spatial_resolution=6)
         state_id = client.insert(_make_state())
 
         stored = client.store.retrieve("loci_data", [state_id])[0]
@@ -472,11 +472,11 @@ class TestSpatialResolution:
         assert "hilbert_r4" not in stored["payload"]
 
     def test_explicit_resolutions_win(self):
-        client = LocalLociClient(vector_size=VEC_SIZE, spatial_resolution=6, resolutions=[5, 9])
+        client = LocalVestigeClient(vector_size=VEC_SIZE, spatial_resolution=6, resolutions=[5, 9])
         assert client._hilbert.resolutions == [5, 9]
 
     def test_spatial_resolution_queries_still_match(self):
-        client = LocalLociClient(vector_size=VEC_SIZE, spatial_resolution=6, decay_lambda=0.0)
+        client = LocalVestigeClient(vector_size=VEC_SIZE, spatial_resolution=6, decay_lambda=0.0)
         client.insert(_make_state(x=0.5, y=0.5, z=0.5))
         results = client.query(
             vector=[1.0, 0.0, 0.0, 0.0],
@@ -499,14 +499,14 @@ class TestSpatialResolution:
 
 class TestDistanceMetrics:
     def test_dot_product_distance(self):
-        c = LocalLociClient(vector_size=VEC_SIZE, distance="dot", decay_lambda=0)
+        c = LocalVestigeClient(vector_size=VEC_SIZE, distance="dot", decay_lambda=0)
         c.insert(_make_state(vector=[3, 0, 0, 0]))
         c.insert(_make_state(x=0.1, y=0.1, z=0.1, vector=[1, 0, 0, 0]))
         results = c.query(vector=[1, 0, 0, 0], limit=2)
         assert len(results) >= 1
 
     def test_euclidean_distance(self):
-        c = LocalLociClient(vector_size=VEC_SIZE, distance="euclidean", decay_lambda=0)
+        c = LocalVestigeClient(vector_size=VEC_SIZE, distance="euclidean", decay_lambda=0)
         c.insert(_make_state(vector=[1, 0, 0, 0]))
         results = c.query(vector=[1, 0, 0, 0], limit=1)
         assert len(results) == 1
@@ -544,7 +544,7 @@ class TestExactFilterRecall:
     """
 
     def test_returns_full_top_k_when_cover_is_much_wider_than_box(self):
-        client = LocalLociClient(vector_size=2, epoch_size_ms=5000, decay_lambda=0)
+        client = LocalVestigeClient(vector_size=2, epoch_size_ms=5000, decay_lambda=0)
         base = 1_700_000_000_000
         decoys = [
             # Near the query vector, just outside the box on x, same time.

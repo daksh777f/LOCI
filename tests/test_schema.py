@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from loci.schema import WorldState
+from vestige.schema import WorldState
 
 
 def _make(**overrides) -> WorldState:
@@ -80,12 +80,12 @@ def test_metadata_default_not_shared_between_instances() -> None:
 
 def test_metadata_round_trips_through_every_client_serializer() -> None:
     """Anti-drift guard: all three client serializer copies must carry metadata."""
-    import loci.async_client as async_mod
-    import loci.local_client as local_mod
-    from loci.client import LociClient
+    import vestige.async_client as async_mod
+    import vestige.local_client as local_mod
+    from vestige.client import VestigeClient
 
     pairs = [
-        (LociClient._state_to_payload, LociClient._payload_to_state),
+        (VestigeClient._state_to_payload, VestigeClient._payload_to_state),
         (async_mod._state_to_payload, async_mod._payload_to_state),
         (local_mod._state_to_payload, local_mod._payload_to_state),
     ]

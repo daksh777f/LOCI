@@ -2,7 +2,7 @@
 
 When YOLO has low confidence or detects fewer objects than expected,
 this client sends the frame to GPT-4o mini (or Gemini 2.5 Flash) and
-extracts structured object data for LOCI-DB ingestion.
+extracts structured object data for Vestige ingestion.
 
 The VLM is prompted to return a JSON list of objects with estimated
 normalized positions, so the output is directly compatible with the
@@ -194,7 +194,7 @@ class VLMClient:
 
         Args:
             question: The user's spoken question.
-            objects: List of ObjectObservation.to_dict() results from LOCI-DB.
+            objects: List of ObjectObservation.to_dict() results from Vestige.
             image_bytes: Optional current frame for visual context.
 
         Returns:

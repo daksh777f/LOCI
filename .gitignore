@@ -34,7 +34,7 @@ htmlcov/
 demo_spatial/.certs/
 
 # Rust build artifacts
-loci-core/target/
+vestige-core/target/
 
 # Python virtual environments
 .venv/

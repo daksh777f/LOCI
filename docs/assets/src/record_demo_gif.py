@@ -1,4 +1,4 @@
-"""Record docs/assets/loci-demo.gif from the warehouse demo.
+"""Record docs/assets/vestige-demo.gif from the warehouse demo.
 
     pip install -e . fastapi "uvicorn[standard]" playwright pillow
     playwright install chromium
@@ -19,8 +19,8 @@ from pathlib import Path
 from PIL import Image
 from playwright.async_api import Page, async_playwright
 
-URL = os.environ.get("LOCI_DEMO_URL", "http://localhost:8765/")
-OUT = Path(__file__).resolve().parent.parent / "loci-demo.gif"
+URL = os.environ.get("VESTIGE_DEMO_URL", "http://localhost:8765/")
+OUT = Path(__file__).resolve().parent.parent / "vestige-demo.gif"
 FPS = 6
 GIF_WIDTH = 1000
 

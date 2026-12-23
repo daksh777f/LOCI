@@ -8,11 +8,11 @@ V-JEPA 2 produces tubelet embeddings: each tubelet covers 2 frames × 16×16 pix
 
 ```python
 import numpy as np
-from loci import LocalLociClient
-from loci.adapters.vjepa2 import VJEPA2Adapter
+from vestige import LocalVestigeClient
+from vestige.adapters.vjepa2 import VJEPA2Adapter
 
 # Initialize
-client = LocalLociClient(vector_size=1408)
+client = LocalVestigeClient(vector_size=1408)
 adapter = VJEPA2Adapter()
 
 # Convert a single tubelet
@@ -56,11 +56,11 @@ DreamerV3 uses a Recurrent State-Space Model (RSSM) with:
 
 ```python
 import numpy as np
-from loci import LocalLociClient
-from loci.adapters.dreamer import DreamerV3Adapter
+from vestige import LocalVestigeClient
+from vestige.adapters.dreamer import DreamerV3Adapter
 
 # Initialize with combined vector size
-client = LocalLociClient(vector_size=512 + 1024)  # h_t + z_t
+client = LocalVestigeClient(vector_size=512 + 1024)  # h_t + z_t
 adapter = DreamerV3Adapter()
 
 # Convert RSSM state to WorldState
@@ -81,12 +81,12 @@ client.insert(ws)
 
 If no explicit confidence is provided, the adapter estimates it from the stochastic component `z_t`. Higher absolute values in `z_t` indicate more certain categorical choices, yielding higher confidence scores.
 
-### Using Predictions with LOCI
+### Using Predictions with Vestige
 
-DreamerV3's imagination rollouts pair naturally with LOCI's predict-then-retrieve:
+DreamerV3's imagination rollouts pair naturally with Vestige's predict-then-retrieve:
 
 ```python
-from loci.retrieval.predict import PredictThenRetrieve
+from vestige.retrieval.predict import PredictThenRetrieve
 
 def dreamer_predictor(context: list[float]) -> list[float]:
     # Your DreamerV3 imagination step here
@@ -113,10 +113,10 @@ For any model that produces numpy arrays or PyTorch tensors:
 
 ```python
 import numpy as np
-from loci import LocalLociClient
-from loci.adapters.generic import GenericAdapter
+from vestige import LocalVestigeClient
+from vestige.adapters.generic import GenericAdapter
 
-client = LocalLociClient(vector_size=256)
+client = LocalVestigeClient(vector_size=256)
 adapter = GenericAdapter(expected_dim=256)  # optional dim validation
 
 # From numpy
@@ -146,15 +146,15 @@ client.insert(ws)
 
 For a physical robot running on Orange Pi 5:
 
-1. Install LOCI: `pip install git+https://github.com/daksh777f/LOCI.git`
+1. Install Vestige: `pip install git+https://github.com/daksh777f/Vestige.git`
 2. Run Qdrant locally: `docker run -p 6333:6333 qdrant/qdrant`
 3. Use the generic adapter with your robot's sensor pipeline:
 
 ```python
-from loci import LociClient
-from loci.adapters.generic import GenericAdapter
+from vestige import VestigeClient
+from vestige.adapters.generic import GenericAdapter
 
-client = LociClient("http://localhost:6333", vector_size=512)
+client = VestigeClient("http://localhost:6333", vector_size=512)
 adapter = GenericAdapter()
 
 # In your robot's control loop:

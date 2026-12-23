@@ -6,9 +6,9 @@ from unittest.mock import patch
 
 import pytest
 
-from loci.local_client import LocalLociClient
-from loci.schema import WorldState
-from loci.spatial.adaptive import DensityStats
+from vestige.local_client import LocalVestigeClient
+from vestige.schema import WorldState
+from vestige.spatial.adaptive import DensityStats
 
 VEC_SIZE = 4
 
@@ -31,11 +31,11 @@ def _make_state(
 
 class TestAdaptiveDisabled:
     def test_density_stats_none_when_disabled(self):
-        c = LocalLociClient(vector_size=VEC_SIZE, decay_lambda=0)
+        c = LocalVestigeClient(vector_size=VEC_SIZE, decay_lambda=0)
         assert c.density_stats is None
 
     def test_works_normally_without_adaptive(self):
-        c = LocalLociClient(vector_size=VEC_SIZE, decay_lambda=0)
+        c = LocalVestigeClient(vector_size=VEC_SIZE, decay_lambda=0)
         sid = c.insert(_make_state())
         assert isinstance(sid, str)
         results = c.query(vector=[1, 0, 0, 0])
@@ -45,7 +45,7 @@ class TestAdaptiveDisabled:
 class TestAdaptiveEnabled:
     @pytest.fixture()
     def client(self):
-        return LocalLociClient(
+        return LocalVestigeClient(
             vector_size=VEC_SIZE,
             decay_lambda=0,
             adaptive=True,
@@ -92,9 +92,9 @@ class TestAdaptiveEnabled:
 
     def test_hot_cells_detected(self):
         # Use a low density threshold to trigger hot cells easily
-        from loci.spatial.adaptive import AdaptiveResolution
+        from vestige.spatial.adaptive import AdaptiveResolution
 
-        c = LocalLociClient(
+        c = LocalVestigeClient(
             vector_size=VEC_SIZE,
             decay_lambda=0,
             adaptive=True,
@@ -111,9 +111,9 @@ class TestAdaptiveEnabled:
         """Density is per spatial cell: inserts spread across the whole epoch
         (every point in a distinct epoch-relative time bin) still aggregate
         into one hot cell instead of being diluted across time bins."""
-        from loci.spatial.adaptive import AdaptiveResolution
+        from vestige.spatial.adaptive import AdaptiveResolution
 
-        c = LocalLociClient(
+        c = LocalVestigeClient(
             vector_size=VEC_SIZE,
             decay_lambda=0,
             adaptive=True,
@@ -128,9 +128,9 @@ class TestAdaptiveEnabled:
         assert stats.max_density == 8
 
     def test_query_uses_finer_hilbert_field_in_hot_region(self):
-        from loci.spatial.adaptive import AdaptiveResolution
+        from vestige.spatial.adaptive import AdaptiveResolution
 
-        c = LocalLociClient(
+        c = LocalVestigeClient(
             vector_size=VEC_SIZE,
             decay_lambda=0,
             adaptive=True,

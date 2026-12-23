@@ -50,7 +50,7 @@ transfer to robot memory.
 ## 4. Thesis
 
 Robot memory needs one retrieval operation: nearest by meaning, restricted to a 3D box and a time
-window, returning the true top-k. LOCI (to be renamed Vestige) should be judged on that operation,
+window, returning the true top-k. Vestige (to be renamed Vestige) should be judged on that operation,
 on real robot trajectories, against the strategies robot systems use today and against the strongest
 database baseline.
 
@@ -58,11 +58,11 @@ The contribution I aim for has three parts:
 
 1. **A benchmark.** Compound spatiotemporal queries over real robot trajectories, scored against
    brute force. It measures per-axis retrieval (the ReMEmbR, RAVEN and STAR pattern), post-filtering
-   (the eMEM pattern), native payload range filters, and LOCI.
+   (the eMEM pattern), native payload range filters, and Vestige.
 2. **A measured answer to "which filter strategy should a robot memory use?"** This includes the
-   possibility that plain payload range filters beat LOCI's Hilbert buckets. The existing
+   possibility that plain payload range filters beat Vestige's Hilbert buckets. The existing
    [NOVELTY.md](NOVELTY.md) already reports range filters 3.7 to 4.9 times faster at 1k to 10k
-   points on a live Qdrant. If that holds at scale, LOCI will route through range filters, and I
+   points on a live Qdrant. If that holds at scale, Vestige will route through range filters, and I
    will say so.
 3. **An engine that returns the exact top-k for compound queries**, runs in-process on a laptop CPU
    (Qdrant Edge), and accepts inserts while it answers queries.
@@ -72,7 +72,7 @@ The contribution I aim for has three parts:
 * Per-axis retrieval, given a generous combiner, recovers most of the brute-force top-10 on real
   robot data (hypothesis H1 fails).
 * Post-filtering with a modest over-fetch already reaches high recall (H2 fails).
-* Native range filters match LOCI on both recall and latency at every scale (H5). Then the
+* Native range filters match Vestige on both recall and latency at every scale (H5). Then the
   contribution is the benchmark and the query semantics, not a new index. That is still useful, but
   it is a smaller claim.
 

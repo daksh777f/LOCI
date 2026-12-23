@@ -1,4 +1,4 @@
-"""Tests for the Loci MCP server tools (loci/mcp/server.py).
+"""Tests for the Vestige MCP server tools (vestige/mcp/server.py).
 
 The tool implementations are plain functions, so they are exercised directly
 against a local in-memory client — no MCP transport involved.  The MCP SDK is
@@ -11,7 +11,7 @@ import time
 
 import pytest
 
-from loci.mcp import server as mcp_server
+from vestige.mcp import server as mcp_server
 
 VEC_SIZE = 4
 
@@ -24,11 +24,11 @@ V_ORTHO = [0.0, 0.0, 0.0, 1.0]
 @pytest.fixture()
 def local_env(monkeypatch: pytest.MonkeyPatch):
     """Fresh local-mode server with a tiny vector size, torn down after."""
-    monkeypatch.setenv("LOCI_MCP_MODE", "local")
-    monkeypatch.setenv("LOCI_VECTOR_SIZE", str(VEC_SIZE))
-    monkeypatch.setenv("LOCI_EPOCH_SIZE_MS", "1000")
-    monkeypatch.delenv("LOCI_SCENE_ID", raising=False)
-    monkeypatch.delenv("LOCI_DISTANCE", raising=False)
+    monkeypatch.setenv("VESTIGE_MCP_MODE", "local")
+    monkeypatch.setenv("VESTIGE_VECTOR_SIZE", str(VEC_SIZE))
+    monkeypatch.setenv("VESTIGE_EPOCH_SIZE_MS", "1000")
+    monkeypatch.delenv("VESTIGE_SCENE_ID", raising=False)
+    monkeypatch.delenv("VESTIGE_DISTANCE", raising=False)
     mcp_server.reset_client()
     yield
     mcp_server.reset_client()
@@ -53,11 +53,11 @@ def _seed_three(scene: str = "default") -> list[dict]:
 class TestConfig:
     def test_defaults(self, monkeypatch: pytest.MonkeyPatch) -> None:
         for var in (
-            "LOCI_MCP_MODE",
-            "LOCI_VECTOR_SIZE",
-            "LOCI_EPOCH_SIZE_MS",
-            "LOCI_DISTANCE",
-            "LOCI_SCENE_ID",
+            "VESTIGE_MCP_MODE",
+            "VESTIGE_VECTOR_SIZE",
+            "VESTIGE_EPOCH_SIZE_MS",
+            "VESTIGE_DISTANCE",
+            "VESTIGE_SCENE_ID",
         ):
             monkeypatch.delenv(var, raising=False)
         config = mcp_server.load_config()
@@ -68,29 +68,29 @@ class TestConfig:
         assert config.default_scene_id == "default"
 
     def test_invalid_mode_rejected(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("LOCI_MCP_MODE", "sqlite")
-        with pytest.raises(RuntimeError, match="LOCI_MCP_MODE"):
+        monkeypatch.setenv("VESTIGE_MCP_MODE", "sqlite")
+        with pytest.raises(RuntimeError, match="VESTIGE_MCP_MODE"):
             mcp_server.load_config()
 
     def test_invalid_vector_size_rejected(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("LOCI_VECTOR_SIZE", "zero")
-        with pytest.raises(RuntimeError, match="LOCI_VECTOR_SIZE"):
+        monkeypatch.setenv("VESTIGE_VECTOR_SIZE", "zero")
+        with pytest.raises(RuntimeError, match="VESTIGE_VECTOR_SIZE"):
             mcp_server.load_config()
 
     def test_cloud_mode_requires_url_and_key(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("LOCI_MCP_MODE", "cloud")
-        monkeypatch.delenv("LOCI_CLOUD_URL", raising=False)
-        monkeypatch.delenv("LOCI_API_KEY", raising=False)
-        with pytest.raises(RuntimeError, match="LOCI_CLOUD_URL"):
+        monkeypatch.setenv("VESTIGE_MCP_MODE", "cloud")
+        monkeypatch.delenv("VESTIGE_CLOUD_URL", raising=False)
+        monkeypatch.delenv("VESTIGE_API_KEY", raising=False)
+        with pytest.raises(RuntimeError, match="VESTIGE_CLOUD_URL"):
             mcp_server.load_config()
 
     def test_reset_client_rereads_env(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("LOCI_MCP_MODE", "local")
-        monkeypatch.setenv("LOCI_VECTOR_SIZE", "4")
+        monkeypatch.setenv("VESTIGE_MCP_MODE", "local")
+        monkeypatch.setenv("VESTIGE_VECTOR_SIZE", "4")
         mcp_server.reset_client()
         first = mcp_server.get_client()
         assert mcp_server.get_config().vector_size == 4
-        monkeypatch.setenv("LOCI_VECTOR_SIZE", "8")
+        monkeypatch.setenv("VESTIGE_VECTOR_SIZE", "8")
         mcp_server.reset_client()
         assert mcp_server.get_client() is not first
         assert mcp_server.get_config().vector_size == 8
@@ -120,7 +120,7 @@ class TestRememberRecall:
 
     def test_epoch_matches_timestamp_shard(self, local_env: None) -> None:
         entry = mcp_server.remember(V_A, 0.1, 0.1, 0.1, timestamp_ms=2_500)
-        assert entry["epoch"] == 2  # 2500 // LOCI_EPOCH_SIZE_MS(1000)
+        assert entry["epoch"] == 2  # 2500 // VESTIGE_EPOCH_SIZE_MS(1000)
 
     def test_default_timestamp_is_now(self, local_env: None) -> None:
         before = int(time.time() * 1000)
@@ -348,7 +348,7 @@ class TestServerAssembly:
         import anyio
 
         server = mcp_server.build_server()
-        assert server.name == "loci-memory"
+        assert server.name == "vestige-memory"
         tools = anyio.run(server.list_tools)
         assert sorted(t.name for t in tools) == [
             "memory_stats",
@@ -370,19 +370,19 @@ class TestServerAssembly:
         self, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
     ) -> None:
         pytest.importorskip("mcp")
-        monkeypatch.setattr("sys.argv", ["loci-mcp", "--help"])
+        monkeypatch.setattr("sys.argv", ["vestige-mcp", "--help"])
         with pytest.raises(SystemExit) as excinfo:
             mcp_server.main()
         assert excinfo.value.code == 0
-        assert "loci-mcp" in capsys.readouterr().out
+        assert "vestige-mcp" in capsys.readouterr().out
 
     def test_main_fails_fast_on_bad_config(
         self, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
     ) -> None:
         pytest.importorskip("mcp")
-        monkeypatch.setattr("sys.argv", ["loci-mcp"])
-        monkeypatch.setenv("LOCI_MCP_MODE", "bogus")
+        monkeypatch.setattr("sys.argv", ["vestige-mcp"])
+        monkeypatch.setenv("VESTIGE_MCP_MODE", "bogus")
         with pytest.raises(SystemExit) as excinfo:
             mcp_server.main()
         assert excinfo.value.code == 2
-        assert "LOCI_MCP_MODE" in capsys.readouterr().err
+        assert "VESTIGE_MCP_MODE" in capsys.readouterr().err

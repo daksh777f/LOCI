@@ -7,7 +7,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from loci.retry import _is_transient, with_retry
+from vestige.retry import _is_transient, with_retry
 
 
 class TestIsTransient:

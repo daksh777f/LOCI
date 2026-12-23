@@ -17,7 +17,7 @@ from pathlib import Path
 
 import numpy as np
 
-from loci.edge import (
+from vestige.edge import (
     DecisionLog,
     EdgeMemoryStore,
     Link,

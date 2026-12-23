@@ -1,5 +1,5 @@
 name: Integration proposal
-description: Connect LOCI to a robotics, simulation, or world-model tool (ROS 2, LeRobot, Isaac Sim, Habitat, a new world model...).
+description: Connect Vestige to a robotics, simulation, or world-model tool (ROS 2, LeRobot, Isaac Sim, Habitat, a new world model...).
 labels: ["integration", "enhancement"]
 body:
   - type: input
@@ -13,14 +13,14 @@ body:
     id: flow
     attributes:
       label: Data flow
-      description: What becomes a LOCI memory (which embedding, which pose/position, which timestamp), and what queries the integration needs.
+      description: What becomes a Vestige memory (which embedding, which pose/position, which timestamp), and what queries the integration needs.
     validations:
       required: true
   - type: textarea
     id: shape
     attributes:
       label: Proposed shape
-      description: Adapter in `loci/adapters/`, an example under `examples/`, a separate package, a node, a notebook...
+      description: Adapter in `vestige/adapters/`, an example under `examples/`, a separate package, a node, a notebook...
   - type: checkboxes
     id: contribute
     attributes:

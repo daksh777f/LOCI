@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────────────────────────
-#  LOCI Demo — Automated walkthrough for screen recording
+#  Vestige Demo — Automated walkthrough for screen recording
 #
 #  Usage:
 #    pip install -e ".[dev]" && pip install fastapi uvicorn[standard]
@@ -39,7 +39,7 @@ cleanup() {
 trap cleanup EXIT
 
 # ── Start server ─────────────────────────────────────────────────
-say "Starting LOCI demo server on port $PORT..."
+say "Starting Vestige demo server on port $PORT..."
 uvicorn demo.app.main:app --host 0.0.0.0 --port "$PORT" --log-level warning &
 SERVER_PID=$!
 sleep 2
@@ -53,7 +53,7 @@ info "Server running at $BASE"
 
 echo ""
 echo -e "${BOLD}════════════════════════════════════════════════════════════════${RESET}"
-echo -e "${BOLD}  LOCI — Spatiotemporal Memory for Autonomous Systems${RESET}"
+echo -e "${BOLD}  Vestige — Spatiotemporal Memory for Autonomous Systems${RESET}"
 echo -e "${BOLD}  Interactive Demo Walkthrough${RESET}"
 echo -e "${BOLD}════════════════════════════════════════════════════════════════${RESET}"
 echo ""
@@ -69,7 +69,7 @@ pause
 
 curl -sf -X POST "$BASE/api/simulation/start" > /dev/null
 info "Simulation started! The robot is now patrolling the warehouse."
-info "Every 500ms it observes its surroundings and stores a memory in LOCI."
+info "Every 500ms it observes its surroundings and stores a memory in Vestige."
 echo ""
 info "Watch the red dot move through the aisles."
 info "Each step creates a WorldState with:"
@@ -102,8 +102,8 @@ info "  1. Click the 'Where & When' tab (should be selected)"
 info "  2. Click and drag on the warehouse to draw a bounding box"
 info "  3. Click 'Search Region'"
 echo ""
-info "This demonstrates LOCI's Hilbert bucketing — instead of checking"
-info "every vector with 3 float-range filters, LOCI maps 4D space to"
+info "This demonstrates Vestige's Hilbert bucketing — instead of checking"
+info "every vector with 3 float-range filters, Vestige maps 4D space to"
 info "a single integer via a space-filling curve."
 echo ""
 
@@ -128,7 +128,7 @@ echo -e "  Candidates checked: ${CYAN}$CANDS${RESET} out of ${CYAN}$TOTAL${RESET
 echo -e "  Query time:         ${CYAN}${MS}ms${RESET}"
 if [ "$TOTAL" -gt 0 ] && [ "$CANDS" -lt "$TOTAL" ]; then
   PCT=$(python3 -c "print(round((1 - $CANDS/$TOTAL) * 100))")
-  echo -e "  ${GREEN}${BOLD}→ LOCI skipped ${PCT}% of memories via Hilbert bucketing${RESET}"
+  echo -e "  ${GREEN}${BOLD}→ Vestige skipped ${PCT}% of memories via Hilbert bucketing${RESET}"
 fi
 pause
 
@@ -167,9 +167,9 @@ pause
 # ── Step 4: Predict + Novelty ────────────────────────────────────
 say "Step 4: Predict-then-Retrieve with Novelty Detection (Tab 3)"
 echo ""
-info "This is LOCI's killer feature."
+info "This is Vestige's killer feature."
 info ""
-info "In ONE atomic call, LOCI:"
+info "In ONE atomic call, Vestige:"
 info "  1. Runs a world model prediction (where will the robot be?)"
 info "  2. Searches for matching memories"
 info "  3. Scores how NOVEL the predicted situation is"
@@ -244,7 +244,7 @@ info "Click the 'Heatmap' button to see where the robot has"
 info "stored the most memories. Hot spots appear in red,"
 info "cold spots in blue."
 echo ""
-info "This shows how LOCI's temporal sharding distributes"
+info "This shows how Vestige's temporal sharding distributes"
 info "memories across the warehouse floor over time."
 pause
 
@@ -267,7 +267,7 @@ echo -e "${BOLD}═════════════════════�
 echo ""
 info "Key takeaways for the video:"
 echo ""
-echo -e "  ${BOLD}1.${RESET} LOCI makes spatiotemporal queries first-class"
+echo -e "  ${BOLD}1.${RESET} Vestige makes spatiotemporal queries first-class"
 echo -e "     (not bolted-on float filters)"
 echo ""
 echo -e "  ${BOLD}2.${RESET} Hilbert bucketing replaces 3 range filters"
@@ -279,7 +279,7 @@ echo ""
 echo -e "  ${BOLD}4.${RESET} Predict-then-retrieve is a unique primitive —"
 echo -e "     one API call for prediction + search + novelty"
 echo ""
-echo -e "  ${BOLD}5.${RESET} Zero infrastructure needed — LocalLociClient"
+echo -e "  ${BOLD}5.${RESET} Zero infrastructure needed — LocalVestigeClient"
 echo -e "     runs entirely in-memory"
 echo ""
 info "Server is still running at $BASE"

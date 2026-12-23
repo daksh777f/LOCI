@@ -1,4 +1,4 @@
-"""Unit tests for SDK cloud mode (LociClient + AsyncLociClient).
+"""Unit tests for SDK cloud mode (VestigeClient + AsyncVestigeClient).
 
 The HTTP layer is stubbed — no live server is needed to verify that the
 client routes ``insert``/``query`` through the cloud transport, builds the
@@ -11,8 +11,8 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from loci import AsyncLociClient, LociClient, WorldState
-from loci.cloud_transport import (
+from vestige import AsyncVestigeClient, VestigeClient, WorldState
+from vestige.cloud_transport import (
     CloudModeUnsupportedError,
     CloudTransport,
 )
@@ -20,20 +20,20 @@ from loci.cloud_transport import (
 # ── Sync client ────────────────────────────────────────────────────────────
 
 
-def _make_sync_client() -> tuple[LociClient, CloudTransport]:
-    client = LociClient(base_url="https://api.example.com", api_key="loci_x", vector_size=4)
+def _make_sync_client() -> tuple[VestigeClient, CloudTransport]:
+    client = VestigeClient(base_url="https://api.example.com", api_key="loci_x", vector_size=4)
     assert client._cloud is not None
     return client, client._cloud
 
 
 def test_sync_requires_qdrant_url_without_base_url():
     with pytest.raises(ValueError, match="qdrant_url is required"):
-        LociClient(vector_size=4)
+        VestigeClient(vector_size=4)
 
 
 def test_sync_requires_api_key_for_cloud_mode():
     with pytest.raises(ValueError, match="cloud mode requires api_key"):
-        LociClient(base_url="https://api.example.com", vector_size=4)
+        VestigeClient(base_url="https://api.example.com", vector_size=4)
 
 
 def test_sync_insert_routes_through_cloud():
@@ -112,8 +112,8 @@ def test_sync_local_mode_unchanged_shape():
     """Local-mode construction must not regress: qdrant_url is accepted positionally."""
     # Patch QdrantClient so constructing the client never opens a socket
     # (the real constructor performs a version-compatibility check).
-    with patch("loci.client.QdrantClient"):
-        client = LociClient("http://localhost:6333", vector_size=4)
+    with patch("vestige.client.QdrantClient"):
+        client = VestigeClient("http://localhost:6333", vector_size=4)
     assert client._cloud is None
 
 
@@ -185,8 +185,10 @@ class TestSyncCloudGuards:
 
 class TestAsyncCloudGuards:
     @staticmethod
-    def _make_async_client() -> AsyncLociClient:
-        return AsyncLociClient(base_url="https://api.example.com", api_key="loci_x", vector_size=4)
+    def _make_async_client() -> AsyncVestigeClient:
+        return AsyncVestigeClient(
+            base_url="https://api.example.com", api_key="loci_x", vector_size=4
+        )
 
     @pytest.mark.asyncio
     async def test_insert_batch_raises(self):
@@ -274,18 +276,18 @@ class TestAsyncCloudGuards:
 @pytest.mark.asyncio
 async def test_async_requires_qdrant_url_without_base_url():
     with pytest.raises(ValueError, match="qdrant_url is required"):
-        AsyncLociClient(vector_size=4)
+        AsyncVestigeClient(vector_size=4)
 
 
 @pytest.mark.asyncio
 async def test_async_requires_api_key_for_cloud_mode():
     with pytest.raises(ValueError, match="cloud mode requires api_key"):
-        AsyncLociClient(base_url="https://api.example.com", vector_size=4)
+        AsyncVestigeClient(base_url="https://api.example.com", vector_size=4)
 
 
 @pytest.mark.asyncio
 async def test_async_insert_routes_through_cloud():
-    client = AsyncLociClient(base_url="https://api.example.com", api_key="loci_x", vector_size=4)
+    client = AsyncVestigeClient(base_url="https://api.example.com", api_key="loci_x", vector_size=4)
     assert client._cloud is not None
 
     async def _fake_request(method, path, body=None):
@@ -303,7 +305,7 @@ async def test_async_insert_routes_through_cloud():
 
 @pytest.mark.asyncio
 async def test_async_query_routes_through_cloud():
-    client = AsyncLociClient(base_url="https://api.example.com", api_key="loci_x", vector_size=4)
+    client = AsyncVestigeClient(base_url="https://api.example.com", api_key="loci_x", vector_size=4)
 
     async def _fake_request(method, path, body=None):
         assert path == "/query"

@@ -1,6 +1,6 @@
-# Loci — Next Steps Plan
+# Vestige — Next Steps Plan
 
-Status: v0.3, not on PyPI (`loci-stdb` there comes from another repository). Connection retry logic, funnel search
+Status: v0.3, not on PyPI (`vestige-robotics` there comes from another repository). Connection retry logic, funnel search
 exposure (`funnel_query()` on all three clients), and adaptive Hilbert
 resolution are shipped. This document prioritizes the remaining work.
 
@@ -18,10 +18,10 @@ summaries) with payload-indexed timestamps and Hilbert buckets. Epochs are
 purely logical (consolidation granularity + Hilbert t-normalisation), time
 selectivity comes from the indexed `timestamp_ms` range filter, and every
 operation is O(1) in collection count. Existing per-epoch deployments migrate
-with `loci migrate-layout` (dry-run, verified copy, optional `--delete-old`).
+with `vestige migrate-layout` (dry-run, verified copy, optional `--delete-old`).
 
 ### 1b. Shared client core (sync/async/local parity)
-**Why:** `LociClient`, `AsyncLociClient`, and `LocalLociClient` duplicate
+**Why:** `VestigeClient`, `AsyncVestigeClient`, and `LocalVestigeClient` duplicate
 roughly 77% of their logic; every fix must be applied three times and parity
 drifts.
 
@@ -35,13 +35,13 @@ drifts.
 
 ## Priority 2: Packaging follow-up
 
-### 2a. Decide the loci-core distribution story
+### 2a. Decide the vestige-core distribution story
 The native Rust crate is currently a local-only uv dependency group
-(`uv sync --group native`; pip users: `pip install -e ./loci-core`) because
-`loci-core` is not registered on PyPI — publishing an extra that depends on an
+(`uv sync --group native`; pip users: `pip install -e ./vestige-core`) because
+`vestige-core` is not registered on PyPI — publishing an extra that depends on an
 unregistered name would be a dependency-confusion vector. Either:
 
-- Register `loci-core` on PyPI (even as a placeholder) and publish wheels via
+- Register `vestige-core` on PyPI (even as a placeholder) and publish wheels via
   maturin, then reintroduce a real `[native]` extra, **or**
 - Keep it group-only and document that as the supported path
 
@@ -101,8 +101,8 @@ unregistered name would be a dependency-confusion vector. Either:
 ### 5b. Error handling audit
 - Audit all `except` blocks — several silently swallow errors (especially in
   causal linking predecessor lookup)
-- Surface errors as warnings or raise custom `LociError` hierarchy
-- Add `LociConnectionError`, `LociValidationError`, `LociQueryError`
+- Surface errors as warnings or raise custom `VestigeError` hierarchy
+- Add `VestigeConnectionError`, `VestigeValidationError`, `VestigeQueryError`
 
 ### 5c. CI hardening (remaining)
 - Add coverage reporting (pytest-cov) with a minimum threshold
@@ -115,8 +115,8 @@ unregistered name would be a dependency-confusion vector. Either:
 
 | Step | Item | Effort | Impact |
 |------|------|--------|--------|
-| 1 | 2a — loci-core distribution decision | Small | High (unblocks native path) |
-| 2 | 1a — Bounded epoch storage | Done | Shipped (two-collection layout + `loci migrate-layout`) |
+| 1 | 2a — vestige-core distribution decision | Small | High (unblocks native path) |
+| 2 | 1a — Bounded epoch storage | Done | Shipped (two-collection layout + `vestige migrate-layout`) |
 | 3 | 1b — Shared client core | Large | High (correctness/parity) |
 | 4 | 5b — Error handling audit | Small | Medium (correctness) |
 | 5 | 3a — Result caching | Medium | Medium (performance) |

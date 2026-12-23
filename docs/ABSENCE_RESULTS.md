@@ -140,7 +140,7 @@ just beside it counts; there one particular object must be found.
    matters.
 5. Have a third answer: **cannot say**.
 
-`loci.spatial.absence` does this with ECROM's term and class frequency, because S1 gives no reason to
+`vestige.spatial.absence` does this with ECROM's term and class frequency, because S1 gives no reason to
 ship something more complicated. It is a simpler form of the tested rule: 57.6 % useful at 7.3 % wrong
 No with D-FINE and 49.4 % at 6.4 % with OWL-ViT, on the same test rooms
 ([`absence_library_check.json`](../benchmarks/results/absence_library_check.json)). Two things to know:

@@ -1,6 +1,6 @@
-# Secrets Rotation Runbook — LOCI Cloud API
+# Secrets Rotation Runbook — Vestige Cloud API
 
-This runbook covers rotation of all secrets for the LOCI Cloud API stack.
+This runbook covers rotation of all secrets for the Vestige Cloud API stack.
 Rotate proactively every 90 days and immediately on any suspected compromise.
 
 ## Secret inventory

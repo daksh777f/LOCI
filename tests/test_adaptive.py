@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from loci.spatial.adaptive import AdaptiveResolution
+from vestige.spatial.adaptive import AdaptiveResolution
 
 
 class TestAdaptiveResolution:

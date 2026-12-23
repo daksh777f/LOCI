@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from loci.local_client import LocalLociClient
-from loci.schema import WorldState
+from vestige.local_client import LocalVestigeClient
+from vestige.schema import WorldState
 
 VEC_SIZE = 4
 
@@ -27,7 +27,7 @@ def _make_state(
 
 @pytest.fixture()
 def client():
-    return LocalLociClient(
+    return LocalVestigeClient(
         epoch_size_ms=5000,
         spatial_resolution=4,
         vector_size=VEC_SIZE,
@@ -94,7 +94,7 @@ class TestFunnelQuery:
         assert len(results) == 1
 
     def test_does_not_promote_unrelated_finer_scale_from_other_epoch(self):
-        c = LocalLociClient(
+        c = LocalVestigeClient(
             epoch_size_ms=1000,
             spatial_resolution=4,
             vector_size=VEC_SIZE,
@@ -129,7 +129,7 @@ class TestFunnelQuery:
         assert results[0].scale_level == "sequence"
 
     def test_does_not_promote_unrelated_finer_scale_from_other_scene_same_epoch(self):
-        c = LocalLociClient(
+        c = LocalVestigeClient(
             epoch_size_ms=1000,
             spatial_resolution=4,
             vector_size=VEC_SIZE,

@@ -1,4 +1,4 @@
-"""Does the rule in ``loci.spatial.absence`` do as well as the one that was tested?
+"""Does the rule in ``vestige.spatial.absence`` do as well as the one that was tested?
 
     python -m benchmarks.absence.library_check
 
@@ -27,7 +27,7 @@ from benchmarks.absence.classes import CLASSES
 from benchmarks.absence.evaluate import RESULT, TARGET, videos
 from benchmarks.absence.learned import noticed
 from benchmarks.absence.rules import Feat, config
-from loci.spatial.absence import AbsenceRule, Answer, LowScoreEvidence, choose_threshold
+from vestige.spatial.absence import AbsenceRule, Answer, LowScoreEvidence, choose_threshold
 
 FIRST_VERSION = {  # what the first run gave, before the density
     "dfine": {"wrong_no": 0.0929, "useful_no": 0.4603},

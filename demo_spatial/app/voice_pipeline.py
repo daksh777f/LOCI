@@ -166,7 +166,7 @@ def _describe_position_relative(target, all_objects: list) -> str:
 
 
 def build_response_text(intent: QueryIntent, memory: SpatialMemory, vlm_answer: str = "") -> str:
-    """Build a natural language response from intent + LOCI-DB query results."""
+    """Build a natural language response from intent + Vestige query results."""
     if vlm_answer:
         return vlm_answer
 
@@ -532,7 +532,7 @@ class VoicePipeline:
         )
 
     async def _generate_answer(self, intent: QueryIntent) -> str:
-        """Query LOCI-DB and build a rule-based answer. Fast path: no LLM call."""
+        """Query Vestige and build a rule-based answer. Fast path: no LLM call."""
         return build_response_text(intent, self._memory)
 
     @property

@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from loci.edge import EdgeMemoryStore, Memory
+from vestige.edge import EdgeMemoryStore, Memory
 
 WORDS = [
     "red",
@@ -61,7 +61,7 @@ def run(n: int = 10_000, dim: int = 384, queries: int = 200) -> dict:
     xs = rng.random((n, 3))
     texts = [" ".join(rng.choice(WORDS, 4)) for _ in range(n)]
 
-    tmp = tempfile.mkdtemp(prefix="loci-edge-bench-")
+    tmp = tempfile.mkdtemp(prefix="vestige-edge-bench-")
     store = EdgeMemoryStore(Path(tmp) / "shard", dim, "bench")
     t0 = time.perf_counter()
     for i in range(n):

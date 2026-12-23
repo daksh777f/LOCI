@@ -2,7 +2,7 @@
 
 ## Problem Statement
 
-LOCI-DB uses Hilbert space-filling curves to map 4D spatiotemporal coordinates
+Vestige uses Hilbert space-filling curves to map 4D spatiotemporal coordinates
 (x, y, z, t) to 1D integer indices, enabling spatial pre-filtering via Qdrant's
 `MatchAny` payload filter. The current implementation has performance bottlenecks
 in bucket enumeration that limit query throughput at higher resolutions.
@@ -35,7 +35,7 @@ Query(vector, spatial_bounds, time_window)
    which degrades Qdrant filter performance (hard cap at 10K IDs).
 
 4. **No Rust path for 4D bounds-to-buckets**: Forces fallback to slow Python path
-   even when loci_core is available.
+   even when vestige_core is available.
 
 ### Baseline Performance
 
@@ -119,7 +119,7 @@ Each hypothesis will be evaluated on:
 ## Experimental Design
 
 Each experiment:
-1. Implements the approach as a Rust function in `loci-core`
+1. Implements the approach as a Rust function in `vestige-core`
 2. Includes Criterion benchmarks comparing to baseline
 3. Tests correctness against the exhaustive baseline
 4. Measures at multiple resolutions and bounding box sizes

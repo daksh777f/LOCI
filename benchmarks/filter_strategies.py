@@ -9,7 +9,7 @@ each strategy returns, and how fast. All strategies except brute force run on th
 same Qdrant Edge shard, in this process.
 
   S0  brute force (NumPy): ground truth
-  S1  LOCI as shipped: Hilbert MatchAny + x, y, z, t range conditions in the filter
+  S1  Vestige as shipped: Hilbert MatchAny + x, y, z, t range conditions in the filter
   S2  range only: x, y, z, t range conditions on indexed payload fields
   S3  Hilbert only: MatchAny, exact check on the client, widen-and-retry
   S4  post-filter: unfiltered top-K, then the exact filter (K = 10, 100, 1000)
@@ -44,8 +44,8 @@ import numpy as np
 import qdrant_edge as qe
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from loci.edge.qdrant_ops import UpdateOps  # noqa: E402
-from loci.edge.store import EdgeMemoryStore  # noqa: E402
+from vestige.edge.qdrant_ops import UpdateOps  # noqa: E402
+from vestige.edge.store import EdgeMemoryStore  # noqa: E402
 
 ROOT = Path(__file__).parent
 RESULTS = ROOT / "results"
@@ -124,7 +124,7 @@ def load_synthetic(seed: int, n: int, dim: int) -> dict:
 
 
 def build_store(data: dict, path: Path) -> tuple[EdgeMemoryStore, dict]:
-    """One shard with the payload LOCI writes (x, y, z, timestamp_ms, hilbert_r*)."""
+    """One shard with the payload Vestige writes (x, y, z, timestamp_ms, hilbert_r*)."""
     dim = data["vec"].shape[1]
     store = EdgeMemoryStore(path, dim, "bench", epoch_size_ms=EPOCH_MS)
     hil = store._hilbert
@@ -397,10 +397,10 @@ def provenance() -> dict:
         commit = subprocess.run(
             ["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=repo
         ).stdout.strip()
-        # Code under benchmarks/ and loci/ only; result files written by earlier runs do not count.
+        # Code under benchmarks/ and vestige/ only; result files written by earlier runs do not count.
         dirty = bool(
             subprocess.run(
-                ["git", "status", "--porcelain", "--", "benchmarks", "loci", ":!benchmarks/results"],
+                ["git", "status", "--porcelain", "--", "benchmarks", "vestige", ":!benchmarks/results"],
                 capture_output=True, text=True, cwd=repo,
             ).stdout.strip()
         )  # fmt: skip

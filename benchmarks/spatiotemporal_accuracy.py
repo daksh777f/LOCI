@@ -69,8 +69,8 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from loci.local_client import LocalLociClient  # noqa: E402
-from loci.schema import WorldState  # noqa: E402
+from vestige.local_client import LocalVestigeClient  # noqa: E402
+from vestige.schema import WorldState  # noqa: E402
 
 RESULTS = Path(__file__).parent / "results"
 BASE_MS = 1_700_000_000_000
@@ -126,8 +126,8 @@ def build_world(seed: int, n_states: int, dim: int, n_classes: int, noise: float
     return {"rng": rng, "protos": protos, "xyz": xyz, "ts": ts, "cls": cls, "vec": vec}
 
 
-def load_client(world: dict, dim: int) -> tuple[LocalLociClient, list[str]]:
-    client = LocalLociClient(
+def load_client(world: dict, dim: int) -> tuple[LocalVestigeClient, list[str]]:
+    client = LocalVestigeClient(
         vector_size=dim, epoch_size_ms=EPOCH_MS, decay_lambda=0, distance="cosine"
     )
     states = [

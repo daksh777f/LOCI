@@ -1,10 +1,10 @@
-"""Cloud LOCI API — Phase 1 hardened FastAPI server for Fly.io deployment.
+"""Cloud Vestige API — Phase 1 hardened FastAPI server for Fly.io deployment.
 
 Endpoints:
     GET  /health          — unauthenticated liveness probe
     GET  /ready           — readiness probe (checks Qdrant + Supabase)
     GET  /openapi.json    — OpenAPI schema (always available)
-    GET  /docs            — Swagger UI (dev mode only, LOCI_DEV_MODE=true)
+    GET  /docs            — Swagger UI (dev mode only, VESTIGE_DEV_MODE=true)
     POST /insert          — insert a world-state vector (auth + rate-limited)
     POST /query           — spatiotemporal vector search (auth + rate-limited)
 
@@ -12,13 +12,13 @@ Environment variables (set as Fly.io secrets — never committed to git):
     DATABASE_URL          Supabase Postgres connection string
     QDRANT_URL            Qdrant Cloud cluster URL
     QDRANT_API_KEY        Qdrant Cloud API token
-    LOCI_VECTOR_SIZE      Embedding dimension (default: 512)
-    LOCI_EPOCH_SIZE_MS    Temporal epoch length in ms (default: 5000)
-    LOCI_DISTANCE         Qdrant distance metric (default: cosine)
-    LOCI_CORS_ORIGINS     Comma-separated allowed origins (default: none)
-    LOCI_DEV_MODE         Enable Swagger/ReDoc UI when "true" (default: false)
-    LOCI_MAX_METADATA_BYTES  Max metadata payload size in bytes (default: 16384)
-    LOCI_MAX_BODY_BYTES   Max request body size in bytes (default: 5MB)
+    VESTIGE_VECTOR_SIZE      Embedding dimension (default: 512)
+    VESTIGE_EPOCH_SIZE_MS    Temporal epoch length in ms (default: 5000)
+    VESTIGE_DISTANCE         Qdrant distance metric (default: cosine)
+    VESTIGE_CORS_ORIGINS     Comma-separated allowed origins (default: none)
+    VESTIGE_DEV_MODE         Enable Swagger/ReDoc UI when "true" (default: false)
+    VESTIGE_MAX_METADATA_BYTES  Max metadata payload size in bytes (default: 16384)
+    VESTIGE_MAX_BODY_BYTES   Max request body size in bytes (default: 5MB)
 """
 
 from __future__ import annotations
@@ -50,7 +50,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator, model_validator
 from pythonjsonlogger import jsonlogger
 
-from loci import LociClient, WorldState
+from vestige import VestigeClient, WorldState
+from vestige._settings import setting
 
 # ── Structured JSON logging ────────────────────────────────────────────────
 
@@ -59,26 +60,26 @@ _handler.setFormatter(jsonlogger.JsonFormatter("%(asctime)s %(levelname)s %(name
 logging.root.addHandler(_handler)
 logging.root.setLevel(logging.INFO)
 
-logger = logging.getLogger("loci.api")
+logger = logging.getLogger("vestige.api")
 
 # ── Config ────────────────────────────────────────────────────────────────
 
 QDRANT_URL: str = os.environ["QDRANT_URL"]
 QDRANT_API_KEY: str = os.environ["QDRANT_API_KEY"]
-VECTOR_SIZE: int = int(os.environ.get("LOCI_VECTOR_SIZE", "512"))
-EPOCH_SIZE_MS: int = int(os.environ.get("LOCI_EPOCH_SIZE_MS", "5000"))
-DISTANCE: str = os.environ.get("LOCI_DISTANCE", "cosine")
-DEV_MODE: bool = os.environ.get("LOCI_DEV_MODE", "").lower() == "true"
-MAX_METADATA_BYTES: int = int(os.environ.get("LOCI_MAX_METADATA_BYTES", str(16 * 1024)))
-MAX_BODY_BYTES: int = int(os.environ.get("LOCI_MAX_BODY_BYTES", str(5 * 1024 * 1024)))
-DEFAULT_RPM: int = int(os.environ.get("LOCI_DEFAULT_RPM", "600"))
+VECTOR_SIZE: int = int(setting("VESTIGE_VECTOR_SIZE", "512"))
+EPOCH_SIZE_MS: int = int(setting("VESTIGE_EPOCH_SIZE_MS", "5000"))
+DISTANCE: str = setting("VESTIGE_DISTANCE", "cosine")
+DEV_MODE: bool = setting("VESTIGE_DEV_MODE", "").lower() == "true"
+MAX_METADATA_BYTES: int = int(setting("VESTIGE_MAX_METADATA_BYTES", str(16 * 1024)))
+MAX_BODY_BYTES: int = int(setting("VESTIGE_MAX_BODY_BYTES", str(5 * 1024 * 1024)))
+DEFAULT_RPM: int = int(setting("VESTIGE_DEFAULT_RPM", "600"))
 
 # Hard ceiling on vector list length at the schema level. The real dimension
 # check is VECTOR_SIZE, but that runs after the whole list is parsed; this cap
 # (together with the body-size middleware) bounds worst-case parse work.
 MAX_VECTOR_ITEMS: int = max(8192, VECTOR_SIZE)
 
-_raw_origins = os.environ.get("LOCI_CORS_ORIGINS", "")
+_raw_origins = setting("VESTIGE_CORS_ORIGINS", "")
 CORS_ORIGINS: list[str] = [o.strip() for o in _raw_origins.split(",") if o.strip()]
 
 # ── Rate limiting ─────────────────────────────────────────────────────────
@@ -89,16 +90,16 @@ CORS_ORIGINS: list[str] = [o.strip() for o in _raw_origins.split(",") if o.strip
 
 _key_rate_counter = FixedWindowCounter()
 
-# ── Per-namespace LociClient cache ────────────────────────────────────────
+# ── Per-namespace VestigeClient cache ────────────────────────────────────────
 
-_clients: dict[str, LociClient] = {}
+_clients: dict[str, VestigeClient] = {}
 # /insert and /query are sync path operations, so FastAPI runs them in a
 # threadpool — guard the lazy cache against a concurrent check-then-create that
 # would build duplicate clients for the same namespace.
 _clients_lock = threading.Lock()
 
 
-def _get_client(namespace: str) -> LociClient:
+def _get_client(namespace: str) -> VestigeClient:
     if QDRANT_URL is None or QDRANT_API_KEY is None:
         raise RuntimeError("Server configuration not validated; call _validate_config() first")
     client = _clients.get(namespace)
@@ -106,7 +107,7 @@ def _get_client(namespace: str) -> LociClient:
         with _clients_lock:
             client = _clients.get(namespace)
             if client is None:
-                client = LociClient(
+                client = VestigeClient(
                     QDRANT_URL,
                     api_key=QDRANT_API_KEY,
                     vector_size=VECTOR_SIZE,
@@ -129,7 +130,7 @@ async def lifespan(app: FastAPI):  # noqa: ANN001
 
 
 app = FastAPI(
-    title="LOCI Cloud API",
+    title="Vestige Cloud API",
     description="Authenticated 4D spatiotemporal vector database API",
     version="0.2.0",
     docs_url="/docs" if DEV_MODE else None,
@@ -151,7 +152,7 @@ app.add_middleware(
 
 
 class BodySizeLimitMiddleware:
-    """Pure-ASGI middleware enforcing ``LOCI_MAX_BODY_BYTES``.
+    """Pure-ASGI middleware enforcing ``VESTIGE_MAX_BODY_BYTES``.
 
     Two layers of defence:
       1. Requests declaring ``Content-Length`` above the cap are rejected with

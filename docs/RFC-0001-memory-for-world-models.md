@@ -1,4 +1,4 @@
-# RFC-0001: LOCI as the Memory System for World Models
+# RFC-0001: Vestige as the Memory System for World Models
 
 **Status:** Accepted (living document)
 **Date:** 2026-07-17
@@ -8,14 +8,14 @@
 
 ## 1. Thesis
 
-LOCI's own reproducible benchmarks (`benchmarks/results/latest.json`) say something
+Vestige's own reproducible benchmarks (`benchmarks/results/latest.json`) say something
 uncomfortable and clarifying: **as a pure spatial pre-filter, the Hilbert bucket layer
 often loses to naive Qdrant float-range filters** (3.7–5× slower on tight spatial at
 small N; ~2× faster only on combined tight spatial+temporal at 10k+). Competing with
-Qdrant, Milvus, and LanceDB at the filter layer is a race LOCI does not win by being a
+Qdrant, Milvus, and LanceDB at the filter layer is a race Vestige does not win by being a
 middleware on top of one of them.
 
-What no general vector database has is LOCI's **semantics layer**:
+What no general vector database has is Vestige's **semantics layer**:
 
 - `predict_and_retrieve` with absolute, calibrated novelty scoring
 - causal trajectories and episodic context windows
@@ -37,7 +37,7 @@ policy, not accidents.
 ## 2. R&D bets (cutting-edge)
 
 ### R1. Memory consolidation — episodic → semantic aging
-**Landed as v1 in this change** (`loci/temporal/consolidation.py`, LocalLociClient).
+**Landed as v1 in this change** (`vestige/temporal/consolidation.py`, LocalVestigeClient).
 
 Instead of deleting old epochs, summarize them: per-scene centroid states with pooled
 embeddings, merged time ranges, and source counts, stored in coarse summary
@@ -69,7 +69,7 @@ calibration window of nonconformity scores.
   held-out trajectory data across three datasets.
 
 ### R3. The world-model memory benchmark — own the category
-No standard benchmark exists for what LOCI does. Define it:
+No standard benchmark exists for what Vestige does. Define it:
 
 - **Datasets:** public embodied trajectories (Habitat/AI2-THOR rollouts, TartanAir,
   nuScenes scenes) embedded with an open world model.
@@ -82,7 +82,7 @@ No standard benchmark exists for what LOCI does. Define it:
   pip-installable suite others can run against *their* stores.
 - **Effort:** ~4–6 wk for v1 with three datasets.
 - **Success metric:** at least one external system evaluated on it by someone who
-  isn't LOCI.
+  isn't Vestige.
 
 ### R4. Adaptive query planner — make the filter layer stop losing
 IDD-58's real finding: contiguous **Hilbert range runs** can replace 65k-ID
@@ -95,17 +95,17 @@ p≥8. The fix is not a better constant — it is a planner that chooses per que
 
 Cost model inputs already exist (`estimated_bucket_count`, adaptive density stats).
 - **Effort:** ~3–4 wk including benchmark regression gates.
-- **Success metric:** LOCI ≥ naive Qdrant on *every* scenario in
+- **Success metric:** Vestige ≥ naive Qdrant on *every* scenario in
   `benchmarks/vs_naive_qdrant.py` (worst case: ties, because the planner picks naive).
 
 ### R5. Embedded Rust engine — "SQLite for spatiotemporal vectors"
 The in-memory mode is the most differentiated pragmatic asset (zero infra, µs-class
-label queries) but it is Python and non-persistent. `loci-core` already has
+label queries) but it is Python and non-persistent. `vestige-core` already has
 parity-tested Hilbert + temporal math. Grow it into an embedded engine:
 
 - Rust-native store: mmap-persisted segments per epoch, int8/binary quantization
   with exact rerank, SIMD distance kernels; Python bindings keep the current
-  `LocalLociClient` API.
+  `LocalVestigeClient` API.
 - Target: Jetson/Orange Pi-class on-device memory for robots — a category
   client-server vector DBs structurally cannot serve.
 - **Effort:** the big one — ~2–3 months to a credible v1. Stage it: (a) Rust
@@ -124,12 +124,12 @@ parity-tested Hilbert + temporal math. Grow it into an embedded engine:
 timestamps and Hilbert buckets; epochs are purely logical and every operation
 is O(1) in collection count. The old one-collection-per-5s-epoch layout and
 its O(collections) cost model are gone; existing deployments migrate with the
-`loci migrate-layout` CLI (dry-run, verified copy, optional `--delete-old`).
+`vestige migrate-layout` CLI (dry-run, verified copy, optional `--delete-old`).
 **Metric:** 30 days of continuous writes with flat p50 query latency and
 bounded collection count.
 
 ### P2. MCP server — spatial memory for agents
-**Landed as v1 in this change** (`loci/mcp/`, `loci-mcp` entry point,
+**Landed as v1 in this change** (`vestige/mcp/`, `vestige-mcp` entry point,
 `docs/MCP_SERVER.md`): `remember` / `recall` / `novelty` / `trajectory` /
 `memory_stats` over local, Qdrant, or cloud backends. Rides the agent wave at
 near-zero marginal cost; becomes genuinely compelling when R5 gives it durable
@@ -138,7 +138,7 @@ config) so agents without vectors can use it directly.
 
 ### P3. One 20-minute path to "wow"
 A single runnable end-to-end example: open world-model checkpoint (V-JEPA 2) →
-webcam/dataset clip → LOCI → novelty alerts + trajectory replay, in a notebook, plus
+webcam/dataset clip → Vestige → novelty alerts + trajectory replay, in a notebook, plus
 a ROS 2 node packaging the same loop for robotics users. Adapters exist; the missing
 artifact is the demo that requires no assembly. **Effort:** ~2 wk. **Metric:** cold
 clone to running demo in under 20 minutes, measured with a stopwatch, by someone who
@@ -155,7 +155,7 @@ empty result at the API level.
 ### P5. Versioned storage format + release discipline
 Before v1.0: a storage format version stamp in payloads/collections, a migration
 path, and the outstanding release chores (publish fixed library over PyPI 0.3.0,
-register or drop `loci-core` name, apply cloud migration 005). **Effort:** days.
+register or drop `vestige-core` name, apply cloud migration 005). **Effort:** days.
 
 ---
 
@@ -175,7 +175,7 @@ software agents.
 
 | Horizon | Items | Outcome |
 |---|---|---|
-| **Now** (≤1 month) | P1 storage refactor (landed), P5 releases, P4 QueryStats, R1 Qdrant wiring (landed), P3 demo path | Adoptable: a team can run LOCI in production without tripping on it |
+| **Now** (≤1 month) | P1 storage refactor (landed), P5 releases, P4 QueryStats, R1 Qdrant wiring (landed), P3 demo path | Adoptable: a team can run Vestige in production without tripping on it |
 | **Quarter** | R5 stage (a)+(b), R2 conformal novelty, R3 benchmark v1 | Defensible: measurable claims nobody else can make |
 | **Two quarters** | R5 quantization, R4 planner, R1 multi-tier, multi-agent shared memory | Category-defining: "memory for world models" has a reference implementation |
 

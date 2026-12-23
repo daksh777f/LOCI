@@ -1,14 +1,14 @@
-"""Minimal LOCI REST API server for researcher use.
+"""Minimal Vestige REST API server for researcher use.
 
-Wraps LociClient with a FastAPI HTTP layer so researchers can insert and
+Wraps VestigeClient with a FastAPI HTTP layer so researchers can insert and
 query world states without writing Python.  Connect to the running server
 at http://localhost:8000.
 
 Environment variables:
     QDRANT_URL          Qdrant base URL (default: http://qdrant:6333)
-    LOCI_VECTOR_SIZE    Embedding dimension (default: 512)
-    LOCI_EPOCH_SIZE_MS  Temporal epoch length in ms (default: 5000)
-    LOCI_DISTANCE       Qdrant distance metric (default: cosine)
+    VESTIGE_VECTOR_SIZE    Embedding dimension (default: 512)
+    VESTIGE_EPOCH_SIZE_MS  Temporal epoch length in ms (default: 5000)
+    VESTIGE_DISTANCE       Qdrant distance metric (default: cosine)
 """
 
 from __future__ import annotations
@@ -20,28 +20,29 @@ from typing import Any, Literal
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator, model_validator
 
-from loci import LociClient, WorldState
+from vestige import VestigeClient, WorldState
+from vestige._settings import setting
 
 QDRANT_URL = os.environ.get("QDRANT_URL", "http://qdrant:6333")
-VECTOR_SIZE = int(os.environ.get("LOCI_VECTOR_SIZE", "512"))
-EPOCH_SIZE_MS = int(os.environ.get("LOCI_EPOCH_SIZE_MS", "5000"))
-DISTANCE = os.environ.get("LOCI_DISTANCE", "cosine")
+VECTOR_SIZE = int(setting("VESTIGE_VECTOR_SIZE", "512"))
+EPOCH_SIZE_MS = int(setting("VESTIGE_EPOCH_SIZE_MS", "5000"))
+DISTANCE = setting("VESTIGE_DISTANCE", "cosine")
 
-app = FastAPI(title="LOCI API", description="4D spatiotemporal vector database")
+app = FastAPI(title="Vestige API", description="4D spatiotemporal vector database")
 
-_client: LociClient | None = None
+_client: VestigeClient | None = None
 # /insert and /query are sync path operations, so FastAPI runs them in a
 # threadpool — guard the lazy singleton against concurrent first requests
 # building duplicate clients.
 _client_lock = threading.Lock()
 
 
-def get_client() -> LociClient:
+def get_client() -> VestigeClient:
     global _client
     if _client is None:
         with _client_lock:
             if _client is None:
-                _client = LociClient(
+                _client = VestigeClient(
                     QDRANT_URL,
                     vector_size=VECTOR_SIZE,
                     epoch_size_ms=EPOCH_SIZE_MS,
@@ -150,7 +151,7 @@ class QueryRequest(BaseModel):
         return self
 
     def spatial_bounds(self) -> dict[str, float] | None:
-        """Resolve the six bound fields into a LociClient spatial filter.
+        """Resolve the six bound fields into a VestigeClient spatial filter.
 
         Returns None (no spatial filter) when no bound is set, or when the
         explicit bounds cover the full unit box — filtering on the full box

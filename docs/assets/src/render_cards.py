@@ -3,7 +3,7 @@
     pip install playwright pillow && playwright install chromium
     python docs/assets/src/render_cards.py
 
-Writes docs/assets/loci-banner.png (1280x360 @2x) and
+Writes docs/assets/vestige-banner.png (1280x360 @2x) and
 docs/assets/social-preview.png (1280x640, upload it under
 Settings -> General -> Social preview). Edit the copy in card.html.
 Set CHROMIUM_PATH to use a specific Chromium binary.
@@ -24,7 +24,7 @@ ASSETS = SRC.parent
 TARGETS = [
     # (mode, width, height, device scale, output)
     ("social", 1280, 640, 1, ASSETS / "social-preview.png"),
-    ("banner", 1280, 360, 2, ASSETS / "loci-banner.png"),
+    ("banner", 1280, 360, 2, ASSETS / "vestige-banner.png"),
 ]
 
 

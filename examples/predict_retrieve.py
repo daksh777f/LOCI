@@ -8,7 +8,7 @@ that are similar to where the robot is *predicted* to be in the future.
 Uses the production PredictRetrieveResult API with novelty scoring.
 
 Requires a local Qdrant instance running on http://localhost:6333, OR
-falls back to the zero-dependency LocalLociClient automatically.
+falls back to the zero-dependency LocalVestigeClient automatically.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import math
 import random
 import time
 
-from loci.schema import WorldState
+from vestige.schema import WorldState
 
 VECTOR_DIM = 128
 NUM_STATES = 200
@@ -81,9 +81,9 @@ def linear_predictor(context_vector: list[float]) -> list[float]:
 def main() -> None:
     # Try Qdrant, fall back to local
     try:
-        from loci import LociClient
+        from vestige import VestigeClient
 
-        client = LociClient(
+        client = VestigeClient(
             qdrant_url="http://localhost:6333",
             epoch_size_ms=5000,
             spatial_resolution=4,
@@ -92,14 +92,14 @@ def main() -> None:
         client._qdrant.get_collections()
         print("Connected to Qdrant at localhost:6333")
     except Exception:
-        from loci import LocalLociClient
+        from vestige import LocalVestigeClient
 
-        client = LocalLociClient(
+        client = LocalVestigeClient(
             epoch_size_ms=5000,
             spatial_resolution=4,
             vector_size=VECTOR_DIM,
         )
-        print("Qdrant not available — using LocalLociClient (in-memory)")
+        print("Qdrant not available — using LocalVestigeClient (in-memory)")
 
     now_ms = int(time.time() * 1000)
     states = make_patrol_states(now_ms)
@@ -183,7 +183,7 @@ def main() -> None:
     print("\n--- Anticipatory Retrieval Concept ---")
     print(f"The robot is at step {current_idx}/{NUM_STATES} of its patrol loop.")
     print("The predictor extrapolated its trajectory forward by 2 seconds.")
-    print("LOCI found stored states matching where the robot is PREDICTED to be,")
+    print("Vestige found stored states matching where the robot is PREDICTED to be,")
     print("and computed a novelty score indicating how familiar this situation is.")
 
 

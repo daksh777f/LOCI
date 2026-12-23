@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/daksh777f/LOCI/main/docs/assets/loci-banner.png" alt="Vestige: spatial memory for Physical AI" width="100%">
+  <img src="https://raw.githubusercontent.com/daksh777f/Vestige/main/docs/assets/vestige-banner.png" alt="Vestige: spatial memory for Physical AI" width="100%">
 </p>
 
 <p align="center">
@@ -8,10 +8,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/daksh777f/LOCI/actions/workflows/ci.yml"><img src="https://github.com/daksh777f/LOCI/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/daksh777f/Vestige/actions/workflows/ci.yml"><img src="https://github.com/daksh777f/Vestige/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green.svg" alt="License: Apache 2.0"></a>
   <a href="docs/MCP_SERVER.md"><img src="https://img.shields.io/badge/MCP-server-8A2BE2" alt="MCP server"></a>
-  <a href="https://github.com/daksh777f/LOCI/stargazers"><img src="https://img.shields.io/github/stars/daksh777f/LOCI?style=social" alt="GitHub stars"></a>
+  <a href="https://github.com/daksh777f/Vestige/stargazers"><img src="https://img.shields.io/github/stars/daksh777f/Vestige?style=social" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/daksh777f/LOCI/main/docs/assets/loci-demo.gif" alt="A simulated warehouse robot builds spatial memory while it patrols, then answers place-and-time and similarity queries" width="100%">
+  <img src="https://raw.githubusercontent.com/daksh777f/Vestige/main/docs/assets/vestige-demo.gif" alt="A simulated warehouse robot builds spatial memory while it patrols, then answers place-and-time and similarity queries" width="100%">
   <br>
   <sub>A warehouse robot builds memory as it patrols, then answers <i>"what happened in this aisle?"</i> and <i>"where have I seen this before?"</i> Runs locally in about 30 seconds: <a href="#run-the-demo">run the demo</a>.</sub>
 </p>
@@ -102,13 +102,13 @@ were downloaded, and the test ran once.
 * **My own rule is not measurably better than a published idea** (ECROM's evidence term) that also knows
   how common each class is, so the library uses a simpler form of that one.
 
-`loci.spatial.absence` answers *yes*, *no* or *cannot say*, with a threshold that keeps wrong Nos below a
+`vestige.spatial.absence` answers *yes*, *no* or *cannot say*, with a threshold that keeps wrong Nos below a
 target on average over rooms (of the places with the object, the share that get a No). The average does
 not protect each class: all results and limits are in
 [docs/ABSENCE_RESULTS.md](docs/ABSENCE_RESULTS.md).
 
 ```python
-from loci.spatial.absence import AbsenceRule, LowScoreEvidence, choose_threshold
+from vestige.spatial.absence import AbsenceRule, LowScoreEvidence, choose_threshold
 
 # Labelled places: class, best detector score there, share seen, was it there, floor area in m2
 evidence = LowScoreEvidence.fit(label, top_score, seen, present, area)
@@ -151,16 +151,16 @@ together, and answers the questions embodied systems actually ask:
 No server, no Docker, no GPU:
 
 ```bash
-pip install git+https://github.com/daksh777f/LOCI.git
+pip install git+https://github.com/daksh777f/Vestige.git
 ```
 
 ```python
 import time
 import numpy as np
-from loci import LocalLociClient, WorldState
+from vestige import LocalVestigeClient, WorldState
 
 rng = np.random.default_rng(0)
-memory = LocalLociClient(vector_size=64)  # in-process: no server, no Docker
+memory = LocalVestigeClient(vector_size=64)  # in-process: no server, no Docker
 
 # A robot drives down a corridor. Each step it stores WHAT it sees
 # (any embedding: CLIP, DINOv2, V-JEPA 2, ...), WHERE, and WHEN.
@@ -192,7 +192,7 @@ for name, view in [("the mug", mug), ("something new", rng.normal(size=64))]:
     print(f"{name}: novelty={r.prediction_novelty:.2f}")   # the mug: 0.00, something new: 0.69
 ```
 
-Swap `LocalLociClient` for `LociClient("http://localhost:6333", ...)` to use
+Swap `LocalVestigeClient` for `VestigeClient("http://localhost:6333", ...)` to use
 the same code on a persistent [Qdrant](https://qdrant.tech) backend (see
 [Production setup](#production-setup)).
 
@@ -202,7 +202,7 @@ The warehouse robot from the GIF above. Everything runs in-process, with no
 API keys needed:
 
 ```bash
-git clone https://github.com/daksh777f/LOCI.git && cd LOCI
+git clone https://github.com/daksh777f/Vestige.git && cd Vestige
 pip install -e . fastapi "uvicorn[standard]"
 uvicorn demo.app.main:app
 # open http://localhost:8000 and click through the five guided steps
@@ -234,8 +234,8 @@ so Claude Desktop, Claude Code, or any MCP client gets five tools:
 `remember`, `recall`, `novelty`, `trajectory`, and `memory_stats`.
 
 ```bash
-pip install "loci-stdb[mcp] @ git+https://github.com/daksh777f/LOCI.git"
-claude mcp add loci-memory --env LOCI_MCP_MODE=local -- loci-mcp
+pip install "vestige-robotics[mcp] @ git+https://github.com/daksh777f/Vestige.git"
+claude mcp add vestige-memory --env VESTIGE_MCP_MODE=local -- vestige-mcp
 ```
 
 Backends: `local` (in-memory), `qdrant` (persistent), or `cloud`. See
@@ -258,7 +258,7 @@ check, so there are no false negatives at box boundaries. With
 
 **Measured on Qdrant Edge, this bucketing gave no speed benefit** over plain range filters, at the
 same recall ([docs/FILTER_STRATEGIES.md](docs/FILTER_STRATEGIES.md)). The Edge store therefore
-filters boxes with ranges only. The server clients and `LocalLociClient` still use the buckets.
+filters boxes with ranges only. The server clients and `LocalVestigeClient` still use the buckets.
 
 ```
          Naive Qdrant              Vestige
@@ -305,7 +305,7 @@ time range.
 ```
 ┌───────────────────────────────────────────────┐
 │              Application Layer                │
-│  LociClient / AsyncLociClient / LocalLociClient│
+│  VestigeClient / AsyncVestigeClient / LocalVestigeClient│
 │  insert · query · predict_and_retrieve        │
 │  REST server · MCP server · CLI               │
 ├───────────────────────────────────────────────┤
@@ -347,7 +347,7 @@ a named volume.
 curl http://localhost:8000/health
 
 # Insert a world state. The vector length must match the server's
-# LOCI_VECTOR_SIZE (512 in docker-compose.yml). Wrong-length vectors are
+# VESTIGE_VECTOR_SIZE (512 in docker-compose.yml). Wrong-length vectors are
 # rejected with HTTP 422, so the payload is generated rather than hand-typed:
 python3 -c 'import json; print(json.dumps({
     "x": 0.5, "y": 0.3, "z": 0.8,
@@ -371,14 +371,14 @@ python3 -c 'import json; print(json.dumps({
 ### Python client on Qdrant
 
 ```bash
-pip install git+https://github.com/daksh777f/LOCI.git
+pip install git+https://github.com/daksh777f/Vestige.git
 docker run -p 6333:6333 qdrant/qdrant
 ```
 
 ```python
-from loci import LociClient, WorldState
+from vestige import VestigeClient, WorldState
 
-client = LociClient(
+client = VestigeClient(
     "http://localhost:6333",
     vector_size=512,
     epoch_size_ms=5000,
@@ -425,15 +425,15 @@ context = client.get_causal_context(state_id, window_ms=5000)
 ```
 
 Upgrading a deployment created before the bounded two-collection layout? Run
-`loci migrate-layout --qdrant-url http://localhost:6333` once (see
+`vestige migrate-layout --qdrant-url http://localhost:6333` once (see
 [CHANGELOG.md](CHANGELOG.md); this was a breaking storage-layout change).
 
 ### Async API (concurrent data + summary searches)
 
 ```python
-from loci import AsyncLociClient
+from vestige import AsyncVestigeClient
 
-async with AsyncLociClient(
+async with AsyncVestigeClient(
     "http://localhost:6333",
     vector_size=512,
     distance="cosine",
@@ -445,9 +445,9 @@ async with AsyncLociClient(
 ### World-model adapters
 
 ```python
-from loci.adapters.vjepa2 import VJEPA2Adapter
-from loci.adapters.dreamer import DreamerV3Adapter
-from loci.adapters.generic import GenericAdapter
+from vestige.adapters.vjepa2 import VJEPA2Adapter
+from vestige.adapters.dreamer import DreamerV3Adapter
+from vestige.adapters.generic import GenericAdapter
 
 # V-JEPA 2
 adapter = VJEPA2Adapter()
@@ -469,7 +469,7 @@ integration guides.
 
 I publish what I measure, including where Vestige loses. All numbers below come
 straight from `benchmarks/results/retrieval_latest.json` (in-memory
-`LocalLociClient` backend, 128-dim vectors, 500 queries per scenario, seed 42,
+`LocalVestigeClient` backend, 128-dim vectors, 500 queries per scenario, seed 42,
 Apple Silicon / arm64, Python 3.14). Latency depends heavily on query type:
 **label-filtered retrieval (a `scene_id` keyword filter with no spatial or
 temporal bounds, the demo path) runs at ~78µs p50 at N=100**, while spatial
@@ -491,7 +491,7 @@ Adding a temporal window to a spatial query roughly halves its cost through
 indexed time-range filtering (40.0ms vs 97.5ms p50 at N=100), but the exact
 spatial post-filter dominates spatial query time in the pure-Python in-memory
 backend. Accelerating that path is the motivation for the optional native Rust
-primitives in `loci-core/`.
+primitives in `vestige-core/`.
 
 Insert throughput: **~60,000-67,000 states/s** (in-memory backend, 128-dim vectors).
 
@@ -543,15 +543,15 @@ Pick one up, open an issue to discuss it, or see
 [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
 
 ```bash
-git clone https://github.com/daksh777f/LOCI.git
-cd LOCI
+git clone https://github.com/daksh777f/Vestige.git
+cd Vestige
 pip install -e ".[dev]"
 pytest tests/ -v
 
 # Linting & formatting (must pass in CI)
-ruff check loci/ tests/
-ruff format --check loci/ tests/
-mypy loci/
+ruff check vestige/ tests/
+ruff format --check vestige/ tests/
+mypy vestige/
 ```
 
 ## Why "Vestige"?
@@ -562,8 +562,9 @@ you find it again.
 
 The project started under the name LOCI, after the
 [method of loci](https://en.wikipedia.org/wiki/Method_of_loci), the 2,500-year-old
-memory-palace technique. The repository, the Python package `loci` and the commands
-still carry that name.
+memory-palace technique. Code written for that name keeps working: `import loci`, the
+command `loci` and settings such as `LOCI_API_KEY` still do what they did. The names of
+stored collections (`loci_data`, `loci_summary`) stay, so existing memories open as before.
 
 ## Documentation
 
@@ -580,11 +581,11 @@ If Vestige helps your research, please cite it (GitHub's **"Cite this
 repository"** button uses [CITATION.cff](CITATION.cff)):
 
 ```bibtex
-@software{loci2026,
+@software{vestige2026,
   title  = {Vestige: Spatial Memory for Physical AI},
   author = {Goel, Daksh},
   year   = {2026},
-  url    = {https://github.com/daksh777f/LOCI}
+  url    = {https://github.com/daksh777f/Vestige}
 }
 ```
 
@@ -597,7 +598,7 @@ in research, please cite it as above.
 **Using Vestige in your project?** Keep `LICENSE`, `NOTICE` and the copyright lines at the top of the
 files, and show the credit where your users find your other third-party notices:
 
-> Includes Vestige by Daksh Goel (https://github.com/daksh777f/LOCI), Apache License 2.0.
+> Includes Vestige by Daksh Goel (https://github.com/daksh777f/Vestige), Apache License 2.0.
 
 If you're building for the physical world, **⭐ star the repo** to follow
 along. It genuinely helps other robotics and world-model builders find Vestige.

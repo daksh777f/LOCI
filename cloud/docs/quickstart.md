@@ -1,4 +1,4 @@
-# LOCI Cloud API — Quickstart
+# Vestige Cloud API — Quickstart
 
 Five minutes from zero to your first 4D spatiotemporal vector query.
 
@@ -10,15 +10,15 @@ Beta partners receive a bootstrap admin key out-of-band. To create a regular
 per-project key for your application, use either the CLI or the admin HTTP
 endpoint directly.
 
-### Using the `loci` CLI
+### Using the `vestige` CLI
 
 ```bash
-pip install git+https://github.com/daksh777f/LOCI.git
+pip install git+https://github.com/daksh777f/Vestige.git
 
-export LOCI_API_KEY=loci_<your-admin-key>
-export LOCI_BASE_URL=https://api.loci.ai
+export VESTIGE_API_KEY=loci_<your-admin-key>
+export VESTIGE_BASE_URL=https://api.vestige.ai
 
-loci cloud keys create \
+vestige cloud keys create \
   --email app@example.com \
   --namespace myappprod \
   --label "production"
@@ -41,8 +41,8 @@ RAW KEY (shown only once — store securely):
 ### Listing and revoking keys
 
 ```bash
-loci cloud keys list
-loci cloud keys revoke <KEY_ID>
+vestige cloud keys list
+vestige cloud keys revoke <KEY_ID>
 ```
 
 Pass `--json` on any subcommand to get machine-readable output.
@@ -50,8 +50,8 @@ Pass `--json` on any subcommand to get machine-readable output.
 ### Using `curl` directly
 
 ```bash
-curl -X POST https://api.loci.ai/admin/keys \
-  -H "Authorization: Bearer $LOCI_ADMIN_KEY" \
+curl -X POST https://api.vestige.ai/admin/keys \
+  -H "Authorization: Bearer $VESTIGE_ADMIN_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "tenant_email": "app@example.com",
@@ -67,8 +67,8 @@ curl -X POST https://api.loci.ai/admin/keys \
 ### curl
 
 ```bash
-curl -X POST https://api.loci.ai/insert \
-  -H "Authorization: Bearer $LOCI_API_KEY" \
+curl -X POST https://api.vestige.ai/insert \
+  -H "Authorization: Bearer $VESTIGE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "x": 0.42, "y": 0.17, "z": 0.88,
@@ -89,10 +89,10 @@ JSON-serialized** — larger payloads are rejected with `422`.
 ### Python SDK — cloud mode
 
 ```python
-from loci import LociClient, WorldState
+from vestige import VestigeClient, WorldState
 
-client = LociClient(
-    base_url="https://api.loci.ai",
+client = VestigeClient(
+    base_url="https://api.vestige.ai",
     api_key="loci_...",  # your API key
     vector_size=512,
 )
@@ -111,14 +111,14 @@ point_id = client.insert(state)
 ### Python SDK — local mode (unchanged)
 
 ```python
-from loci import LociClient, WorldState
+from vestige import VestigeClient, WorldState
 
 # Existing local-only usage keeps working exactly as before.
-client = LociClient("http://localhost:6333", vector_size=512)
+client = VestigeClient("http://localhost:6333", vector_size=512)
 client.insert(state)
 ```
 
-The same `LociClient` class transparently routes to the cloud API when
+The same `VestigeClient` class transparently routes to the cloud API when
 `base_url` is set. Omit it, and the client talks to Qdrant directly.
 
 ---
@@ -128,8 +128,8 @@ The same `LociClient` class transparently routes to the cloud API when
 ### curl
 
 ```bash
-curl -X POST https://api.loci.ai/query \
-  -H "Authorization: Bearer $LOCI_API_KEY" \
+curl -X POST https://api.vestige.ai/query \
+  -H "Authorization: Bearer $VESTIGE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "vector": [0.1, 0.2, ...],
@@ -191,12 +191,12 @@ for s in hits:
 
 ```python
 import asyncio
-from loci import AsyncLociClient, WorldState
+from vestige import AsyncVestigeClient, WorldState
 
 
 async def main():
-    async with AsyncLociClient(
-        base_url="https://api.loci.ai",
+    async with AsyncVestigeClient(
+        base_url="https://api.vestige.ai",
         api_key="loci_...",
         vector_size=512,
     ) as client:
@@ -243,7 +243,7 @@ affect other keys or tenants.
 | 403 | Forbidden | Non-admin key calling `/admin/*` |
 | 404 | Not Found | Key id does not exist (revoke) |
 | 409 | Conflict | Namespace already taken (`POST /admin/keys`) |
-| 413 | Payload Too Large | Request body exceeds `LOCI_MAX_BODY_BYTES` (default 5 MB) |
+| 413 | Payload Too Large | Request body exceeds `VESTIGE_MAX_BODY_BYTES` (default 5 MB) |
 | 422 | Unprocessable Entity | Validation error — see `detail` for field paths (e.g. `metadata` over 16 KB) |
 | 429 | Too Many Requests | Rate limit exceeded |
 | 503 | Service Unavailable | `/ready` returned degraded — check upstream health |
@@ -263,4 +263,4 @@ support tickets.
 
 - [cloud/README.md](../README.md) — architecture overview, env vars, CI/CD
 - [cloud/docs/runbooks/secrets-rotation.md](./runbooks/secrets-rotation.md) — rotating cloud secrets
-- [OpenAPI schema](https://api.loci.ai/openapi.json) — always available, machine-readable
+- [OpenAPI schema](https://api.vestige.ai/openapi.json) — always available, machine-readable

@@ -1,18 +1,18 @@
-"""Tests for get_causal_context using LocalLociClient."""
+"""Tests for get_causal_context using LocalVestigeClient."""
 
 from __future__ import annotations
 
 import random
 import time
 
-from loci.local_client import LocalLociClient
-from loci.schema import WorldState
+from vestige.local_client import LocalVestigeClient
+from vestige.schema import WorldState
 
 VECTOR_DIM = 32
 
 
-def _make_client() -> LocalLociClient:
-    return LocalLociClient(
+def _make_client() -> LocalVestigeClient:
+    return LocalVestigeClient(
         vector_size=VECTOR_DIM,
         epoch_size_ms=5000,
         decay_lambda=0,

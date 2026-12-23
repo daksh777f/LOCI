@@ -8,20 +8,20 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from loci.local_client import LocalLociClient
-from loci.retrieval.novelty import NoveltyCalibrator
-from loci.retrieval.predict import (
+from vestige.local_client import LocalVestigeClient
+from vestige.retrieval.novelty import NoveltyCalibrator
+from vestige.retrieval.predict import (
     PredictRetrieveResult,
     PredictThenRetrieve,
     predict_and_retrieve,
 )
-from loci.schema import WorldState
+from vestige.schema import WorldState
 
 VEC_SIZE = 4
 
 
-def _local_client(distance: str = "cosine") -> LocalLociClient:
-    return LocalLociClient(
+def _local_client(distance: str = "cosine") -> LocalVestigeClient:
+    return LocalVestigeClient(
         epoch_size_ms=5000,
         spatial_resolution=4,
         vector_size=VEC_SIZE,

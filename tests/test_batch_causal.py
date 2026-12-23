@@ -7,13 +7,13 @@ from unittest.mock import MagicMock, patch
 import httpx
 import pytest
 
-from loci.client import LociClient
-from loci.schema import WorldState
+from vestige.client import VestigeClient
+from vestige.schema import WorldState
 
 
 @pytest.fixture()
 def mock_qdrant():
-    with patch("loci.client.QdrantClient") as MockCls:
+    with patch("vestige.client.QdrantClient") as MockCls:
         instance = MagicMock()
         MockCls.return_value = instance
 
@@ -31,7 +31,7 @@ def mock_qdrant():
 
 @pytest.fixture()
 def client(mock_qdrant):
-    return LociClient(
+    return VestigeClient(
         qdrant_url="http://fake:6333",
         epoch_size_ms=5000,
         spatial_resolution=4,
@@ -163,15 +163,15 @@ def test_batch_links_first_state_to_stored_predecessor(client, mock_qdrant):
 
 def test_batch_matches_sequential_chain_on_memory_backend():
     """Batch and sequential inserts must build the same causal chain."""
-    from loci.local_client import LocalLociClient
-    from loci.schema import WorldState
+    from vestige.local_client import LocalVestigeClient
+    from vestige.schema import WorldState
 
     def _state(ts: int) -> WorldState:
         return WorldState(
             x=0.5, y=0.5, z=0.5, timestamp_ms=ts, vector=[1.0, 0.0, 0.0, 0.0], scene_id="s1"
         )
 
-    client = LocalLociClient(vector_size=4, epoch_size_ms=5000, decay_lambda=0.0)
+    client = LocalVestigeClient(vector_size=4, epoch_size_ms=5000, decay_lambda=0.0)
     first_id = client.insert(_state(1000))
     batch_ids = client.insert_batch([_state(2000), _state(3000)])
 

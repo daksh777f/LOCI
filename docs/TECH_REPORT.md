@@ -7,7 +7,7 @@ repository. All runs were made on one laptop (8 logical CPUs, 8 GB of memory, Wi
 ## 1. The problem
 
 A robot that works in the same rooms for weeks is asked questions such as "what stood in this corner
-yesterday afternoon?", "have I seen this before?" and "was there really no chair here?". LOCI stores
+yesterday afternoon?", "have I seen this before?" and "was there really no chair here?". Vestige stores
 embeddings with a position and a time, on top of [Qdrant](https://qdrant.tech), and answers by
 similarity, place and time in one query. It runs inside the robot's process with Qdrant Edge, or
 against a server.
@@ -84,7 +84,7 @@ that get a No.
 * **Low scores help a little.** Using scores below the detection threshold adds 3.0 points [0.7, 5.7] of
   correct Nos at 5 % wrong ones, over a rule that only knows where the camera looked.
 * **A published idea does as well as mine.** My rule is not measurably better than ECROM's evidence term
-  plus class frequency (+1.0 points [-0.9, 4.3]). `loci.spatial.absence` therefore uses a simpler form
+  plus class frequency (+1.0 points [-0.9, 4.3]). `vestige.spatial.absence` therefore uses a simpler form
   of that.
 
 ## 6. What did not work

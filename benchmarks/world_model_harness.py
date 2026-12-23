@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic world-model proof harness for LOCI.
+"""Deterministic world-model proof harness for Vestige.
 
 This is not a synthetic speed test. It creates one repeatable patrol episode
 and checks the product claim directly:
@@ -27,9 +27,9 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from loci.local_client import LocalLociClient
-from loci.retrieval.novelty import NoveltyCalibrator
-from loci.schema import WorldState
+from vestige.local_client import LocalVestigeClient
+from vestige.retrieval.novelty import NoveltyCalibrator
+from vestige.schema import WorldState
 
 VECTOR_DIM = 16
 BASE_MS = 1_700_000_000_000
@@ -137,7 +137,7 @@ def run_harness(
     output_path: Path | None = None,
 ) -> dict[str, Any]:
     """Run the proof harness and optionally write a JSON artifact."""
-    client = LocalLociClient(vector_size=VECTOR_DIM, epoch_size_ms=1_000, decay_lambda=0)
+    client = LocalVestigeClient(vector_size=VECTOR_DIM, epoch_size_ms=1_000, decay_lambda=0)
     states = make_patrol_trace(trace_points)
 
     insert_start = time.perf_counter()
@@ -297,7 +297,7 @@ def format_markdown(result: dict[str, Any]) -> str:
 
     lines = [
         "",
-        "## LOCI World-Model Harness",
+        "## Vestige World-Model Harness",
         "",
         (
             f"Configuration: n={result['config']['trace_points']}, "
@@ -335,7 +335,7 @@ def _default_output_path() -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run the LOCI world-model proof harness")
+    parser = argparse.ArgumentParser(description="Run the Vestige world-model proof harness")
     parser.add_argument("--quick", action="store_true", help="Use a smaller trace for fast CI")
     parser.add_argument("--trace-points", type=int, default=DEFAULT_TRACE_POINTS)
     parser.add_argument("--horizon-steps", type=int, default=DEFAULT_HORIZON_STEPS)

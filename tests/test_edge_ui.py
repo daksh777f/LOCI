@@ -11,8 +11,8 @@ pytest.importorskip("fastapi")
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from loci.edge.sim import Fleet  # noqa: E402
-from loci.edge.ui import create_app  # noqa: E402
+from vestige.edge.sim import Fleet  # noqa: E402
+from vestige.edge.ui import create_app  # noqa: E402
 
 
 @pytest.fixture

@@ -1,6 +1,6 @@
-# LOCI MCP Server
+# Vestige MCP Server
 
-`loci-mcp` exposes LOCI as a **spatial memory for AI agents** over the
+`vestige-mcp` exposes Vestige as a **spatial memory for AI agents** over the
 [Model Context Protocol](https://modelcontextprotocol.io). Any MCP client
 (Claude Desktop, Claude Code, or your own agent) gets five tools to store
 embeddings with *where* and *when* they were observed, recall them by
@@ -10,7 +10,7 @@ trajectories.
 ## Install
 
 ```bash
-pip install "loci-stdb[mcp] @ git+https://github.com/daksh777f/LOCI.git"
+pip install "vestige-robotics[mcp] @ git+https://github.com/daksh777f/Vestige.git"
 ```
 
 The `mcp` extra pulls in the official MCP Python SDK (`mcp>=1.2,<2`).
@@ -18,9 +18,9 @@ The `mcp` extra pulls in the official MCP Python SDK (`mcp>=1.2,<2`).
 ## Run
 
 ```bash
-loci-mcp            # stdio transport; this is what MCP clients launch
-loci-mcp --help     # print usage and exit (nothing starts)
-python -m loci.mcp  # equivalent to loci-mcp
+vestige-mcp            # stdio transport; this is what MCP clients launch
+vestige-mcp --help     # print usage and exit (nothing starts)
+python -m vestige.mcp  # equivalent to vestige-mcp
 ```
 
 The server speaks MCP on stdin/stdout, so it is normally launched *by* the
@@ -30,16 +30,16 @@ MCP client (see the config snippets below), not by hand.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `LOCI_MCP_MODE` | `local` | Backend: `local` (in-memory, zero infra), `qdrant` (persistent, needs a Qdrant server), or `cloud` (LOCI Cloud API). |
+| `VESTIGE_MCP_MODE` | `local` | Backend: `local` (in-memory, zero infra), `qdrant` (persistent, needs a Qdrant server), or `cloud` (Vestige Cloud API). |
 | `QDRANT_URL` | `http://localhost:6333` | Qdrant URL, used in `qdrant` mode. |
-| `LOCI_CLOUD_URL` | — | LOCI Cloud base URL. **Required** in `cloud` mode. |
-| `LOCI_API_KEY` | — | API key. **Required** in `cloud` mode; also passed to Qdrant in `qdrant` mode if set. |
-| `LOCI_VECTOR_SIZE` | `512` | Embedding dimensionality. Every `vector` argument must have exactly this many components. |
-| `LOCI_EPOCH_SIZE_MS` | `5000` | Logical epoch width in milliseconds (consolidation granularity + Hilbert t-normalisation). |
-| `LOCI_DISTANCE` | `cosine` | Distance metric: `cosine`, `dot`, or `euclidean`. |
-| `LOCI_SCENE_ID` | `default` | Scene used when a tool call omits `scene_id`. |
+| `VESTIGE_CLOUD_URL` | — | Vestige Cloud base URL. **Required** in `cloud` mode. |
+| `VESTIGE_API_KEY` | — | API key. **Required** in `cloud` mode; also passed to Qdrant in `qdrant` mode if set. |
+| `VESTIGE_VECTOR_SIZE` | `512` | Embedding dimensionality. Every `vector` argument must have exactly this many components. |
+| `VESTIGE_EPOCH_SIZE_MS` | `5000` | Logical epoch width in milliseconds (consolidation granularity + Hilbert t-normalisation). |
+| `VESTIGE_DISTANCE` | `cosine` | Distance metric: `cosine`, `dot`, or `euclidean`. |
+| `VESTIGE_SCENE_ID` | `default` | Scene used when a tool call omits `scene_id`. |
 
-Configuration is validated at startup: `loci-mcp` exits with a clear message
+Configuration is validated at startup: `vestige-mcp` exits with a clear message
 on stderr (exit code 2) if, say, `cloud` mode is missing its URL or key.
 
 > **Persistence caveat — read this before trusting `local` mode with
@@ -48,7 +48,7 @@ on stderr (exit code 2) if, say, `cloud` mode is missing its URL or key.
 > Desktop does on every app restart), **everything is forgotten**. It is
 > perfect for experimentation and per-session scratch memory. For durable
 > memory across sessions, run Qdrant (`docker run -p 6333:6333
-> qdrant/qdrant`) and set `LOCI_MCP_MODE=qdrant`.
+> qdrant/qdrant`) and set `VESTIGE_MCP_MODE=qdrant`.
 
 ## Claude Desktop
 
@@ -57,11 +57,11 @@ Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
 ```json
 {
   "mcpServers": {
-    "loci-memory": {
-      "command": "loci-mcp",
+    "vestige-memory": {
+      "command": "vestige-mcp",
       "env": {
-        "LOCI_MCP_MODE": "local",
-        "LOCI_VECTOR_SIZE": "512"
+        "VESTIGE_MCP_MODE": "local",
+        "VESTIGE_VECTOR_SIZE": "512"
       }
     }
   }
@@ -71,7 +71,7 @@ Add to `claude_desktop_config.json` (Settings → Developer → Edit Config):
 ## Claude Code
 
 ```bash
-claude mcp add loci-memory --env LOCI_MCP_MODE=local -- loci-mcp
+claude mcp add vestige-memory --env VESTIGE_MCP_MODE=local -- vestige-mcp
 ```
 
 or in `.mcp.json`:
@@ -79,11 +79,11 @@ or in `.mcp.json`:
 ```json
 {
   "mcpServers": {
-    "loci-memory": {
-      "command": "loci-mcp",
+    "vestige-memory": {
+      "command": "vestige-mcp",
       "env": {
-        "LOCI_MCP_MODE": "local",
-        "LOCI_VECTOR_SIZE": "512"
+        "VESTIGE_MCP_MODE": "local",
+        "VESTIGE_VECTOR_SIZE": "512"
       }
     }
   }
@@ -91,7 +91,7 @@ or in `.mcp.json`:
 ```
 
 For a durable setup, switch the env block to
-`{"LOCI_MCP_MODE": "qdrant", "QDRANT_URL": "http://localhost:6333"}`.
+`{"VESTIGE_MCP_MODE": "qdrant", "QDRANT_URL": "http://localhost:6333"}`.
 
 ## Tools
 
@@ -102,7 +102,7 @@ timestamps are Unix milliseconds.
 ### `remember(vector, x, y, z, timestamp_ms=None, scene_id=None, metadata=None)`
 
 Store an observation: an embedding plus where and when it was seen.
-`timestamp_ms` defaults to now; `scene_id` defaults to `LOCI_SCENE_ID`;
+`timestamp_ms` defaults to now; `scene_id` defaults to `VESTIGE_SCENE_ID`;
 `metadata` is any JSON object, stored verbatim and returned on recall.
 
 ```json
@@ -165,7 +165,7 @@ when the memory is empty or the backend cannot report them cheaply.
 
 ### No `forget` tool
 
-The LOCI client API has no safe targeted-deletion primitive (retention
+The Vestige client API has no safe targeted-deletion primitive (retention
 purging is an internal, cutoff-based, policy-driven mechanism), so the server
 ships no `forget` tool rather than a misleading stub.
 

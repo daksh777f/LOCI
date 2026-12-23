@@ -1,4 +1,4 @@
-# Loci Roadmap
+# Vestige Roadmap
 
 ## v0.1 — Foundation
 
@@ -6,14 +6,14 @@
 - [x] Hilbert curve spatial encoding (4D)
 - [x] Temporal epoch model (since superseded: epochs are now purely logical
       over the bounded two-collection layout)
-- [x] LociClient: insert, insert_batch, query
+- [x] VestigeClient: insert, insert_batch, query
 - [x] Predict-then-retrieve primitive
 - [x] Temporal decay scoring
 - [x] Basic test suite
 
 ## v0.2 — Robustness
 
-- [x] AsyncLociClient with concurrent search execution
+- [x] AsyncVestigeClient with concurrent search execution
 - [x] Causal chain linking in insert and insert_batch
 - [x] Configurable distance metrics (cosine, dot, euclidean)
 - [x] Input validation (confidence, timestamps, spatial bounds)
@@ -39,7 +39,7 @@ Direction set by [RFC-0001](docs/RFC-0001-memory-for-world-models.md)
 
 - [x] Memory consolidation v1 — episodic→semantic aging on all three clients
       (`ConsolidationPolicy`; RFC-0001 R1)
-- [x] MCP server — spatial memory for agents (`loci-stdb[mcp]`, `loci-mcp`;
+- [x] MCP server — spatial memory for agents (`vestige-robotics[mcp]`, `vestige-mcp`;
       RFC-0001 P2)
 - [x] Consolidation for the Qdrant clients (sync + async)
 - [ ] Multi-tier consolidation fidelity curves (raw → k-centroids → scene digest)
@@ -55,7 +55,7 @@ Direction set by [RFC-0001](docs/RFC-0001-memory-for-world-models.md)
 Meet physical-AI builders where they already work. See
 [CONTRIBUTING.md](CONTRIBUTING.md#where-to-start).
 
-- [x] MCP server for LLM agents (`loci-mcp`)
+- [x] MCP server for LLM agents (`vestige-mcp`)
 - [x] World-model adapters: V-JEPA 2, DreamerV3, generic numpy/torch
 - [ ] ROS 2 node (odometry + camera embeddings → memories; recall/novelty services)
 - [ ] LeRobot dataset loader + policy-memory example
@@ -72,11 +72,11 @@ Planned Refactors"):
       (`{prefix}loci_data` + `{prefix}loci_summary`) with payload-indexed
       timestamps and Hilbert buckets; epochs are now purely logical and every
       operation is O(1) in collection count. Existing per-epoch deployments
-      migrate with `loci migrate-layout`
+      migrate with `vestige migrate-layout`
 - [ ] Shared client core — extract common query planning, filter construction,
       and result assembly to eliminate the ~77% duplicated logic across
-      `LociClient` / `AsyncLociClient` / `LocalLociClient`
-- [ ] loci-core distribution — register `loci-core` on PyPI and publish maturin
+      `VestigeClient` / `AsyncVestigeClient` / `LocalVestigeClient`
+- [ ] vestige-core distribution — register `vestige-core` on PyPI and publish maturin
       wheels (restoring a safe `[native]` extra), or commit to the local-only
       dependency-group install path
 
@@ -86,4 +86,4 @@ Planned Refactors"):
 - [x] Authentication and multi-tenancy (cloud API: API keys, per-tenant namespaces, rate limits)
 - [ ] Observability (OpenTelemetry traces, Prometheus metrics)
 - [ ] Helm chart for Kubernetes deployment
-- [ ] Publish to PyPI under a name of its own (`loci-stdb` there comes from another repository)
+- [ ] Publish to PyPI under a name of its own (`vestige-robotics` there comes from another repository)

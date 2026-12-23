@@ -1,7 +1,7 @@
-"""Integration tests for the LOCI REST API server (server.py).
+"""Integration tests for the Vestige REST API server (server.py).
 
 Uses httpx + FastAPI TestClient so no real Qdrant instance is needed — the
-LociClient is monkey-patched at the module level before the app is imported.
+VestigeClient is monkey-patched at the module level before the app is imported.
 
 The root ``server.py`` is loaded by explicit file path under a private module
 name: the cloud test suite (cloud/tests/conftest.py) puts ``cloud/api`` on
@@ -21,7 +21,7 @@ from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 
-from loci.schema import ScoredWorldState, WorldState
+from vestige.schema import ScoredWorldState, WorldState
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -35,21 +35,21 @@ _MODULE_NAME = "loci_root_rest_server"
 
 def _make_client() -> tuple[TestClient, Any, MagicMock]:
     """Return a TestClient with the root server freshly loaded at VECTOR_SIZE=4."""
-    mock_loci_client = MagicMock()
-    mock_loci_client.return_value.insert.return_value = "test-uuid-1234"
-    mock_loci_client.return_value.query.return_value = []
-    mock_loci_client.return_value.query_scored.return_value = []
+    mock_vestige_client = MagicMock()
+    mock_vestige_client.return_value.insert.return_value = "test-uuid-1234"
+    mock_vestige_client.return_value.query.return_value = []
+    mock_vestige_client.return_value.query_scored.return_value = []
 
     with (
-        patch.dict("os.environ", {"LOCI_VECTOR_SIZE": str(VECTOR_SIZE)}),
-        patch("loci.LociClient", mock_loci_client),
+        patch.dict("os.environ", {"VESTIGE_VECTOR_SIZE": str(VECTOR_SIZE)}),
+        patch("vestige.VestigeClient", mock_vestige_client),
     ):
         spec = importlib.util.spec_from_file_location(_MODULE_NAME, _SERVER_PATH)
         assert spec is not None and spec.loader is not None
         srv = importlib.util.module_from_spec(spec)
         sys.modules[_MODULE_NAME] = srv
         spec.loader.exec_module(srv)
-        return TestClient(srv.app), srv, mock_loci_client.return_value
+        return TestClient(srv.app), srv, mock_vestige_client.return_value
 
 
 def _insert_payload(**overrides: Any) -> dict[str, Any]:
@@ -102,7 +102,7 @@ class TestGetClientSingleton:
                 built.append(self)
 
         results: list[object] = []
-        with patch.object(srv, "LociClient", _SlowClient):
+        with patch.object(srv, "VestigeClient", _SlowClient):
 
             def _get() -> None:
                 barrier.wait()

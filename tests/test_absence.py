@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from loci.spatial.absence import AbsenceRule, Answer, LowScoreEvidence, choose_threshold
+from vestige.spatial.absence import AbsenceRule, Answer, LowScoreEvidence, choose_threshold
 
 DENSITY = {"cup": 0.05, "sofa": 0.3}  # per square metre
 

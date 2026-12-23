@@ -9,7 +9,7 @@
 ## How was it tested?
 
 - [ ] `pytest tests/` passes
-- [ ] `ruff check loci/ tests/` and `ruff format --check loci/ tests/` pass
-- [ ] `mypy loci/` passes
+- [ ] `ruff check vestige/ tests/` and `ruff format --check vestige/ tests/` pass
+- [ ] `mypy vestige/` passes
 - [ ] New behaviour is covered by tests
 - [ ] Docs / README / CHANGELOG updated if user-facing behaviour changed

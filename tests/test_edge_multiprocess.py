@@ -65,15 +65,15 @@ def _device(base: str, name: str):
 
 def test_node_survives_outage_and_kill_minus_9_and_its_backlog_reaches_the_cloud(tmp_path):
     env = {**os.environ, "PYTHONPATH": str(ROOT)}
-    env.pop("LOCI_QDRANT_URL", None)
+    env.pop("VESTIGE_QDRANT_URL", None)
     port = _port()
     base = f"http://127.0.0.1:{port}"
     ui = subprocess.Popen(
-        [sys.executable, "-m", "loci.edge.ui", "--port", str(port), "--no-autosync"],
+        [sys.executable, "-m", "vestige.edge.ui", "--port", str(port), "--no-autosync"],
         cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
     )  # fmt: skip
     node_cmd = [
-        sys.executable, "-m", "loci.edge.node", "--name", "robot-c", "--cloud", base,
+        sys.executable, "-m", "vestige.edge.node", "--name", "robot-c", "--cloud", base,
         "--data", str(tmp_path / "robot-c"), "--interval", "0.2",
     ]  # fmt: skip
     node = None
@@ -117,7 +117,7 @@ def test_node_survives_outage_and_kill_minus_9_and_its_backlog_reaches_the_cloud
         ui.wait(timeout=15)
 
     # With both processes stopped, check the node's own shard against what the cloud received.
-    from loci.edge import EdgeMemoryStore
+    from vestige.edge import EdgeMemoryStore
 
     store = EdgeMemoryStore(tmp_path / "robot-c" / "shard", 64, "robot-c")
     states = store.states()
