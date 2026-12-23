@@ -18,6 +18,11 @@ The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Not renamed on purpose:** stored collections (`loci_data`, `loci_summary`), API keys (`loci_...`) and
   the deployed service `loci-api`. Existing memories and keys stay valid.
 
+### Removed
+- `research/`, a general tool for experiments with language models, with its tests and the extra
+  `research`. It had nothing to do with the memory.
+- `docs/PROJECT_REVIEW-2026-07.md`, a review of an old state of the code.
+
 ### Changed — BREAKING
 - **Storage layout: bounded two-collection design** (RFC-0001 P1). Each
   tenant/store now uses exactly two collections — `{prefix}loci_data` for raw
