@@ -160,7 +160,11 @@ class AbsenceRule:
     """Below this share of the place observed, the answer is never *no*."""
 
     def answer(self, label: str, top_score: float, seen_fraction: float, area_m2: float) -> Answer:
-        """``top_score``: the highest score the detector gave ``label`` in the place and time."""
+        """``top_score``: the highest score the detector gave ``label`` in the place and time.
+
+        Estimated positions are off by some decimetres. Do not trust a *no* when a confident
+        detection of ``label`` lies just outside the place: check that before calling.
+        """
         if top_score >= self.detection:
             return Answer.YES
         if seen_fraction < self.min_seen or label not in self.evidence.density:

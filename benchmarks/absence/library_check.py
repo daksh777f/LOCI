@@ -7,8 +7,14 @@ form that works for places of any size: a density per square metre for each clas
 development rooms, threshold from the calibration rooms, measured on the test rooms.
 
 Written after the test run, and run twice. The first version ignored the size of the place and had
-fewer useful Nos (D-FINE 46.0 %, OWL-ViT 32.8 %). The density was then chosen by cross-validation
-inside the development rooms. So these numbers are a check of the code, not an independent test.
+fewer useful Nos (D-FINE 46.0 %, OWL-ViT 32.8 %; copied below from that run, its code is not in the
+history). Comparing variants on the calibration rooms showed that the size was missing. The density
+was then chosen by cross-validation inside the development rooms. So these numbers are a check of
+the code, not an independent test, and the calibration rooms had been looked at before they set the
+threshold.
+
+``AbsenceRule`` knows one score per place. As in the benchmark, this script also refuses a No when a
+confident detection lies just outside the place. A caller has to do the same to get these numbers.
 """
 
 from __future__ import annotations
