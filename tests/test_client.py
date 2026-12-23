@@ -132,7 +132,7 @@ class TestEnsureCollection:
         client._ensure_data_collection()
 
         assert client._collection_ready["loci_data"]
-        # The race winner creates the indexes, not us.
+        # The race winner creates the indexes, not this client.
         mock_qdrant.create_payload_index.assert_not_called()
 
     def test_concurrent_threads_race_single_create(self, client, mock_qdrant):

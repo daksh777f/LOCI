@@ -12,7 +12,7 @@ LOCI's own reproducible benchmarks (`benchmarks/results/latest.json`) say someth
 uncomfortable and clarifying: **as a pure spatial pre-filter, the Hilbert bucket layer
 often loses to naive Qdrant float-range filters** (3.7–5× slower on tight spatial at
 small N; ~2× faster only on combined tight spatial+temporal at 10k+). Competing with
-Qdrant, Milvus, and LanceDB at the filter layer is a race we do not win by being a
+Qdrant, Milvus, and LanceDB at the filter layer is a race LOCI does not win by being a
 middleware on top of one of them.
 
 What no general vector database has is LOCI's **semantics layer**:
@@ -82,7 +82,7 @@ No standard benchmark exists for what LOCI does. Define it:
   pip-installable suite others can run against *their* stores.
 - **Effort:** ~4–6 wk for v1 with three datasets.
 - **Success metric:** at least one external system evaluated on it by someone who
-  isn't us.
+  isn't LOCI.
 
 ### R4. Adaptive query planner — make the filter layer stop losing
 IDD-58's real finding: contiguous **Hilbert range runs** can replace 65k-ID

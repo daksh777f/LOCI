@@ -12,17 +12,17 @@ Two numbers describe a rule. **Useful No**: of the places without the object, th
 **Wrong No**: of the places *with* the object, the share that get a No. Wrong No is not the share of
 the Nos that are wrong; that would also depend on how many places are empty.
 
-## What speaks against us
+## What speaks against my rule
 
-1. **Our rule is not shown to be better than a published idea.** ECROM's evidence term (arXiv
+1. **My rule is not shown to be better than a published idea.** ECROM's evidence term (arXiv
    2610.00330) weighs the detector's low scores by how much of the place was observed. Once it also
-   knows how common each class is, our rule `soft_evidence` gains +1.0 points [-0.9, +4.3]. That is no
-   measurable difference, and no proof that they are equal. The term is our own implementation on our
+   knows how common each class is, my rule `soft_evidence` gains +1.0 points [-0.9, +4.3]. That is no
+   measurable difference, and no proof that they are equal. The term is my own implementation on my
    features, not the authors' system.
 2. **The gain from low scores is small.** See H1: 3.0 points at 5 % wrong No, and nothing measurable at
    10 %.
 3. **The bound holds for the average, not for each class.** The threshold is set for at most 10 % wrong
-   No. With D-FINE and our rule the average over rooms is 7.6 %, but washers get 20.3 %, ovens 18.8 % and
+   No. With D-FINE and my rule the average over rooms is 7.6 %, but washers get 20.3 %, ovens 18.8 % and
    monitors 17.7 %. Seven of the 14 classes that occur are above 10 %. These class rates pool overlapping
    queries, some from few rooms, and have no intervals. They were not computed for the library's rule.
 4. **Some "empty" places are not empty.** See the check by eye below.
@@ -34,7 +34,7 @@ the Nos that are wrong; that would also depend on how many places are empty.
 |---|---|---|
 | **H1.** Low scores add to knowing where the camera looked (useful No at 5 % wrong No, mean of two detectors) | +3.0 points [+0.7, +5.7] | supported, small |
 | **H2.** Counting frames as independent looks understates misses at least twofold | D-FINE 11.9 times [7.4, 17.3]; OWL-ViT 11.5 times [5.9, 18.8] | supported for both |
-| **S1.** Our rule against ECROM's term plus class frequency | +1.0 points [-0.9, +4.3] | no difference shown |
+| **S1.** My rule against ECROM's term plus class frequency | +1.0 points [-0.9, +4.3] | no difference shown |
 
 At 10 % wrong No the gain of H1 is +0.6 [-0.7, +2.4]. At the threshold that a user would set on the
 calibration rooms, it is not visible either (last table of this section).
@@ -43,15 +43,15 @@ Per detector, useful No at 5 % wrong No:
 
 | | D-FINE | OWL-ViT |
 |---|---|---|
-| H1: ours minus `learned_coverage` | +2.2 [+0.5, +5.4] | +3.9 [-0.4, +7.8] |
-| S1: ours minus ECROM's term + class | +2.1 [+0.0, +5.2] | -0.1 [-3.0, +4.9] |
+| H1: mine minus `learned_coverage` | +2.2 [+0.5, +5.4] | +3.9 [-0.4, +7.8] |
+| S1: mine minus ECROM's term + class | +2.1 [+0.0, +5.2] | -0.1 [-3.0, +4.9] |
 
 For OWL-ViT alone the interval of H1 includes 0. The area under the curve, the other registered
 measure, moves by +0.2 [+0.0, +0.4] for H1.
 
 | Rule at the calibrated threshold | D-FINE useful / wrong No | OWL-ViT useful / wrong No |
 |---|---|---|
-| `soft_evidence` (ours) | 61.2 % / 7.6 % | 50.5 % / 6.5 % |
+| `soft_evidence` (mine) | 61.2 % / 7.6 % | 50.5 % / 6.5 % |
 | ECROM's term + class | 61.2 % / 7.8 % | 50.6 % / 6.7 % |
 | `learned_coverage` (no scores) | 60.7 % / 7.9 % | 51.4 % / 7.7 % |
 | ECROM's term alone | 48.3 % / 6.8 % | 39.0 % / 6.6 % |
@@ -66,19 +66,19 @@ rule.
 
 ![Correct Nos gained over each other rule](../benchmarks/results/absence_gains.svg)
 
-Our rule does beat the simpler ones: ECROM's term alone by 10.1 points [7.3, 13.9], the share of the
+My rule does beat the simpler ones: ECROM's term alone by 10.1 points [7.3, 13.9], the share of the
 place seen by 14.9 [11.3, 18.9] and independent looks by 11.3 [8.4, 15.0]. ECROM's term with class
-frequency is at the same level as ours, so this is not an advantage of our rule in particular.
+frequency is at the same level as mine, so this is not an advantage of my rule in particular.
 
 **Where the camera looked matters.** `score_and_class` knows the scores and the class but not how much of
-the place was seen. Our rule beats it by 6.4 points [5.0, 9.8], and with both detectors. The plan said
+the place was seen. My rule beats it by 6.4 points [5.0, 9.8], and with both detectors. The plan said
 that a tie here would mean that coverage adds little; it adds a lot.
 
 ## The main finding: many looks do not multiply
 
 A common way to turn "seen 30 times, never detected" into a probability is to multiply the chance of a
-miss per frame. We fitted that chance on development rooms, from distance, visible size, the
-share not blocked, the share inside the image, and class. Then we took the cases in the test rooms where the product says "at most 5 %
+miss per frame. I fitted that chance on development rooms, from distance, visible size, the
+share not blocked, the share inside the image, and class. Then I took the cases in the test rooms where the product says "at most 5 %
 likely to be missed".
 
 ![Predicted and observed misses](../benchmarks/results/absence_misses.svg)
@@ -158,7 +158,7 @@ from any annotated object of the class. A random 48 of those were looked at
 ([`absence_audit.json`](../benchmarks/results/absence_audit.json)). The meaning of each verdict was
 written down before any test picture was seen:
 
-| What the picture shows | Author | AI model |
+| What the picture shows | Me | AI model |
 |---|---|---|
 | Something else: a detector error | 22 | 20 |
 | An object of the class that is not annotated as that class | 14 | 9 |
@@ -167,21 +167,21 @@ written down before any test picture was seen:
 | Cannot be settled from the picture | 6 | 15 |
 
 So 14 of 48, and at most 20, are real objects that the ground truth calls absent. The AI model, which
-judged first, found 9 and at most 24. We use the author's verdicts.
+judged first, found 9 and at most 24. I use my own verdicts.
 
-* The author of this study judged the pictures, not an independent person. The form
+* I judged the pictures myself; no independent person did. The form
   ([`judge.py`](../benchmarks/absence/judge.py)) did not show the model's verdicts or the detector's
   score. It showed more than the model saw: full-size pictures, a close-up, and the room about one
   second before and after.
-* The author said what is in the box. Whether an annotated object is there was settled by geometry: the
+* I said what is in the box. Whether an annotated object is there was settled by geometry: the
   form asked about it only at the 6 places where the drawing of one overlaps the detection. This test
   was added after the pictures had been seen. Rays through each detection give the same answer at all 48
   places.
 * The two give the same verdict at 27 of the 48 places, and at 24 of the 30 where both settled on one.
-* It was the author's second try. On the first form, 30 places were called annotated, and at 24 of them
-  no annotated box was drawn at the detection. The form asked two things in one question. We replaced it and
+* It was my second try. On the first form, 30 places were called annotated, and at 24 of them
+  no annotated box was drawn at the detection. The form asked two things in one question. I replaced it and
   did not use those verdicts; the result file keeps them.
-* The plan was to sample regions. We sampled detections instead, because one detection makes many
+* The plan was to sample regions. I sampled detections instead, because one detection makes many
   overlapping regions look wrong.
 * At these places no rule can say No, because a confident detection rules it out. So they lower the
   useful Nos of every rule and cannot create the gain in H1.
@@ -204,8 +204,8 @@ judged first, found 9 and at most 24. We use the author's verdicts.
 
 The parts are known. ECROM weighs low scores by observation; the dependence between looks at one object
 was modelled for active object detection by Velez et al. (arXiv 1401.4612); the threshold is conformal
-risk control (arXiv 2208.02814). In our search we did not find a comparison of these evidence rules on
-real recordings with annotated empty places. Section 1 of the plan lists what we read.
+risk control (arXiv 2208.02814). In my search I did not find a comparison of these evidence rules on
+real recordings with annotated empty places. Section 1 of the plan lists what I read.
 
 ## Reproduce
 
@@ -213,3 +213,8 @@ The ARKitScenes licence must be accepted first. `benchmarks/absence/process_room
 rooms and runs the detectors, `features.py` computes the evidence, `evaluate.py test` is the registered
 run. `report.py`, `figure.py`, `why_missed.py`, `plain_no.py`, `audit.py`, `judge.py` and
 `library_check.py` make the rest. Dataset images are not in this repository.
+
+## Next steps from here
+
+* [Test your own rule](../benchmarks/absence/README.md) on the same questions with one command.
+* [Where to look again](SECOND_LOOK.md): what these recordings say about choosing the next place to check.

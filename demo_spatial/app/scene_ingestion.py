@@ -335,7 +335,7 @@ class SceneIngestion:
         """Estimate depth at (cx, cy) by interpolating the nearest LiDAR grid sample.
 
         The depth_samples dict maps 3x3 grid keys (tl, tc, tr, ml, mc, mr, bl, bc, br)
-        to depth values in meters. We pick the nearest sample to the detection center.
+        to depth values in meters. Picks the nearest sample to the detection center.
         """
         if not depth_samples:
             return None

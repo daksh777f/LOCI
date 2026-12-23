@@ -134,7 +134,7 @@ def interval(x: np.ndarray) -> list[float]:
 
 
 def compare(rooms: list[dict]) -> dict:
-    """Every rule on its own, and ours minus each rival on the same resampled rooms."""
+    """Every rule on its own, and mine minus each rival on the same resampled rooms."""
     rng = np.random.default_rng(SEED)
     present = [r["present"] for r in rooms]
     c: dict[str, Curves] = {k: curves([r["s"][k] for r in rooms], present) for k in rooms[0]["s"]}

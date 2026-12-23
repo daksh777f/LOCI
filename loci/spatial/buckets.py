@@ -1,7 +1,7 @@
 """Bucket ID computation and range expansion for spatial queries.
 
 Given a spatial bounding box, compute the set of Hilbert bucket IDs
-that intersect it so we can use a ``MatchAny`` filter in Qdrant.
+that intersect it so that the query can use a ``MatchAny`` filter in Qdrant.
 """
 
 from __future__ import annotations

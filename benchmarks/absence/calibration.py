@@ -1,4 +1,4 @@
-"""Is "we looked k times and saw nothing" worth what the arithmetic says?
+"""Is "I looked k times and saw nothing" worth what the arithmetic says?
 
 Real annotated objects only: for every object and window in which it was in view, the predicted
 chance that the detector misses it throughout, against what happened. Repeated with frames thinned

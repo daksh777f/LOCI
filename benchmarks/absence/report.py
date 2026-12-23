@@ -36,7 +36,7 @@ def table(head: list[str], rows: list[list[str]]) -> str:
 
 def verdict(r: dict) -> str:
     if r["ci"][0] > 0:
-        return "ours better"
+        return "mine better"
     return "rival better" if r["ci"][1] < 0 else "no difference shown"
 
 
@@ -54,7 +54,7 @@ def report(d: dict) -> str:
         "Intervals are 95 %, from resampling rooms. All numbers are percentages; differences are "
         "in percentage points. Wrong No: share of the places with the object that get a No. "
         "Useful No: share of the places without it that get a No.",
-        "## Ours (`soft_evidence`) minus each rival, mean of the two detectors",
+        "## My rule (`soft_evidence`) minus each rival, mean of the two detectors",
     ]
     gain = d["ours_minus_rival_mean_of_detectors"]
     out.append(

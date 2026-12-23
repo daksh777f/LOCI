@@ -146,7 +146,7 @@ client.insert(ws)
 
 For a physical robot running on Orange Pi 5:
 
-1. Install LOCI: `pip install loci-stdb`
+1. Install LOCI: `pip install git+https://github.com/daksh777f/LOCI.git`
 2. Run Qdrant locally: `docker run -p 6333:6333 qdrant/qdrant`
 3. Use the generic adapter with your robot's sensor pipeline:
 

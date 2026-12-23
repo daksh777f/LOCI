@@ -365,7 +365,7 @@ async function checkLiDAR() {
       return;
     }
     // Check if depth-sensing is available (indicates LiDAR hardware)
-    // We don't start a session yet -- just mark as available
+    // No session is started yet -- just mark as available
     depthSensingSupported = true;
     setPill('lidar', 'warn', 'Available');
     document.getElementById('btn-ar').classList.add('active');
@@ -504,7 +504,7 @@ async function captureAndSend() {
   const payload = { image_b64: b64 };
 
   // If LiDAR depth is available, sample depth at detection points
-  // We'll include a depth_map_sample for the center and key regions
+  // Include a depth_map_sample for the center and key regions
   if (hasLiDAR && xrDepthInfo) {
     const depthSamples = {};
     const grid = [

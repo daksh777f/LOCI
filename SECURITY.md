@@ -13,7 +13,7 @@
 
 To report a security issue, use GitHub private vulnerability reporting: open a [GitHub Security Advisory](https://github.com/daksh777f/LOCI/security/advisories/new) with a description of the issue and steps to reproduce. Reports filed there are visible only to the maintainers.
 
-We will acknowledge your report within **48 hours** and aim to release a fix within **14 days** for critical issues, depending on complexity.
+I will acknowledge your report within **48 hours** and aim to release a fix within **14 days** for critical issues, depending on complexity.
 
 Please include:
 
@@ -21,4 +21,4 @@ Please include:
 - Steps to reproduce or a proof-of-concept (if safe to share).
 - Any suggested mitigations.
 
-We ask that you keep the issue confidential until a fix has been released and announced.
+I ask that you keep the issue confidential until a fix has been released and announced.

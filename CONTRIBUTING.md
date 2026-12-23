@@ -32,7 +32,7 @@ first project:
 - **Benchmarks**: the world-model memory benchmark described in
   [RFC-0001](docs/RFC-0001-memory-for-world-models.md) (R3).
 
-Open an issue with the **Integration proposal** template first so we can agree
+Open an issue with the **Integration proposal** template first so that you and I can agree
 on the shape. Smaller fixes (docs, examples, bugs) are always welcome without
 prior discussion.
 
@@ -45,7 +45,7 @@ uvicorn demo.app.main:app   # http://localhost:8000
 
 ## Submitting changes
 
-- Open an issue before starting non-trivial work so we can discuss the approach.
+- Open an issue before starting non-trivial work so that you and I can discuss the approach.
 - Create a branch from `main` with a descriptive name (e.g. `fix/cors-config`).
 - Keep commits focused; one logical change per commit.
 - Add or update tests for any new behaviour.

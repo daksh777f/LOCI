@@ -1,5 +1,8 @@
 # Pre-registration: sightline memory
 
+> On 23 December 2026, after the test, I changed "we" to "I" on this page. The text as it was registered
+> is in commit [`3a3af20`](https://github.com/daksh777f/LOCI/commit/3a3af20).
+
 Registered 2026-12-23, before any depth image was downloaded and before any code was run.
 Results go to `docs/SIGHTLINE_RESULTS.md`, including the ones that fail.
 
@@ -13,7 +16,7 @@ cannot tell two very different answers apart:
 * **Looked, and nothing matched.** Evidence of absence.
 * **Never looked.** No evidence at all.
 
-We test whether a few dozen bytes per memory are enough to answer "which memories saw this box in
+I test whether a few dozen bytes per memory are enough to answer "which memories saw this box in
 this time window, and how much of the box was seen?"
 
 ## 2. What is already known, and not claimed here
@@ -29,7 +32,7 @@ this time window, and how much of the box was seen?"
 * Free-space carving in occupancy mapping, which fuses views into one map.
 
 The candidate contribution is narrower: a retrospective, occlusion-aware, time-windowed coverage
-query as a retrieval operation of the memory store. We have not found it in the work above. That is
+query as a retrieval operation of the memory store. I have not found it in the work above. That is
 the result of a short search, not proof that it does not exist.
 
 ## 3. Data
@@ -76,7 +79,7 @@ Statistics: mean and 95% Student-t interval over the five query seeds.
 
 F1 compares the returned frames with the frames that looked at B, averaged over queries for which at
 least one frame did. The false-look rate is the share of queries that no frame looked at for which
-the strategy returns a frame. We also report the miss rate and the mean absolute error of the seen
+the strategy returns a frame. I also report the miss rate and the mean absolute error of the seen
 fraction of B.
 
 ## 7. Known limits, stated in advance

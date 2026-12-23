@@ -8,11 +8,11 @@ Date: 2026-12-20. Status: plan. No result in this document is claimed until a re
 
 A robot that asks its memory "what did I see **on the left shelf** **between 9:00 and 9:15** that
 **looks like a red mug**?" needs the nearest memories by meaning *among* the memories inside a 3D box
-and a time window. Every recent robot memory system we found answers that question in pieces.
+and a time window. Every recent robot memory system I found answers that question in pieces.
 
 ## 2. What current robot memory systems do
 
-We read the code or the paper of each system below. Each one indexes meaning, place and time
+I read the code or the paper of each system below. Each one indexes meaning, place and time
 separately. The conjunction "this meaning, in this box, in this window" is left to an LLM that calls
 one tool per axis, or to a filter applied after a vector search.
 
@@ -41,7 +41,7 @@ Range-filtered approximate nearest neighbour search (RFANNS) is an active databa
 * Range-valued attributes (containment and overlap predicates) are studied in
   [arXiv 2605.26474](https://arxiv.org/abs/2605.26474).
 
-We found no RFANNS benchmark built from robot or egocentric trajectories. In such data the filter
+I found no RFANNS benchmark built from robot or egocentric trajectories. In such data the filter
 attributes (where and when) are strongly correlated with the vectors (what was seen): views taken a
 metre apart look alike. The usual RFANNS benchmarks draw attributes that are unrelated to the
 vectors. Correlation changes which search strategy wins, so results from those benchmarks may not
@@ -54,7 +54,7 @@ window, returning the true top-k. LOCI (to be renamed Vestige) should be judged 
 on real robot trajectories, against the strategies robot systems use today and against the strongest
 database baseline.
 
-The contribution we aim for has three parts:
+The contribution I aim for has three parts:
 
 1. **A benchmark.** Compound spatiotemporal queries over real robot trajectories, scored against
    brute force. It measures per-axis retrieval (the ReMEmbR, RAVEN and STAR pattern), post-filtering
@@ -62,7 +62,7 @@ The contribution we aim for has three parts:
 2. **A measured answer to "which filter strategy should a robot memory use?"** This includes the
    possibility that plain payload range filters beat LOCI's Hilbert buckets. The existing
    [NOVELTY.md](NOVELTY.md) already reports range filters 3.7 to 4.9 times faster at 1k to 10k
-   points on a live Qdrant. If that holds at scale, LOCI will route through range filters, and we
+   points on a live Qdrant. If that holds at scale, LOCI will route through range filters, and I
    will say so.
 3. **An engine that returns the exact top-k for compound queries**, runs in-process on a laptop CPU
    (Qdrant Edge), and accepts inserts while it answers queries.
@@ -86,7 +86,7 @@ The contribution we aim for has three parts:
 * Data licences: TUM RGB-D is CC BY 4.0 and needs no account. Datasets that need an account or a
   signed agreement (nuScenes, KITTI, Ego4D, ScanNet, HM3D) need the owner's decision first.
 
-## 7. What we will not claim
+## 7. What I will not claim
 
 * No end-to-end question-answering accuracy, unless an agent is actually run and scored.
 * No "state of the art" claim against KHI, iRangeGraph or WoW. Those are static or single-attribute

@@ -1,6 +1,6 @@
 """Unit tests for SDK cloud mode (LociClient + AsyncLociClient).
 
-The HTTP layer is stubbed — we don't need a live server to verify that the
+The HTTP layer is stubbed — no live server is needed to verify that the
 client routes ``insert``/``query`` through the cloud transport, builds the
 correct request payload, and maps responses back to :class:`WorldState`.
 """

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOCI Demo</title>
+<title>Vestige Demo</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{--bg:#0f0f1a;--panel:#171a27;--panel-alt:#1b2237;--border:#2a2a3e;--text:#e0e0e0;--muted:#95a0b8;--accent:#00bcd4;--accent-soft:#113a45;--red:#ff5757;--green:#5ad17b;--yellow:#ffc857;--blue:#4a6fa5;--gray:#555;--ink:#09131c}
@@ -151,7 +151,7 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
 <div class="header">
   <div class="brand">
     <div class="kicker">Interactive Story Demo</div>
-    <h1>LOCI</h1>
+    <h1>Vestige</h1>
     <div class="subtitle">Memory that remembers what the robot saw, where it saw it, and when it happened.</div>
   </div>
   <div class="header-story">
@@ -168,7 +168,7 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
   <div class="canvas-wrap">
     <div class="story-overlay">
       <div class="section-label">What You Are Seeing</div>
-      <div class="story-title" id="story-title">Start the patrol to let LOCI build memory.</div>
+      <div class="story-title" id="story-title">Start the patrol to let Vestige build memory.</div>
       <div class="story-body" id="story-body">The robot stores each observation as a memory that keeps the visual embedding together with where and when it happened.</div>
       <div class="story-body" id="story-observation">Current view: waiting for live observations.</div>
       <div class="story-next" id="story-next">Next best step: click Build Memory, then let the robot complete part of one aisle.</div>
@@ -185,7 +185,7 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
         <div class="legend-item"><span class="swatch route"></span><span>Upcoming patrol path</span></div>
       </div>
     </div>
-    <div class="canvas-hint" id="canvas-hint"><strong>Start here:</strong> build memory first. Once LOCI has enough memories, the guide buttons will tee up the best interactions automatically.</div>
+    <div class="canvas-hint" id="canvas-hint"><strong>Start here:</strong> build memory first. Once Vestige has enough memories, the guide buttons will tee up the best interactions automatically.</div>
     <canvas id="warehouse" width="600" height="600"></canvas>
   </div>
   <div class="sidebar">
@@ -222,7 +222,7 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
         <button id="guide-anomaly">4. Add a surprise obstacle</button>
         <button id="guide-predict">5. Detect surprises</button>
       </div>
-      <div class="guide-note" id="guide-note">Start the patrol and let LOCI watch one aisle fill up before moving into search and surprise detection.</div>
+      <div class="guide-note" id="guide-note">Start the patrol and let Vestige watch one aisle fill up before moving into search and surprise detection.</div>
     </div>
     <div class="value-grid">
       <div class="value-card">
@@ -231,7 +231,7 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
       </div>
       <div class="value-card">
         <strong>Skip irrelevant history</strong>
-        <span>LOCI narrows the search before ranking, instead of scanning every stored vector.</span>
+        <span>Vestige narrows the search before ranking, instead of scanning every stored vector.</span>
       </div>
       <div class="value-card">
         <strong>Explain surprises</strong>
@@ -251,7 +251,7 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
       <!-- Tab 1: Spatial+Temporal -->
       <div id="tab-spatial" class="tab-panel active">
         <h3>What happened in this area?</h3>
-        <p class="lead">Drag a box over the map to ask LOCI for memories from a place and time window.</p>
+        <p class="lead">Drag a box over the map to ask Vestige for memories from a place and time window.</p>
         <div class="helper-banner">Narrator cue: use this after the robot has finished one stretch of the aisle, so the result feels like browsing a real memory.</div>
         <div class="input-group">
           <label>Time window (seconds from patrol start)</label>
@@ -265,7 +265,7 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
         <div id="spatial-results"></div>
         <details class="explainer">
           <summary><strong>Why this is fast</strong></summary>
-          Traditional vector databases scan every embedding with independent range filters. LOCI narrows space with <strong>Hilbert curve bucketing</strong> and skips irrelevant time windows with <strong>epoch sharding</strong> before ranking memories.
+          Traditional vector databases scan every embedding with independent range filters. Vestige narrows space with <strong>Hilbert curve bucketing</strong> and skips irrelevant time windows with <strong>epoch sharding</strong> before ranking memories.
         </details>
       </div>
 
@@ -273,7 +273,7 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
       <div id="tab-similar" class="tab-panel">
         <h3>What looked like this before?</h3>
         <p class="lead">Click a point on the map to find past moments that look similar nearby.</p>
-        <div class="helper-banner">Narrator cue: this is the easiest way to explain that LOCI remembers both appearance and physical context.</div>
+        <div class="helper-banner">Narrator cue: this is the easiest way to explain that Vestige remembers both appearance and physical context.</div>
         <div class="input-group">
           <label>Search radius (cells): <span id="radius-val">5</span></label>
           <input type="range" id="sim-radius" min="1" max="10" value="5">
@@ -282,14 +282,14 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
         <div id="similar-results"></div>
         <details class="explainer">
           <summary><strong>Why this matters</strong></summary>
-          LOCI combines <strong>vector similarity</strong> with <strong>spatial proximity</strong>. A normal vector DB can rank similar embeddings, but it does not naturally explain <em>what was similar here</em> inside a physical region and time window.
+          Vestige combines <strong>vector similarity</strong> with <strong>spatial proximity</strong>. A normal vector DB can rank similar embeddings, but it does not naturally explain <em>what was similar here</em> inside a physical region and time window.
         </details>
       </div>
 
       <!-- Tab 3: Predict -->
       <div id="tab-predict" class="tab-panel">
         <h3>Is something unexpected ahead?</h3>
-        <p class="lead">Ask LOCI what the robot expects a few steps ahead, then compare that prediction with memory.</p>
+        <p class="lead">Ask Vestige what the robot expects a few steps ahead, then compare that prediction with memory.</p>
         <div class="helper-banner">Narrator cue: add a surprise obstacle first, let the robot get close, then run this step to show the surprise score rise.</div>
         <div class="input-group">
           <label>Steps ahead: <span id="steps-val">10</span></label>
@@ -299,7 +299,7 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
         <div id="predict-results"></div>
         <details class="explainer">
           <summary><strong>Why this matters</strong></summary>
-          LOCI can run a prediction, search relevant memory, and score how surprising the situation is in one flow. High surprise means the robot is seeing something it did not expect from past experience.
+          Vestige can run a prediction, search relevant memory, and score how surprising the situation is in one flow. High surprise means the robot is seeing something it did not expect from past experience.
         </details>
       </div>
 
@@ -354,7 +354,7 @@ canvas{width:min(92vw,600px);height:min(92vw,600px)}
           <text x="162" y="39" text-anchor="middle" fill="#4caf50" font-size="11" font-family="monospace">42</text>
           <text x="10" y="14" fill="#666" font-size="8" font-family="monospace">(x,y,z,t) &rarr; int</text>
         </svg>
-        <p>LOCI maps 4D coordinates to a single integer via space-filling curves. A bounding box becomes one filter: <code>hilbert_r4 IN {ids}</code>.</p>
+        <p>Vestige maps 4D coordinates to a single integer via space-filling curves. A bounding box becomes one filter: <code>hilbert_r4 IN {ids}</code>.</p>
       </div>
       <div class="card">
         <h3>Temporal Sharding</h3>
@@ -549,9 +549,9 @@ function updateNarrativePanels() {
   document.getElementById('guide-route-progress').textContent = `${routeInfo?.route_progress_pct ?? 0}%`;
   document.getElementById('stat-route').textContent = `${routeInfo?.route_progress_pct ?? 0}%`;
 
-  let title = 'Start the patrol to let LOCI build memory.';
+  let title = 'Start the patrol to let Vestige build memory.';
   if (phase === 'warming_up') title = 'The robot is building memory one observation at a time.';
-  if (phase === 'ready') title = currentTab === 'predict' ? 'LOCI can now compare expectations with memory.' : 'LOCI is ready to answer memory questions.';
+  if (phase === 'ready') title = currentTab === 'predict' ? 'Vestige can now compare expectations with memory.' : 'Vestige is ready to answer memory questions.';
   if (phase === 'anomaly_demo') title = 'A surprise is on the route, so anomaly detection has a clear story.';
   if (phase === 'paused' && memoryCount > 0) title = 'The patrol is paused, but the stored memory is still searchable.';
 
@@ -561,7 +561,7 @@ function updateNarrativePanels() {
 
   let nextStep = 'Next best step: click Build Memory, then let the robot complete part of one aisle.';
   if (demoGuide?.next_action === 'warmup') nextStep = `Next best step: keep the patrol running until prediction is ready. ${demoGuide.predict.message}`;
-  if (demoGuide?.next_action === 'show_search') nextStep = 'Next best step: show a place search or a similar moment to explain how LOCI uses memory.';
+  if (demoGuide?.next_action === 'show_search') nextStep = 'Next best step: show a place search or a similar moment to explain how Vestige uses memory.';
   if (demoGuide?.next_action === 'predict') nextStep = demoGuide.anomaly_count ? 'Next best step: run surprise detection while the robot approaches the new obstacle.' : 'Next best step: add a surprise obstacle, then run surprise detection.';
   document.getElementById('story-next').textContent = nextStep;
 
@@ -1046,7 +1046,7 @@ async function runSpatialSearch() {
     const skipped = s.total_points > 0 && s.total_candidates < s.total_points
       ? ((1 - s.total_candidates / s.total_points) * 100).toFixed(0)
       : null;
-    html += `<div class="result-summary">LOCI found <strong>${data.results.length}</strong> visits in this area between <strong>${tStart}s</strong> and <strong>${tEnd}s</strong>.${skipped ? ` It skipped <strong>${skipped}%</strong> of irrelevant memory before ranking the results.` : ''}</div>`;
+    html += `<div class="result-summary">Vestige found <strong>${data.results.length}</strong> visits in this area between <strong>${tStart}s</strong> and <strong>${tEnd}s</strong>.${skipped ? ` It skipped <strong>${skipped}%</strong> of irrelevant memory before ranking the results.` : ''}</div>`;
     html += `<details class="advanced">
       <summary>Show technical details</summary>
       <div class="advanced-inner">
@@ -1063,7 +1063,7 @@ async function runSpatialSearch() {
     for (const r of data.results) {
       html += `<div class="result-item"><span class="pos">(${r.x}, ${r.y})</span> <span class="time">${r.elapsed_s}s into patrol</span></div>`;
     }
-    setGuideNote(skipped ? `Great narratable moment: LOCI skipped ${skipped}% of memory before ranking only the relevant visits.` : 'This result shows that LOCI can answer what happened here without losing the time window.');
+    setGuideNote(skipped ? `Great narratable moment: Vestige skipped ${skipped}% of memory before ranking only the relevant visits.` : 'This result shows that Vestige can answer what happened here without losing the time window.');
   }
   document.getElementById('spatial-results').innerHTML = html;
   updateNarrativePanels();
@@ -1100,7 +1100,7 @@ async function runSimilarSearch() {
     html = `<div class="msg">${escapeHtml(data.message)}</div>`;
   } else {
     const s = data.stats;
-    html += `<div class="result-summary">LOCI used the visit at <strong>(${data.anchor.x}, ${data.anchor.y})</strong> from <strong>${data.anchor.elapsed_s}s</strong> as the anchor and found <strong>${data.results.length}</strong> nearby moments that looked similar.</div>`;
+    html += `<div class="result-summary">Vestige used the visit at <strong>(${data.anchor.x}, ${data.anchor.y})</strong> from <strong>${data.anchor.elapsed_s}s</strong> as the anchor and found <strong>${data.results.length}</strong> nearby moments that looked similar.</div>`;
     html += `<details class="advanced">
       <summary>Show technical details</summary>
       <div class="advanced-inner">
@@ -1113,7 +1113,7 @@ async function runSimilarSearch() {
     for (const r of data.results) {
       html += `<div class="result-item"><span class="pos">(${r.x}, ${r.y})</span> <span class="time">${r.elapsed_s != null ? r.elapsed_s+'s into patrol' : 't='+r.timestamp_ms}</span></div>`;
     }
-    setGuideNote('This is the cleanest moment to explain that LOCI remembers appearance together with physical context.');
+    setGuideNote('This is the cleanest moment to explain that Vestige remembers appearance together with physical context.');
   }
   document.getElementById('similar-results').innerHTML = html;
   updateNarrativePanels();
@@ -1207,7 +1207,7 @@ document.getElementById('guide-build').addEventListener('click', async () => {
   guideStep = 'build';
   await startSimulation();
   setTab('spatial');
-  setGuideNote(demoGuide?.predict?.ready ? 'LOCI is already warm enough for prediction. You can move straight into the guided story.' : (demoGuide?.predict?.message || 'Let the robot complete a few more observations.'));
+  setGuideNote(demoGuide?.predict?.ready ? 'Vestige is already warm enough for prediction. You can move straight into the guided story.' : (demoGuide?.predict?.message || 'Let the robot complete a few more observations.'));
 });
 
 document.getElementById('guide-spatial').addEventListener('click', async () => {
@@ -1227,7 +1227,7 @@ document.getElementById('guide-similar').addEventListener('click', async () => {
   if (!running) await startSimulation();
   clickedCell = computeSuggestedAnchor();
   setTab('similar');
-  setGuideNote(`Using ${formatCell(clickedCell)} as the anchor to show how LOCI finds similar moments nearby.`);
+  setGuideNote(`Using ${formatCell(clickedCell)} as the anchor to show how Vestige finds similar moments nearby.`);
   await runSimilarSearch();
 });
 
@@ -1248,7 +1248,7 @@ document.getElementById('guide-predict').addEventListener('click', async () => {
   if (!running) await startSimulation();
   await refreshDemoStatus();
   if (!demoGuide?.predict?.ready) {
-    setGuideNote(demoGuide?.predict?.message || 'LOCI still needs a few more memories before prediction is useful.');
+    setGuideNote(demoGuide?.predict?.message || 'Vestige still needs a few more memories before prediction is useful.');
     return;
   }
   setTab('predict');

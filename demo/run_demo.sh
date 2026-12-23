@@ -213,7 +213,7 @@ pause
 # ── Step 5: Anomaly injection ────────────────────────────────────
 say "Step 5: Anomaly Injection — The dramatic moment!"
 echo ""
-info "Now for the exciting part. We'll place an unexpected object"
+info "Now for the exciting part. Next comes an unexpected object"
 info "in the robot's path and watch the novelty score spike."
 echo ""
 info "In the browser:"

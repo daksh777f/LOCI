@@ -1,6 +1,6 @@
 # Loci — Next Steps Plan
 
-Status: v0.3 is on PyPI (`loci-stdb`). Connection retry logic, funnel search
+Status: v0.3, not on PyPI (`loci-stdb` there comes from another repository). Connection retry logic, funnel search
 exposure (`funnel_query()` on all three clients), and adaptive Hilbert
 resolution are shipped. This document prioritizes the remaining work.
 

@@ -1,7 +1,7 @@
 # LOCI next to related work
 
 This page compares what the projects describe in their papers and documentation. A ✗ means "not part
-of that project's published description", not "impossible with it". Where we say we did not find
+of that project's published description", not "impossible with it". Where I say I did not find
 something, that is the result of a limited search, not proof that it does not exist. Speed and
 accuracy statements refer to result files in `benchmarks/results/`.
 
@@ -45,7 +45,7 @@ accuracy statements refer to result files in `benchmarks/results/`.
 
 ### 4. Predict-Then-Retrieve
 
-**What exists:** HyDE (ACL 2023) generates hypothetical documents for retrieval. We did not find a memory layer that offers the same step for world-model states.
+**What exists:** HyDE (ACL 2023) generates hypothetical documents for retrieval. I did not find a memory layer that offers the same step for world-model states.
 
 **What LOCI adds:** An atomic pipeline: (1) call user's world model predictor to generate a predicted future-state embedding, (2) retrieve historical states matching that prediction, optionally constrained by spatial bounds or an explicit time window, (3) compute a combined similarity score, (4) return a prediction_novelty score.
 

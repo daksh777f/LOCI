@@ -22,15 +22,15 @@ the sync, the decisions and every number on screen are real."**
 | 5 | 1:40 | Point at the **Qdrant Edge inspector**. | "Every Qdrant call in the fleet, live: dense HNSW, built-in BM25, payload filters on Hilbert cells, decay formulas, MMR, facets, with measured latency." |
 | 6 | 1:55 | robot-c: **Drop uplink 20 s**. Wait for "no heartbeat", then for "online". | "A real outage on a real process: it keeps working, its heartbeat stops, and it delivers its backlog by itself when the link returns. You could kill -9 it; the test suite does." |
 | 7 | 2:25 | Cut both simulators, **Both robots see the toolbox**, restore, sync each twice. Show the inbox. | "Two robots saw the same toolbox offline. The cloud decides by place and time: merge duplicates, keep moves, and ask a human when unsure." |
-| 8 | 2:45 | Scroll to **Evidence**. | "Measured, not claimed: results on public human-labelled datasets, including where we are weak (the gate answers 12% of unanswerable questions), and a 12-check stress test. One command each." |
+| 8 | 2:45 | Scroll to **Evidence**. | "Measured, not claimed: results on public human-labelled datasets, including where it is weak (the gate answers 12% of unanswerable questions), and a 12-check stress test. One command each." |
 
 ## Questions you will probably get
 
 * **"Is this using a real Qdrant Server?"** By default the cloud is a local stand-in because a
   server is not guaranteed at the venue. `QdrantServerCloud` (`LOCI_QDRANT_URL=...`,
   `make ui-server`) is built and tested on qdrant-client's in-process engine and against HTTP error
-  paths; the header chip shows which cloud is live. Say plainly: not yet run against a live server
-  by us. With Docker at the venue: `make qdrant-up ui-server`.
+  paths; the header chip shows which cloud is live. Say plainly: I have not yet run it against a
+  live server. With Docker at the venue: `make qdrant-up ui-server`.
 * **"Are the devices real?"** robot-c and robot-d are separate OS processes with their own data
   directories, talking HTTP; `python -m loci.edge.node` runs one on another machine
   (`LOCI_CLOUD_TOKEN` secures it). Their sensors are simulated.

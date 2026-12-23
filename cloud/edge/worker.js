@@ -57,7 +57,7 @@ export default {
  * Forwarding headers are NOT proxied verbatim: inbound X-Forwarded-For /
  * Forwarded / X-Real-IP are client-controlled (anyone can send them), and the
  * upstream uvicorn trusts X-Forwarded-For to derive the client IP for its
- * per-IP auth-failure throttle. We strip them and re-set X-Forwarded-For from
+ * per-IP auth-failure throttle. Strip them and re-set X-Forwarded-For from
  * CF-Connecting-IP, which Cloudflare itself stamps with the real client IP
  * and which clients cannot forge.
  */

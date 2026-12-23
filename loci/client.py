@@ -312,7 +312,7 @@ class LociClient:
     def _searchable(self, name: str) -> bool:
         """True when a query/scan should touch *name*.
 
-        Cached once a collection is known to exist (created by us or found
+        Cached once a collection is known to exist (created here or found
         by a probe — another writer may have created it); a failed probe is
         treated as "not there yet" so reads degrade gracefully.
         """
