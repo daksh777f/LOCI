@@ -317,9 +317,8 @@ class EdgeMemoryStore:
     ) -> Any:
         must: list[Any] = []
         if bounds is not None:
-            buckets = self._hilbert.query_buckets(bounds)
-            field_name = self._hilbert.payload_field()
-            must.append(qe.FieldCondition(field_name, match=qe.MatchAny([int(b) for b in buckets])))
+            # Range conditions only. Adding a Hilbert MatchAny gave the same recall and a much
+            # higher median latency at every size measured: docs/FILTER_STRATEGIES.md, H5.
             for axis in "xyz":
                 lo, hi = bounds.get(f"{axis}_min", 0.0), bounds.get(f"{axis}_max", 1.0)
                 must.append(qe.FieldCondition(axis, range=qe.RangeFloat(gte=lo, lte=hi)))

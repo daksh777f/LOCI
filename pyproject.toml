@@ -124,6 +124,9 @@ loci-core = { path = "loci-core", editable = true }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Each Qdrant Edge store takes about 0.5 GB on Windows. Delete a test's folder as soon as it passes.
+tmp_path_retention_policy = "failed"
+tmp_path_retention_count = 1
 markers = ["slow: multi-process end-to-end tests (about 30 s)"]
 
 [tool.ruff]
