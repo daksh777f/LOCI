@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Space-time conflict resolution: pure resolver + cloud reconciler + audit/inbox."""
 
 from __future__ import annotations

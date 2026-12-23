@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Text embedders for the edge: a real model when one is available, a labelled stand-in otherwise.
 
 Every embedder has ``name``, ``dim``, ``real`` (is it a learned semantic model?) and is a

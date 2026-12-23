@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Embedder plumbing. The ONNX path is checked with a tiny model built here (no downloads):
 it must mean-pool over real tokens only and return unit vectors."""
 

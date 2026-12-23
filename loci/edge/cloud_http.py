@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """The cloud over HTTP, so edge devices can be separate processes (or separate machines).
 
 * :func:`cloud_router` exposes any :class:`~loci.edge.cloud.CloudStore` as a small JSON API,

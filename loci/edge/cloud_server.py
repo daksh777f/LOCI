@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """The cloud side on a real Qdrant Server (or any qdrant-client endpoint).
 
 :class:`QdrantServerCloud` implements the same :class:`~loci.edge.cloud.CloudStore` contract as

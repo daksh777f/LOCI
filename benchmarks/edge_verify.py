@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 # ruff: noqa: E501
 """One command that re-measures every headline claim about the edge platform.
 

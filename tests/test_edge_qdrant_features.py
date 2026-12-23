@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Qdrant Edge features the platform relies on: on-device recency decay, MMR, facets, and the
 instrumented call log behind the UI's inspector."""
 

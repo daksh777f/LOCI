@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Qdrant Edge storage backend: a drop-in for :class:`~loci.backends.memory.MemoryStore`.
 
 One on-disk Edge shard per collection, so LOCI's two-collection layout

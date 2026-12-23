@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Cloud side of sync: an interface plus a Qdrant-Server-free stand-in.
 
 Qdrant Server is not guaranteed at the demo, so :class:`LocalCloud` keeps the

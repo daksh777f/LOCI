@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Cloud AI loop (briefings pushed down, optional LLM) and the abstain/escalate gate."""
 
 from __future__ import annotations

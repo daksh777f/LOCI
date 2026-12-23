@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Embed the TUM RGB-D Pioneer robot sequences with CLIP, without storing images.
 
 Data: TUM RGB-D benchmark, Freiburg 2 Pioneer sequences (CC BY 4.0,

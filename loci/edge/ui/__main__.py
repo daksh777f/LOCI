@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Run mission control (the cloud + UI), optionally with edge devices as separate processes.
 
     python -m loci.edge.ui                     # mission control, two simulator robots

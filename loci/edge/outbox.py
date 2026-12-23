@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Durable SQLite outbox: what still has to reach the cloud.
 
 Survives restarts. One row per point ID (a newer write coalesces onto the

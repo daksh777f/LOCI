@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Daksh Goel
+# SPDX-License-Identifier: Apache-2.0
 """Cloud-side intelligence: fleet briefings pushed *down* to every robot's mirror.
 
 The edge only ever stores and searches. The cloud sees every device, so it can say
