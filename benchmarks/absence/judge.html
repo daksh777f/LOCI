@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judge the pictures</title>
+<style>
+  :root { color-scheme: light; --ink: #1c1e21; --soft: #5d636b; --line: #d5d9de; --box: #d93a00; --blue: #1f66d6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f6f7f8; color: var(--ink); font: 16px/1.45 system-ui, sans-serif; }
+  main { max-width: 1100px; margin: 0 auto; padding: 14px 16px 40px; }
+  header { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 22px; line-height: 1.25; margin: 6px 0 4px; }
+  #hint { margin: 0 0 10px; }
+  #lesson { background: #fff6dd; border: 1px solid #e6d08a; padding: 10px 12px; border-radius: 6px; margin: 12px 0 0; }
+  .soft { color: var(--soft); font-size: 14px; }
+  .orange { color: var(--box); font-weight: 600; }
+  .blue { color: var(--blue); font-weight: 600; }
+  .views { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; }
+  .side { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-content: start; }
+  .side figure:first-child { grid-column: 1 / -1; }
+  figure { margin: 0; }
+  figcaption { font-size: 13px; color: var(--soft); margin-bottom: 3px; }
+  img { display: block; max-width: 100%; border-radius: 4px; background: #e4e7ea; }
+  #box { max-height: 46vh; }
+  #zoom { max-height: 24vh; }
+  #before, #after { max-height: 18vh; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px; margin: 12px 0 10px; }
+  button { font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; cursor: pointer; text-align: left; }
+  button:hover { border-color: var(--ink); }
+  button:focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .choices button.on { border-color: var(--ink); background: #e9edf2; font-weight: 600; }
+  kbd { display: inline-block; min-width: 24px; margin-right: 8px; text-align: center; border: 1px solid var(--line); border-radius: 4px; background: #f6f7f8; font: 14px ui-monospace, monospace; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  input { font: inherit; flex: 1 1 260px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+  #dots { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 16px; }
+  #dots button { width: 34px; padding: 3px 0; text-align: center; font-size: 13px; }
+  #dots button.done { background: #dfe5ec; }
+  #dots button.here { outline: 2px solid var(--ink); }
+  #problem { background: #b3261e; color: #fff; padding: 10px 12px; border-radius: 6px; margin: 8px 0; }
+  #finished { background: #e3f1e5; padding: 10px 12px; border-radius: 6px; margin: 8px 0; }
+  [hidden] { display: none !important; }
+  @media (max-height: 760px) {
+    body { font-size: 14px; }
+    main { padding-top: 8px; }
+    h1 { font-size: 17px; margin-top: 2px; }
+    #hint { margin-bottom: 6px; }
+    figcaption { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #box { max-height: 44vh; }
+    #zoom { max-height: 22vh; }
+    #before, #after { max-height: 16vh; }
+    .choices { margin: 8px 0; }
+    .choices button { padding: 5px 9px; }
+    input { padding: 5px 9px; }
+  }
+  @media (max-width: 460px) { .views { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header><span id="where"></span><span class="soft" id="count"></span></header>
+  <div id="problem" role="alert" hidden></div>
+  <div id="finished" role="status" hidden>All pictures are judged and saved. Go back to the chat and type <b>done</b>.</div>
+  <h1 id="question"></h1>
+  <p id="hint"></p>
+  <div class="views">
+    <figure><figcaption>The picture</figcaption><img id="box" alt="The picture with the orange box"></figure>
+    <div class="side">
+      <figure><figcaption>Close-up of the orange box</figcaption><img id="zoom" alt="Close-up of the orange box"></figure>
+      <figure><figcaption>1 second before</figcaption><img id="before" alt="The room about one second before"></figure>
+      <figure><figcaption>1 second after</figcaption><img id="after" alt="The room about one second after"></figure>
+    </div>
+  </div>
+  <div id="lesson" role="status" hidden></div>
+  <div class="choices" id="choices"></div>
+  <div class="row">
+    <button id="back">Back</button>
+    <button id="next">Next</button>
+    <input id="note" maxlength="300" aria-label="Note" placeholder="Note (optional), for example: only a leg is visible">
+  </div>
+  <p class="soft">Press the number of your answer. The page saves each answer and shows the next picture. Use the left and right arrow keys to move.</p>
+  <div id="dots"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const article = c => (/^[aeiou]/.test(c) ? "an " : "a ") + c;
+
+// First question: what is in the box. The answer is the verdict, except "real" where a blue box is near.
+const FIRST = [
+  ["real", c => `A real ${c}`],
+  ["mirror", c => `Only a reflection or a picture of ${article(c)}`],
+  ["other", () => "Something else"],
+  ["unclear", () => "I cannot tell"],
+];
+// Second question, asked only for a real object where a blue box touches the orange box.
+const SECOND = [
+  ["annotated", c => `Yes, it is the same ${c}`],
+  ["there", c => `No, the blue box is around a different ${c}`],
+  ["unclear", () => "I cannot tell"],
+];
+const LESSONS = {
+  practice5: ["other", "The box contains a washing machine. You can see its round door. The name in the question is only what the program reported, and the program can be wrong."],
+  practice6: ["mirror", "The box contains a bed, but you see it in a mirror. The mirror hangs on the wall, and no bed stands at that place."],
+  practice4: ["real", "The box contains the back of an armchair, and an armchair is a chair. The picture from one second before shows it clearly."],
+};
+let places = [], answers = {}, at = 0, second = false, busy = false, queue = Promise.resolve();
+
+const practice = p => p.id in LESSONS;
+const judged = p => Boolean(answers[p.id]?.verdict);
+
+function show(lesson = "") {
+  const p = places[at], a = answers[p.id] || {}, c = p.name;
+  const real = places.filter(q => !practice(q)), n = real.filter(judged).length;
+  $("where").textContent = practice(p) ? `Practice ${at + 1} of ${places.length - real.length}` : `Picture ${p.id} of ${real.length}`;
+  $("count").textContent = practice(p) ? "Practice answers are not saved" : `${n} judged`;
+  $("finished").hidden = n < real.length;
+  $("question").innerHTML = second
+    ? `Is the <span class="blue">blue</span> box drawn around the same ${c}?`
+    : `The program reported ${article(c)}. What is inside the <span class="orange">orange</span> box?`;
+  $("hint").textContent = second
+    ? "The blue box shows an object that the dataset has marked. It can be a little out of place."
+    : "Look only inside the orange box. Objects outside it do not count.";
+  $("box").src = `/img/${p.id}_${second ? "blue" : "box"}.jpg`;
+  for (const k of ["zoom", "before", "after"]) $(k).src = `/img/${p.id}_${k}.jpg`;
+  $("lesson").hidden = !lesson;
+  $("lesson").textContent = lesson;
+  $("choices").replaceChildren(...(second ? SECOND : FIRST).map(([v, text], i) => {
+    const b = document.createElement("button");
+    b.innerHTML = `<kbd>${i + 1}</kbd>${text(c)}`;
+    b.className = (second ? a.verdict : a.seen) === v ? "on" : "";
+    b.setAttribute("aria-pressed", b.className === "on");
+    b.onclick = () => answer(i);
+    return b;
+  }));
+  $("note").value = a.note || "";
+  $("note").hidden = practice(p);
+  $("back").disabled = at === 0 && !second;
+  $("next").disabled = at === places.length - 1;
+  $("dots").replaceChildren(...real.map(q => {
+    const b = document.createElement("button");
+    b.textContent = q.id;
+    b.className = (judged(q) ? "done " : "") + (q === p ? "here" : "");
+    b.setAttribute("aria-label", `Picture ${q.id}${judged(q) ? ", judged" : ""}`);
+    b.onclick = () => go(places.indexOf(q));
+    return b;
+  }));
+}
+
+// One request at a time, so that a late note cannot overtake an answer.
+const save = change => (queue = queue.then(() => send(change)));
+
+async function send(change) {
+  try {
+    const r = await fetch("/save", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(change),
+    });
+    if (!r.ok) throw new Error(r.status);
+    answers = await r.json();
+    $("problem").hidden = true;
+    return true;
+  } catch {
+    $("problem").textContent = "This answer is NOT saved, because the page lost its connection. Tell me in the chat, and I will start the page again. Your earlier answers are safe.";
+    $("problem").hidden = false;
+    return false;
+  }
+}
+
+const keepNote = async () => {
+  const p = places[at], note = $("note").value.trim();
+  return practice(p) || note === (answers[p.id]?.note || "") || save({ id: p.id, note });
+};
+
+// Ignore input until the next picture is on the screen, so that a fast key press cannot answer it.
+async function once(step) {
+  if (busy) return;
+  busy = true;
+  try {
+    await step();
+    await $("box").decode().catch(() => {});
+  } finally {
+    busy = false;
+  }
+}
+
+const answer = i => once(async () => {
+  const p = places[at], choice = (second ? SECOND : FIRST)[i]?.[0];
+  if (!choice) return;
+  if (practice(p)) {
+    const [right, why] = LESSONS[p.id];
+    return show(choice === right ? `Correct. ${why} Press Next.` : `Not correct. ${why} Try again, or press Next.`);
+  }
+  if (!second && choice === "real" && p.blue) {
+    if (!await keepNote()) return;
+    second = true;
+    return show();
+  }
+  const verdict = choice === "real" ? "there" : choice;
+  if (!await save({ id: p.id, verdict, seen: second ? "real" : choice, note: $("note").value.trim() })) return;
+  second = false;
+  if (at < places.length - 1) at += 1;
+  show();
+});
+
+const go = i => once(async () => {
+  if (i < 0 || i >= places.length || !await keepNote()) return;
+  second = false;
+  at = i;
+  show();
+});
+
+$("back").onclick = () => go(second ? at : at - 1);
+$("next").onclick = () => go(at + 1);
+$("note").onchange = keepNote;
+addEventListener("keydown", e => {
+  if (e.target.id === "note" || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+  if (e.key >= "1" && e.key <= "4") answer(e.key - 1);
+  if (e.key === "ArrowLeft") $("back").click();
+  if (e.key === "ArrowRight") $("next").click();
+});
+
+(async () => {
+  ({ places, answers } = await (await fetch("/state")).json());
+  const open = places.findIndex(p => !practice(p) && !judged(p));
+  at = Object.keys(answers).length ? Math.max(open, 0) : 0;
+  show();
+})();
+</script>
+</body>
+</html>

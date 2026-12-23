@@ -3,13 +3,42 @@
  "detector": "dfine",
  "places_detected": 928,
  "far_from_annotation": 548,
- "judged_by": "one pass by an AI model that looked at the pictures; not checked by a person",
+ "judged_by": {
+  "verdict": "the author of the study; the page did not show the model's verdicts",
+  "verdict_model": "one pass by an AI model, on smaller pictures and before the author",
+  "verdict_first_try": "the author, on an unclear form; not used, see judge.py"
+ },
  "verdicts": {
-  "there": 9,
-  "annotated": 2,
-  "mirror": 2,
-  "other": 20,
-  "unclear": 15
+  "verdict": {
+   "there": 14,
+   "annotated": 2,
+   "mirror": 4,
+   "other": 22,
+   "unclear": 6
+  },
+  "verdict_model": {
+   "there": 9,
+   "annotated": 2,
+   "mirror": 2,
+   "other": 20,
+   "unclear": 15
+  },
+  "verdict_first_try": {
+   "there": 0,
+   "annotated": 30,
+   "mirror": 0,
+   "other": 18,
+   "unclear": 0
+  }
+ },
+ "person_and_model": {
+  "same_verdict": 27,
+  "both_settled": 30,
+  "same_verdict_where_both_settled": 24
+ },
+ "first_try": {
+  "called_annotated": 30,
+  "of_these_without_an_annotated_box_at_the_detection": 24
  },
  "sampled": [
   {
@@ -27,7 +56,10 @@
     601.2000122070312,
     479.8999938964844
    ],
-   "verdict": "unclear"
+   "verdict": "other",
+   "verdict_model": "unclear",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 2,
@@ -44,7 +76,10 @@
     158.89999389648438,
     479.8999938964844
    ],
-   "verdict": "unclear"
+   "verdict": "other",
+   "verdict_model": "unclear",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 3,
@@ -61,7 +96,10 @@
     514.5999755859375,
     395.3999938964844
    ],
-   "verdict": "unclear"
+   "verdict": "other",
+   "verdict_model": "unclear",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 4,
@@ -78,7 +116,10 @@
     199.6999969482422,
     479.70001220703125
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 5,
@@ -95,7 +136,10 @@
     639.7999877929688,
     479.79998779296875
    ],
-   "verdict": "unclear"
+   "verdict": "other",
+   "verdict_model": "unclear",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 6,
@@ -112,7 +156,10 @@
     605.2999877929688,
     247.5
    ],
-   "verdict": "unclear"
+   "verdict": "there",
+   "verdict_model": "unclear",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 7,
@@ -129,7 +176,10 @@
     88.69999694824219,
     479.79998779296875
    ],
-   "verdict": "other"
+   "verdict": "there",
+   "verdict_model": "other",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 8,
@@ -146,7 +196,10 @@
     594.5999755859375,
     257.3999938964844
    ],
-   "verdict": "annotated"
+   "verdict": "other",
+   "verdict_model": "annotated",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": true
   },
   {
    "id": 9,
@@ -163,7 +216,10 @@
     355.79998779296875,
     479.5
    ],
-   "verdict": "other"
+   "verdict": "mirror",
+   "verdict_model": "other",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 10,
@@ -180,7 +236,10 @@
     505.70001220703125,
     469.6000061035156
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 11,
@@ -197,7 +256,10 @@
     384.0,
     407.0
    ],
-   "verdict": "there"
+   "verdict": "there",
+   "verdict_model": "there",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 12,
@@ -214,7 +276,10 @@
     420.5,
     395.79998779296875
    ],
-   "verdict": "other"
+   "verdict": "there",
+   "verdict_model": "other",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 13,
@@ -231,7 +296,10 @@
     99.4000015258789,
     477.3999938964844
    ],
-   "verdict": "unclear"
+   "verdict": "unclear",
+   "verdict_model": "unclear",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 14,
@@ -248,7 +316,10 @@
     96.0999984741211,
     258.0
    ],
-   "verdict": "mirror"
+   "verdict": "mirror",
+   "verdict_model": "mirror",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 15,
@@ -265,7 +336,10 @@
     599.9000244140625,
     292.5
    ],
-   "verdict": "there"
+   "verdict": "there",
+   "verdict_model": "there",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 16,
@@ -282,7 +356,10 @@
     457.6000061035156,
     390.79998779296875
    ],
-   "verdict": "there"
+   "verdict": "annotated",
+   "verdict_model": "there",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": true
   },
   {
    "id": 17,
@@ -299,7 +376,10 @@
     34.70000076293945,
     131.39999389648438
    ],
-   "verdict": "there"
+   "verdict": "unclear",
+   "verdict_model": "there",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 18,
@@ -316,7 +396,10 @@
     640.0,
     343.79998779296875
    ],
-   "verdict": "there"
+   "verdict": "there",
+   "verdict_model": "there",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 19,
@@ -333,7 +416,10 @@
     639.4000244140625,
     478.29998779296875
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 20,
@@ -350,7 +436,10 @@
     640.2000122070312,
     479.6000061035156
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": true
   },
   {
    "id": 21,
@@ -367,7 +456,10 @@
     639.7999877929688,
     479.70001220703125
    ],
-   "verdict": "there"
+   "verdict": "there",
+   "verdict_model": "there",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 22,
@@ -384,7 +476,10 @@
     48.599998474121094,
     220.39999389648438
    ],
-   "verdict": "unclear"
+   "verdict": "unclear",
+   "verdict_model": "unclear",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": true
   },
   {
    "id": 23,
@@ -401,7 +496,10 @@
     480.20001220703125,
     469.1000061035156
    ],
-   "verdict": "unclear"
+   "verdict": "there",
+   "verdict_model": "unclear",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 24,
@@ -418,7 +516,10 @@
     606.7999877929688,
     477.6000061035156
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 25,
@@ -435,7 +536,10 @@
     60.900001525878906,
     238.6999969482422
    ],
-   "verdict": "unclear"
+   "verdict": "mirror",
+   "verdict_model": "unclear",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 26,
@@ -452,7 +556,10 @@
     639.4000244140625,
     479.79998779296875
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": true
   },
   {
    "id": 27,
@@ -469,7 +576,10 @@
     369.29998779296875,
     202.89999389648438
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 28,
@@ -486,7 +596,10 @@
     639.5999755859375,
     153.8000030517578
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 29,
@@ -503,7 +616,10 @@
     639.7999877929688,
     347.1000061035156
    ],
-   "verdict": "annotated"
+   "verdict": "annotated",
+   "verdict_model": "annotated",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": true
   },
   {
    "id": 30,
@@ -520,7 +636,10 @@
     639.7000122070312,
     478.5
    ],
-   "verdict": "unclear"
+   "verdict": "other",
+   "verdict_model": "unclear",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 31,
@@ -537,7 +656,10 @@
     127.0,
     222.5
    ],
-   "verdict": "unclear"
+   "verdict": "there",
+   "verdict_model": "unclear",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 32,
@@ -554,7 +676,10 @@
     639.7999877929688,
     468.8999938964844
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 33,
@@ -571,7 +696,10 @@
     608.2999877929688,
     479.8999938964844
    ],
-   "verdict": "there"
+   "verdict": "there",
+   "verdict_model": "there",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 34,
@@ -588,7 +716,10 @@
     516.4000244140625,
     336.3999938964844
    ],
-   "verdict": "there"
+   "verdict": "there",
+   "verdict_model": "there",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 35,
@@ -605,7 +736,10 @@
     432.20001220703125,
     330.20001220703125
    ],
-   "verdict": "unclear"
+   "verdict": "unclear",
+   "verdict_model": "unclear",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 36,
@@ -622,7 +756,10 @@
     639.9000244140625,
     323.20001220703125
    ],
-   "verdict": "unclear"
+   "verdict": "other",
+   "verdict_model": "unclear",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 37,
@@ -639,7 +776,10 @@
     480.20001220703125,
     217.39999389648438
    ],
-   "verdict": "other"
+   "verdict": "there",
+   "verdict_model": "other",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 38,
@@ -656,7 +796,10 @@
     93.69999694824219,
     479.8999938964844
    ],
-   "verdict": "unclear"
+   "verdict": "other",
+   "verdict_model": "unclear",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 39,
@@ -673,7 +816,10 @@
     607.4000244140625,
     479.8999938964844
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 40,
@@ -690,7 +836,10 @@
     174.10000610351562,
     332.3999938964844
    ],
-   "verdict": "other"
+   "verdict": "unclear",
+   "verdict_model": "other",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 41,
@@ -707,7 +856,10 @@
     221.39999389648438,
     480.0
    ],
-   "verdict": "there"
+   "verdict": "there",
+   "verdict_model": "there",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 42,
@@ -724,7 +876,10 @@
     639.5,
     190.0
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 43,
@@ -741,7 +896,10 @@
     640.2000122070312,
     220.6999969482422
    ],
-   "verdict": "mirror"
+   "verdict": "mirror",
+   "verdict_model": "mirror",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 44,
@@ -758,7 +916,10 @@
     640.0999755859375,
     479.79998779296875
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 45,
@@ -775,7 +936,10 @@
     639.2999877929688,
     480.0
    ],
-   "verdict": "other"
+   "verdict": "unclear",
+   "verdict_model": "other",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 46,
@@ -792,7 +956,10 @@
     639.0999755859375,
     479.8999938964844
    ],
-   "verdict": "unclear"
+   "verdict": "there",
+   "verdict_model": "unclear",
+   "verdict_first_try": "annotated",
+   "annotated_box_overlaps": false
   },
   {
    "id": 47,
@@ -809,7 +976,10 @@
     639.9000244140625,
     163.89999389648438
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   },
   {
    "id": 48,
@@ -826,7 +996,10 @@
     376.0,
     411.0
    ],
-   "verdict": "other"
+   "verdict": "other",
+   "verdict_model": "other",
+   "verdict_first_try": "other",
+   "annotated_box_overlaps": false
   }
  ]
 }
