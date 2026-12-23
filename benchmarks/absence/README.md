@@ -30,8 +30,8 @@ The first two are not measurably apart. ECROM's term is our own implementation o
 
 ```python
 # my_rule.py
-def evidence(q):                    # q: a dict of arrays, one value per question
-    return q["seen"] - q["score"]   # higher = more surely absent
+def evidence(q):  # q: a dict of arrays, one value per question
+    return q["seen"] - q["score"]  # higher = more surely absent
 ```
 
 ```bash
