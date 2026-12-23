@@ -1,0 +1,14 @@
+{
+ "dfine_m/model.onnx": {
+  "url": "https://huggingface.co/onnx-community/dfine_m_obj365-ONNX/resolve/main/onnx/model.onnx",
+  "sha256": "2fb7d73e2df5be2b1032381d191d6d26d1bca44b23d3eb79af1cbd9e3b19356c"
+ },
+ "owlvit/model.onnx": {
+  "url": "https://huggingface.co/Xenova/owlvit-base-patch32/resolve/main/onnx/model_quantized.onnx",
+  "sha256": "06af49bd5db977936bcddad2b45d0031072673517579d15b8cb42bf015a94156"
+ },
+ "owlvit/tokenizer.json": {
+  "url": "https://huggingface.co/Xenova/owlvit-base-patch32/resolve/main/tokenizer.json",
+  "sha256": "50b24e94079fb11cb1503f65fef0ed08044186a1cd118c79683991554d9a5b23"
+ }
+}
