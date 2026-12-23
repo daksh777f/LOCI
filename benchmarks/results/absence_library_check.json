@@ -1,0 +1,30 @@
+{
+ "dfine": {
+  "library": {
+   "wrong_no": 0.0729,
+   "useful_no": 0.5759
+  },
+  "tested_rule": {
+   "wrong_no": 0.0778,
+   "useful_no": 0.612
+  },
+  "library_first_version": {
+   "wrong_no": 0.0929,
+   "useful_no": 0.4603
+  }
+ },
+ "owlvit": {
+  "library": {
+   "wrong_no": 0.0637,
+   "useful_no": 0.4941
+  },
+  "tested_rule": {
+   "wrong_no": 0.0666,
+   "useful_no": 0.5058
+  },
+  "library_first_version": {
+   "wrong_no": 0.0639,
+   "useful_no": 0.3284
+  }
+ }
+}
