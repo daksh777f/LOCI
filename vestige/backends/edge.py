@@ -89,8 +89,12 @@ class EdgeStore:
         shard = self._open(collection)
         if shard is None:
             return
-        is_int = field_name.startswith("hilbert") or field_name.endswith("_ms")
-        schema = qe.PayloadSchemaType.Integer if is_int else qe.PayloadSchemaType.Keyword
+        if field_name.startswith("hilbert") or field_name.endswith("_ms"):
+            schema = qe.PayloadSchemaType.Integer
+        elif field_name in ("x", "y", "z"):
+            schema = qe.PayloadSchemaType.Float
+        else:
+            schema = qe.PayloadSchemaType.Keyword
         shard.update(qe.UpdateOperation.create_field_index(field_name, schema))
 
     # -- write -----------------------------------------------------------

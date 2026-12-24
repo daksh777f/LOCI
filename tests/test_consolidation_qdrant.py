@@ -285,13 +285,13 @@ class TestSyncConsolidationTrigger:
         }
         assert set(created) == {"loci_summary"}
         assert created["loci_summary"].size == VEC_SIZE
-        # No Hilbert indexes on summaries — timestamp/keyword indexes only.
+        # No Hilbert indexes on summaries — range/keyword indexes only.
         fields = [
             c.kwargs["field_name"]
             for c in mock_qdrant.create_payload_index.call_args_list
             if c.kwargs["collection_name"] == "loci_summary"
         ]
-        assert sorted(fields) == ["scale_level", "scene_id", "timestamp_ms"]
+        assert sorted(fields) == ["scale_level", "scene_id", "timestamp_ms", "x", "y", "z"]
 
     def test_refold_merges_existing_summaries_selected_by_coarse_range(self, mock_qdrant):
         client = _make_client()
@@ -367,7 +367,7 @@ class TestSyncQueryFilters:
         searched = [c.kwargs["collection_name"] for c in mock_qdrant.query_points.call_args_list]
         assert searched == ["loci_data", "loci_summary"]
 
-    def test_hilbert_prefilter_on_data_only_time_filter_on_both(self, mock_qdrant):
+    def test_box_and_time_filter_on_both_collections(self, mock_qdrant):
         client = self._client(mock_qdrant)
         bounds = {
             "x_min": 0.4,
@@ -390,8 +390,8 @@ class TestSyncQueryFilters:
         data_keys = {condition.key for condition in filters["loci_data"].must}
         summary_keys = {condition.key for condition in filters["loci_summary"].must}
         assert "timestamp_ms" in data_keys
-        assert any(key.startswith("hilbert_r") for key in data_keys)
-        assert summary_keys == {"timestamp_ms"}  # no hilbert_r* condition on summaries
+        assert data_keys == {"timestamp_ms", "x", "y", "z"}
+        assert summary_keys == data_keys
 
     def test_exact_post_filter_applies_to_summary_hits(self, mock_qdrant):
         client = self._client(mock_qdrant)
@@ -608,7 +608,7 @@ class TestAsyncConsolidationTrigger:
             for c in mock_async_qdrant.create_payload_index.call_args_list
             if c.kwargs["collection_name"] == "loci_summary"
         ]
-        assert sorted(fields) == ["scale_level", "scene_id", "timestamp_ms"]
+        assert sorted(fields) == ["scale_level", "scene_id", "timestamp_ms", "x", "y", "z"]
 
     @pytest.mark.asyncio
     async def test_in_window_points_left_alone(self, mock_async_qdrant):
@@ -648,7 +648,7 @@ class TestAsyncQueryFilters:
         assert searched == ["loci_data", "loci_summary"]
 
     @pytest.mark.asyncio
-    async def test_hilbert_prefilter_on_data_only_time_filter_on_both(self, mock_async_qdrant):
+    async def test_box_and_time_filter_on_both_collections(self, mock_async_qdrant):
         client = self._client(mock_async_qdrant)
         bounds = {
             "x_min": 0.4,
@@ -671,8 +671,8 @@ class TestAsyncQueryFilters:
         data_keys = {condition.key for condition in filters["loci_data"].must}
         summary_keys = {condition.key for condition in filters["loci_summary"].must}
         assert "timestamp_ms" in data_keys
-        assert any(key.startswith("hilbert_r") for key in data_keys)
-        assert summary_keys == {"timestamp_ms"}  # no hilbert_r* condition on summaries
+        assert data_keys == {"timestamp_ms", "x", "y", "z"}
+        assert summary_keys == data_keys
 
     @pytest.mark.asyncio
     async def test_epoch_restriction_widens_range_to_coarse_group(self, mock_async_qdrant):

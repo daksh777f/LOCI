@@ -2,9 +2,42 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, Literal
 
 from vestige.spatial.hilbert import SpatialBounds
+
+SpatialIndex = Literal["range", "hilbert"]
+
+#: Payload fields a spatial box is matched against.
+AXES = ("x", "y", "z")
+
+
+def resolve_spatial_index(requested: str | None, *, adaptive: bool) -> SpatialIndex:
+    """Pick how spatial boxes are pre-filtered.
+
+    ``"range"`` (the default) sends the box as plain x, y and z ranges.
+    ``"hilbert"`` adds a Hilbert bucket condition on top. Both return the same
+    memories; the bucket condition was slower at every size measured
+    (docs/FILTER_STRATEGIES.md). Adaptive resolution only exists for buckets,
+    so ``adaptive=True`` selects them unless the caller says otherwise.
+    """
+    if requested is None:
+        return "hilbert" if adaptive else "range"
+    if requested not in ("range", "hilbert"):
+        raise ValueError(f"spatial_index must be 'range' or 'hilbert', got {requested!r}")
+    if requested == "range" and adaptive:
+        raise ValueError("adaptive=True needs spatial_index='hilbert'")
+    return "range" if requested == "range" else "hilbert"
+
+
+def box_ranges(spatial_bounds: SpatialBounds | dict) -> dict[str, tuple[float, float]]:
+    """Inclusive ``(low, high)`` per axis; missing dict keys default to [0, 1]."""
+    b = (
+        spatial_bounds
+        if isinstance(spatial_bounds, SpatialBounds)
+        else SpatialBounds.from_dict(spatial_bounds)
+    )
+    return {"x": (b.x_min, b.x_max), "y": (b.y_min, b.y_max), "z": (b.z_min, b.z_max)}
 
 
 def exact_payload_match(

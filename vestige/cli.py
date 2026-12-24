@@ -33,6 +33,7 @@ import urllib.request
 from typing import Any
 
 from vestige._settings import setting
+from vestige.spatial.filtering import AXES
 
 DEFAULT_BASE_URL = "https://api.vestige.ai"
 
@@ -216,6 +217,10 @@ def _ensure_target_collection(
     from qdrant_client.models import PayloadSchemaType
 
     client.create_collection(collection_name=name, vectors_config=vectors_config)
+    for field in AXES:
+        client.create_payload_index(
+            collection_name=name, field_name=field, field_schema=PayloadSchemaType.FLOAT
+        )
     if hilbert:
         for field in _HILBERT_INDEX_FIELDS:
             client.create_payload_index(

@@ -158,13 +158,13 @@ class TestEnsureCollection:
         assert client._collection_ready["loci_data"]
 
     def test_data_collection_index_set(self, client, mock_qdrant):
-        """The data collection gets hilbert + timestamp + keyword indexes."""
+        """The data collection gets x/y/z + timestamp + keyword indexes, no buckets."""
         client._ensure_data_collection()
 
         index_calls = mock_qdrant.create_payload_index.call_args_list
         field_names = [c.kwargs["field_name"] for c in index_calls]
-        for r in client._hilbert.resolutions:
-            assert f"hilbert_r{r}" in field_names
+        assert {"x", "y", "z"} <= set(field_names)
+        assert not any(name.startswith("hilbert") for name in field_names)
         assert "timestamp_ms" in field_names
         assert "scale_level" in field_names
         assert "scene_id" in field_names
@@ -180,7 +180,7 @@ class TestEnsureCollection:
         field_names = [
             c.kwargs["field_name"] for c in mock_qdrant.create_payload_index.call_args_list
         ]
-        assert field_names == ["timestamp_ms", "scale_level", "scene_id"]
+        assert field_names == ["x", "y", "z", "timestamp_ms", "scale_level", "scene_id"]
 
 
 # ---------------------------------------------------------------------------
@@ -583,7 +583,7 @@ class TestMinConfidence:
         }
         return hit
 
-    def test_min_confidence_pushed_down_and_overfetched(self, client, mock_qdrant):
+    def test_min_confidence_is_exact_in_the_filter(self, client, mock_qdrant):
         client.insert(_make_state())
 
         qr = MagicMock()
@@ -601,8 +601,8 @@ class TestMinConfidence:
         assert len(results) == 5
 
         kwargs = mock_qdrant.query_points.call_args.kwargs
-        # Overfetch beyond limit so the post-filter cannot starve results.
-        assert kwargs["limit"] == 15
+        # The filter is exact, so there is nothing to over-fetch for.
+        assert kwargs["limit"] == 5
         conf_conditions = [
             c for c in kwargs["query_filter"].must if getattr(c, "key", None) == "confidence"
         ]

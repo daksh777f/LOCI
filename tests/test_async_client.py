@@ -125,7 +125,7 @@ async def test_summary_collection_has_no_hilbert_indexes(async_client, mock_asyn
     field_names = [
         c.kwargs["field_name"] for c in mock_async_qdrant.create_payload_index.call_args_list
     ]
-    assert sorted(field_names) == ["scale_level", "scene_id", "timestamp_ms"]
+    assert sorted(field_names) == ["scale_level", "scene_id", "timestamp_ms", "x", "y", "z"]
 
 
 # ---------------------------------------------------------------------------
@@ -459,7 +459,7 @@ def _confidence_hit(i: int, confidence: float = 1.0) -> MagicMock:
 
 
 @pytest.mark.asyncio
-async def test_min_confidence_pushed_down_and_overfetched(async_client, mock_async_qdrant):
+async def test_min_confidence_is_exact_in_the_filter(async_client, mock_async_qdrant):
     await async_client.insert(_make_state())
 
     qr = MagicMock()
@@ -477,7 +477,7 @@ async def test_min_confidence_pushed_down_and_overfetched(async_client, mock_asy
     assert len(results) == 5
 
     kwargs = mock_async_qdrant.query_points.call_args.kwargs
-    assert kwargs["limit"] == 15
+    assert kwargs["limit"] == 5
     conf_conditions = [
         c for c in kwargs["query_filter"].must if getattr(c, "key", None) == "confidence"
     ]
