@@ -98,7 +98,9 @@ simple clock, and knowing habits added little to the last place seen.
 watches the person and opens each place once found 96.2 % instead of 90.0 %. With only 4 seconds of notice,
 a policy that learned where the next need will be found 57.5 % and a simple rule chosen in advance 56.6 %.
 The policy was ahead in all seven kitchens, but the lead depends on which simple rule it meets, and this is a
-second use of the same kitchens. New homes must confirm it. The replays use plain arrays, not Vestige:
+second use of the same kitchens. New homes must confirm it. **A later check made that lead weaker:** things that
+nobody moved had vanished from the replay, and with them left in place the lead is 0.7 points, in six of seven
+kitchens (p = 0.062). The gains of the memory (18.5 points) and of the better robot (6.0) stay. The replays use plain arrays, not Vestige:
 [docs/AHEAD_RESULTS.md](docs/AHEAD_RESULTS.md).
 
 The robot, its travel and its perfect eyes are simulated. All numbers and limits of the first study:

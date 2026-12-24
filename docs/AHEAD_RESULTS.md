@@ -95,6 +95,12 @@ These were not registered ([`kitchen_ahead_check.json`](../benchmarks/results/ki
 * **The 21 points of question 2 flatter the rule.** The middle is a bad place in P03, P05 and P07. Against one
   fixed place in the busiest area, the rule gains 4.3 points (6 of 7 kitchens, p = 0.031).
 
+* **Untouched things vanished from the replay.** A thing that nobody moves in a session has no label there. With
+  such things left in place, the better robot gains 6.0 points (7 of 7), and waiting where the person works gains
+  21.4 (7 of 7). The lead of the learned policy drops to 0.7 points, 6 of 7 kitchens, p = 0.062 before any
+  correction ([`kitchen_untouched_check.json`](../benchmarks/results/kitchen_untouched_check.json)). So the
+  lead for learning is weaker than the registered test says.
+
 ## Does this use Vestige?
 
 No. These replays keep the robot's memory in plain arrays. The [first study](KITCHEN_RESULTS.md) checked on two
