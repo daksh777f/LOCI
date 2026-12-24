@@ -46,6 +46,7 @@ EYES = {
     "30 % missed, all repeat": (0.30, CONFUSE, 1.0),
 }
 SEEDS = 3
+T90 = {2: 6.314, 7: 1.943}  # two-sided 90 % t, by the number of kitchens
 CHOSEN = FRESH  # by the rule in choose()
 
 
@@ -206,11 +207,19 @@ def main(which: str) -> None:
         most = max(SYSTEMS[1:5], key=lambda s: found(eyes, s).mean())
         least = min(SYSTEMS[1:5], key=lambda s: error(eyes, s).mean())
         d, e = found(eyes, new) - found(eyes, most), error(eyes, new) - error(eyes, least)
+        half = float(T90[len(d)] * d.std(ddof=1) / len(d) ** 0.5)
         out["against the best simple rival"][eyes] = {
-            "found": {"rival": most, "each": d.tolist(), "mean": float(d.mean())},
+            "found": {
+                "rival": most,
+                "each": d.tolist(),
+                "mean": float(d.mean()),
+                "90 % interval, plus or minus": half,
+                "level within 1 point": bool(abs(d.mean()) + half <= 0.01),
+            },
             "squared error": {"rival": least, "each": e.tolist(), "mean": float(e.mean())},
         }
-        print(f"{eyes:30} {100 * d.mean():+5.1f} ({most}) | {e.mean():+.4f} ({least})")
+        gap = f"{100 * d.mean():+5.1f} +- {100 * half:.1f} ({most})"
+        print(f"{eyes:30} {gap} | {e.mean():+.4f} ({least})")
     fresh, repeats = "30 % missed, fresh every look", "30 % missed, all repeat"
     often, always = "12 % missed, fresh every look", "12 % missed, all repeat"
     questions = {

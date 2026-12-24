@@ -1,0 +1,38 @@
+[
+ {
+  "kitchen": "P01",
+  "memory": "Vestige before",
+  "requests": 1748,
+  "different": 0
+ },
+ {
+  "kitchen": "P01",
+  "memory": "Vestige, looks fresh",
+  "requests": 1748,
+  "different": 0
+ },
+ {
+  "kitchen": "P01",
+  "memory": "Vestige, looks depend",
+  "requests": 1748,
+  "different": 0
+ },
+ {
+  "kitchen": "P08",
+  "memory": "Vestige before",
+  "requests": 1725,
+  "different": 0
+ },
+ {
+  "kitchen": "P08",
+  "memory": "Vestige, looks fresh",
+  "requests": 1725,
+  "different": 0
+ },
+ {
+  "kitchen": "P08",
+  "memory": "Vestige, looks depend",
+  "requests": 1725,
+  "different": 0
+ }
+]

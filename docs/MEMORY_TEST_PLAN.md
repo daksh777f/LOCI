@@ -92,9 +92,13 @@ A yes to question 2 does not mean "the best memory". So I will also report, for 
 best simple rival (last look, newest sighting, three missed looks, doubt), in finds and in squared error. The best
 rival is picked on the test kitchens themselves, separately for each kind of eyes, which favours the rival. **This
 comparison comes first in the report**, before the three questions, because it is the one that a user of a memory needs.
+"No difference found" does not mean "equal". I will write that my rule is level with the best simple rival in finds only
+when the 90 % t-interval of the difference over the seven kitchens lies between -1 and +1 points. Otherwise I give the
+interval and say that it is not settled. One point is my choice of a gap that would matter to a user.
 
 I will also report how far each memory stays below the robot that knows every true place. That distance is what a better
-memory could still win; the rest is lost by the eyes. This is a description, not a registered question.
+memory could still win; the rest is lost by the eyes. This is a description, not a registered question, and it is
+mostly built in: with 12 % of the things hidden for good, nobody can find much more than 88 %.
 
 With seven kitchens, a question passes only if all seven agree or nearly so. One kitchen that goes the other way can be
 enough to miss 0.05 after Holm.
@@ -140,6 +144,8 @@ Found in time (%), mean of the two kitchens, with the squared error of the belie
   the replay with untouched things kept in place on all seven, with perfect eyes, to check my two earlier studies
   (`benchmarks/memory_test/untouched.py`). None of the memories of this test took part in that run.
 * The robot, its eyes and its errors are simulated. Only the people are real.
+* The size of every difference depends on the miss rates and the 5 % wrong names, which are partly assumptions. With
+  perfect eyes the memories hardly differ.
 * Errors here repeat within a session and a place. A real detector may also recover from another side.
 * `gone` ends the belief completely. That is wrong for two alike things at one place, or for a wrong name.
 * `Presence` reads all matching sightings and looks on each question, and it is not tested on a real Qdrant server.
