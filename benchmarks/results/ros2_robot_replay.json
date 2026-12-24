@@ -1,0 +1,14 @@
+{
+ "source": "ObChange kitchen, Toyota HSR, visits 2 to 6",
+ "ros": "Jazzy, node and replay in one container",
+ "frames": 500,
+ "detections": 442,
+ "names": 21,
+ "places": 43,
+ "worst difference to the library, metres": 0.0005,
+ "worst difference to the library, belief": 0.0,
+ "ms from sending a frame to an answer that includes it": {
+  "median": 33.6,
+  "95 %": 51.8
+ }
+}

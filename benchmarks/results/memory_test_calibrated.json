@@ -1,0 +1,189 @@
+{
+ "note": "squared error of belief, lower is better; exploratory, two design kitchens; robot and eyes simulated, miss rates measured",
+ "eyes": {
+  "like D-FINE": [
+   0.143,
+   0.05,
+   0.401
+  ],
+  "like OWL-ViT": [
+   0.291,
+   0.05,
+   0.44
+  ]
+ },
+ "table": {
+  "like D-FINE": {
+   "believes the last look": {
+    "P01": {
+     "asked": 20206,
+     "as it is": 0.0557,
+     "corrected on the other kitchen": 0.0536
+    },
+    "P08": {
+     "asked": 11184,
+     "as it is": 0.0807,
+     "corrected on the other kitchen": 0.075
+    }
+   },
+   "newest sighting": {
+    "P01": {
+     "asked": 19755,
+     "as it is": 0.0803,
+     "corrected on the other kitchen": 0.0726
+    },
+    "P08": {
+     "asked": 11376,
+     "as it is": 0.1198,
+     "corrected on the other kitchen": 0.1031
+    }
+   },
+   "three missed looks": {
+    "P01": {
+     "asked": 19857,
+     "as it is": 0.0554,
+     "corrected on the other kitchen": 0.0497
+    },
+    "P08": {
+     "asked": 10867,
+     "as it is": 0.0582,
+     "corrected on the other kitchen": 0.0548
+    }
+   },
+   "doubt, every look fresh": {
+    "P01": {
+     "asked": 19639,
+     "as it is": 0.0637,
+     "corrected on the other kitchen": 0.0498
+    },
+    "P08": {
+     "asked": 11206,
+     "as it is": 0.0661,
+     "corrected on the other kitchen": 0.0554
+    }
+   },
+   "Vestige before": {
+    "P01": {
+     "asked": 19626,
+     "as it is": 0.0782,
+     "corrected on the other kitchen": 0.0713
+    },
+    "P08": {
+     "asked": 11072,
+     "as it is": 0.1237,
+     "corrected on the other kitchen": 0.1059
+    }
+   },
+   "Vestige, looks fresh": {
+    "P01": {
+     "asked": 20107,
+     "as it is": 0.0408,
+     "corrected on the other kitchen": 0.0403
+    },
+    "P08": {
+     "asked": 10935,
+     "as it is": 0.0501,
+     "corrected on the other kitchen": 0.0476
+    }
+   },
+   "Vestige, looks depend": {
+    "P01": {
+     "asked": 20043,
+     "as it is": 0.0808,
+     "corrected on the other kitchen": 0.0421
+    },
+    "P08": {
+     "asked": 10704,
+     "as it is": 0.0852,
+     "corrected on the other kitchen": 0.0482
+    }
+   }
+  },
+  "like OWL-ViT": {
+   "believes the last look": {
+    "P01": {
+     "asked": 19711,
+     "as it is": 0.0829,
+     "corrected on the other kitchen": 0.0781
+    },
+    "P08": {
+     "asked": 13291,
+     "as it is": 0.1218,
+     "corrected on the other kitchen": 0.1083
+    }
+   },
+   "newest sighting": {
+    "P01": {
+     "asked": 20179,
+     "as it is": 0.0955,
+     "corrected on the other kitchen": 0.0839
+    },
+    "P08": {
+     "asked": 13055,
+     "as it is": 0.14,
+     "corrected on the other kitchen": 0.1174
+    }
+   },
+   "three missed looks": {
+    "P01": {
+     "asked": 19883,
+     "as it is": 0.0688,
+     "corrected on the other kitchen": 0.0623
+    },
+    "P08": {
+     "asked": 13044,
+     "as it is": 0.0823,
+     "corrected on the other kitchen": 0.0759
+    }
+   },
+   "doubt, every look fresh": {
+    "P01": {
+     "asked": 20005,
+     "as it is": 0.0877,
+     "corrected on the other kitchen": 0.0653
+    },
+    "P08": {
+     "asked": 13136,
+     "as it is": 0.0964,
+     "corrected on the other kitchen": 0.0767
+    }
+   },
+   "Vestige before": {
+    "P01": {
+     "asked": 19887,
+     "as it is": 0.092,
+     "corrected on the other kitchen": 0.0809
+    },
+    "P08": {
+     "asked": 12979,
+     "as it is": 0.1357,
+     "corrected on the other kitchen": 0.1141
+    }
+   },
+   "Vestige, looks fresh": {
+    "P01": {
+     "asked": 20063,
+     "as it is": 0.0581,
+     "corrected on the other kitchen": 0.0561
+    },
+    "P08": {
+     "asked": 13208,
+     "as it is": 0.0722,
+     "corrected on the other kitchen": 0.0688
+    }
+   },
+   "Vestige, looks depend": {
+    "P01": {
+     "asked": 20205,
+     "as it is": 0.1226,
+     "corrected on the other kitchen": 0.0583
+    },
+    "P08": {
+     "asked": 12886,
+     "as it is": 0.124,
+     "corrected on the other kitchen": 0.0661
+    }
+   }
+  }
+ }
+}

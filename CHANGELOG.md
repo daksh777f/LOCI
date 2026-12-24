@@ -6,9 +6,14 @@ The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [0.4.0] — 2026-12-24
+## [0.4.0] — 2026-12-25
 
 ### Added
+- **A ROS 2 node**, `vestige-ros`, with standard messages only: [docs/ROS2.md](docs/ROS2.md). It uses the depth
+  picture to tell "looked and not there" from "could not see it", and its memory survives a restart. Tested with 500
+  recorded frames of a real Toyota HSR.
+- `vestige.ros.ObjectMemory`: the same without ROS, from detections, depth and a camera pose.
+- A harder check of the belief of `vestige.Presence`, in which every rival gets a correction learned from data.
 - `vestige.influence.influence()`: which memories caused an action, found by replaying the decision with
   each memory hidden.
 - A registered study of what a memory is worth to a robot, on seven real kitchens:
