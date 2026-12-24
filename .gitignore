@@ -58,3 +58,4 @@ Thumbs.db
 *.py[cod]
 venv/
 .ipynb_checkpoints/
+.mypy_cache/

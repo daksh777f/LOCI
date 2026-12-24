@@ -8,6 +8,12 @@ The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.4.0] — Unreleased
 
+### Added
+- `vestige.influence.influence()`: which memories caused an action, found by replaying the decision with
+  each memory hidden.
+- A registered study of what a memory is worth to a robot, on seven real kitchens:
+  [docs/KITCHEN_RESULTS.md](docs/KITCHEN_RESULTS.md), code in `benchmarks/kitchen/`.
+
 ### Fixed
 - **Recency ranking returned the wrong memories.** It re-ordered only the most similar page by age, so a
   fresh memory that was a little less similar could never appear. The search now continues until no unseen

@@ -1,0 +1,500 @@
+{
+ "commit": "7c613f57d8893735557cd798f7f12fabc894fe8e",
+ "data": "HD-EPIC movement annotations, real people; the robot is simulated",
+ "kitchens": {
+  "P02": {
+   "requests": 1537,
+   "days": 3,
+   "hours": 4.56,
+   "places": 37,
+   "annotation": {
+    "tracks": 2175,
+    "without two places": 274,
+    "place jumped between moves": 111,
+    "overlapping": 10
+   },
+   "found in time": {
+    "full memory": 0.9342875731945348,
+    "no memory": 0.7755367599219258,
+    "last place only": 0.929733246584255,
+    "habits only": 0.896551724137931,
+    "true place known": 0.955757970071568,
+    "placebo": 0.9342875731945348,
+    "full memory, never looks around": 0.9180221210149642,
+    "learned looking, seed 0": 0.9329863370201692,
+    "learned looking, seed 1": 0.9271307742355237,
+    "learned looking, seed 2": 0.9355888093689004,
+    "learned looking": 0.9319019735415311
+   },
+   "metres": {
+    "full memory": 1184,
+    "no memory": 1471,
+    "last place only": 1197,
+    "habits only": 1278,
+    "true place known": 1177,
+    "placebo": 1184,
+    "full memory, never looks around": 708,
+    "learned looking, seed 0": 1100,
+    "learned looking, seed 1": 973,
+    "learned looking, seed 2": 1092
+   },
+   "placebo changed": 0,
+   "found in time, thing in a closed place": {
+    "full memory": 0.7428571428571429,
+    "no memory": 0.16666666666666666,
+    "last place only": 0.7238095238095238,
+    "habits only": 0.580952380952381,
+    "true place known": 0.8476190476190476,
+    "placebo": 0.7428571428571429,
+    "full memory, never looks around": 0.5047619047619047,
+    "learned looking, seed 0": 0.719047619047619,
+    "learned looking, seed 1": 0.6428571428571429,
+    "learned looking, seed 2": 0.7333333333333333
+   },
+   "why missed with full memory": {
+    "never saw one": 21,
+    "knows a right place": 49,
+    "names a wrong place": 10,
+    "saw it before, knows no place": 21
+   }
+  },
+  "P03": {
+   "requests": 2153,
+   "days": 3,
+   "hours": 7.12,
+   "places": 43,
+   "annotation": {
+    "tracks": 3068,
+    "without two places": 495,
+    "place jumped between moves": 208,
+    "overlapping": 10
+   },
+   "found in time": {
+    "full memory": 0.8824895494658616,
+    "no memory": 0.5982350209010683,
+    "last place only": 0.8727357176033441,
+    "habits only": 0.7951695308871343,
+    "true place known": 0.9345099860659545,
+    "placebo": 0.8824895494658616,
+    "full memory, never looks around": 0.8648397584765444,
+    "learned looking, seed 0": 0.8820250812819321,
+    "learned looking, seed 1": 0.8908499767765908,
+    "learned looking, seed 2": 0.880631676730144,
+    "learned looking": 0.8845022449295556
+   },
+   "metres": {
+    "full memory": 2061,
+    "no memory": 2616,
+    "last place only": 2091,
+    "habits only": 2164,
+    "true place known": 1968,
+    "placebo": 2061,
+    "full memory, never looks around": 1548,
+    "learned looking, seed 0": 1837,
+    "learned looking, seed 1": 1718,
+    "learned looking, seed 2": 1812
+   },
+   "placebo changed": 0,
+   "found in time, thing in a closed place": {
+    "full memory": 0.7534516765285996,
+    "no memory": 0.09072978303747535,
+    "last place only": 0.7554240631163708,
+    "habits only": 0.6291913214990138,
+    "true place known": 0.8560157790927022,
+    "placebo": 0.7534516765285996,
+    "full memory, never looks around": 0.6153846153846154,
+    "learned looking, seed 0": 0.777120315581854,
+    "learned looking, seed 1": 0.7337278106508875,
+    "learned looking, seed 2": 0.727810650887574
+   },
+   "why missed with full memory": {
+    "never saw one": 51,
+    "knows a right place": 104,
+    "saw it before, knows no place": 68,
+    "names a wrong place": 30
+   }
+  },
+  "P04": {
+   "requests": 1334,
+   "days": 3,
+   "hours": 4.59,
+   "places": 29,
+   "annotation": {
+    "tracks": 1827,
+    "without two places": 233,
+    "place jumped between moves": 47,
+    "overlapping": 9
+   },
+   "found in time": {
+    "full memory": 0.9362818590704648,
+    "no memory": 0.8350824587706147,
+    "last place only": 0.9475262368815592,
+    "habits only": 0.9205397301349325,
+    "true place known": 0.9842578710644677,
+    "placebo": 0.9362818590704648,
+    "full memory, never looks around": 0.952023988005997,
+    "learned looking, seed 0": 0.9602698650674663,
+    "learned looking, seed 1": 0.9610194902548725,
+    "learned looking, seed 2": 0.9340329835082459,
+    "learned looking": 0.9517741129435283
+   },
+   "metres": {
+    "full memory": 696,
+    "no memory": 799,
+    "last place only": 711,
+    "habits only": 750,
+    "true place known": 616,
+    "placebo": 696,
+    "full memory, never looks around": 435,
+    "learned looking, seed 0": 579,
+    "learned looking, seed 1": 516,
+    "learned looking, seed 2": 604
+   },
+   "placebo changed": 0,
+   "found in time, thing in a closed place": {
+    "full memory": 0.6634146341463415,
+    "no memory": 0.2731707317073171,
+    "last place only": 0.7219512195121951,
+    "habits only": 0.5853658536585366,
+    "true place known": 0.9560975609756097,
+    "placebo": 0.6634146341463415,
+    "full memory, never looks around": 0.7317073170731707,
+    "learned looking, seed 0": 0.7951219512195122,
+    "learned looking, seed 1": 0.7707317073170732,
+    "learned looking, seed 2": 0.624390243902439
+   },
+   "why missed with full memory": {
+    "knows a right place": 15,
+    "saw it before, knows no place": 36,
+    "never saw one": 34
+   }
+  },
+  "P05": {
+   "requests": 1056,
+   "days": 5,
+   "hours": 3.42,
+   "places": 50,
+   "annotation": {
+    "tracks": 1635,
+    "place jumped between moves": 52,
+    "overlapping": 5,
+    "without two places": 388
+   },
+   "found in time": {
+    "full memory": 0.7897727272727273,
+    "no memory": 0.4479166666666667,
+    "last place only": 0.7708333333333334,
+    "habits only": 0.6865530303030303,
+    "true place known": 0.8465909090909091,
+    "placebo": 0.7897727272727273,
+    "full memory, never looks around": 0.7973484848484849,
+    "learned looking, seed 0": 0.7897727272727273,
+    "learned looking, seed 1": 0.8285984848484849,
+    "learned looking, seed 2": 0.8020833333333334,
+    "learned looking": 0.8068181818181818
+   },
+   "metres": {
+    "full memory": 1374,
+    "no memory": 1583,
+    "last place only": 1358,
+    "habits only": 1483,
+    "true place known": 1178,
+    "placebo": 1374,
+    "full memory, never looks around": 982,
+    "learned looking, seed 0": 1281,
+    "learned looking, seed 1": 1202,
+    "learned looking, seed 2": 1226
+   },
+   "placebo changed": 0,
+   "found in time, thing in a closed place": {
+    "full memory": 0.5685279187817259,
+    "no memory": 0.20304568527918782,
+    "last place only": 0.5989847715736041,
+    "habits only": 0.4263959390862944,
+    "true place known": 0.6852791878172588,
+    "placebo": 0.5685279187817259,
+    "full memory, never looks around": 0.4416243654822335,
+    "learned looking, seed 0": 0.5532994923857868,
+    "learned looking, seed 1": 0.583756345177665,
+    "learned looking, seed 2": 0.5685279187817259
+   },
+   "why missed with full memory": {
+    "never saw one": 42,
+    "knows a right place": 127,
+    "names a wrong place": 12,
+    "saw it before, knows no place": 38,
+    "never asked": 3
+   }
+  },
+  "P06": {
+   "requests": 1310,
+   "days": 2,
+   "hours": 4.06,
+   "places": 38,
+   "annotation": {
+    "tracks": 1883,
+    "place jumped between moves": 140,
+    "without two places": 224,
+    "overlapping": 8
+   },
+   "found in time": {
+    "full memory": 0.9374045801526718,
+    "no memory": 0.8549618320610687,
+    "last place only": 0.9381679389312977,
+    "habits only": 0.9290076335877863,
+    "true place known": 0.9786259541984733,
+    "placebo": 0.9374045801526718,
+    "full memory, never looks around": 0.9419847328244275,
+    "learned looking, seed 0": 0.9534351145038168,
+    "learned looking, seed 1": 0.950381679389313,
+    "learned looking, seed 2": 0.9412213740458015,
+    "learned looking": 0.9483460559796438
+   },
+   "metres": {
+    "full memory": 856,
+    "no memory": 1010,
+    "last place only": 863,
+    "habits only": 922,
+    "true place known": 827,
+    "placebo": 856,
+    "full memory, never looks around": 460,
+    "learned looking, seed 0": 719,
+    "learned looking, seed 1": 620,
+    "learned looking, seed 2": 749
+   },
+   "placebo changed": 0,
+   "found in time, thing in a closed place": {
+    "full memory": 0.7608695652173914,
+    "no memory": 0.38405797101449274,
+    "last place only": 0.7318840579710145,
+    "habits only": 0.6521739130434783,
+    "true place known": 0.9347826086956522,
+    "placebo": 0.7608695652173914,
+    "full memory, never looks around": 0.6086956521739131,
+    "learned looking, seed 0": 0.7463768115942029,
+    "learned looking, seed 1": 0.6739130434782609,
+    "learned looking, seed 2": 0.6884057971014492
+   },
+   "why missed with full memory": {
+    "never saw one": 18,
+    "knows a right place": 40,
+    "saw it before, knows no place": 22,
+    "names a wrong place": 2
+   }
+  },
+  "P07": {
+   "requests": 1016,
+   "days": 3,
+   "hours": 3.58,
+   "places": 42,
+   "annotation": {
+    "tracks": 1531,
+    "without two places": 322,
+    "place jumped between moves": 66,
+    "overlapping": 7
+   },
+   "found in time": {
+    "full memory": 0.9153543307086615,
+    "no memory": 0.6811023622047244,
+    "last place only": 0.9015748031496063,
+    "habits only": 0.8917322834645669,
+    "true place known": 0.9478346456692913,
+    "placebo": 0.9153543307086615,
+    "full memory, never looks around": 0.905511811023622,
+    "learned looking, seed 0": 0.937992125984252,
+    "learned looking, seed 1": 0.9242125984251969,
+    "learned looking, seed 2": 0.9271653543307087,
+    "learned looking": 0.9297900262467191
+   },
+   "metres": {
+    "full memory": 948,
+    "no memory": 1101,
+    "last place only": 944,
+    "habits only": 977,
+    "true place known": 881,
+    "placebo": 948,
+    "full memory, never looks around": 567,
+    "learned looking, seed 0": 794,
+    "learned looking, seed 1": 739,
+    "learned looking, seed 2": 780
+   },
+   "placebo changed": 0,
+   "found in time, thing in a closed place": {
+    "full memory": 0.8121827411167513,
+    "no memory": 0.29441624365482233,
+    "last place only": 0.7868020304568528,
+    "habits only": 0.7411167512690355,
+    "true place known": 0.8984771573604061,
+    "placebo": 0.8121827411167513,
+    "full memory, never looks around": 0.6142131979695431,
+    "learned looking, seed 0": 0.8324873096446701,
+    "learned looking, seed 1": 0.817258883248731,
+    "learned looking, seed 2": 0.8121827411167513
+   },
+   "why missed with full memory": {
+    "never saw one": 16,
+    "knows a right place": 51,
+    "saw it before, knows no place": 13,
+    "names a wrong place": 6
+   }
+  },
+  "P09": {
+   "requests": 1716,
+   "days": 5,
+   "hours": 4.7,
+   "places": 44,
+   "annotation": {
+    "tracks": 2562,
+    "place jumped between moves": 182,
+    "without two places": 473,
+    "overlapping": 12
+   },
+   "found in time": {
+    "full memory": 0.9545454545454546,
+    "no memory": 0.8479020979020979,
+    "last place only": 0.9463869463869464,
+    "habits only": 0.9353146853146853,
+    "true place known": 0.9790209790209791,
+    "placebo": 0.9545454545454546,
+    "full memory, never looks around": 0.9324009324009324,
+    "learned looking, seed 0": 0.9493006993006993,
+    "learned looking, seed 1": 0.9504662004662005,
+    "learned looking, seed 2": 0.946969696969697,
+    "learned looking": 0.948912198912199
+   },
+   "metres": {
+    "full memory": 965,
+    "no memory": 1137,
+    "last place only": 992,
+    "habits only": 1023,
+    "true place known": 895,
+    "placebo": 965,
+    "full memory, never looks around": 622,
+    "learned looking, seed 0": 884,
+    "learned looking, seed 1": 799,
+    "learned looking, seed 2": 884
+   },
+   "placebo changed": 0,
+   "found in time, thing in a closed place": {
+    "full memory": 0.8401360544217688,
+    "no memory": 0.36054421768707484,
+    "last place only": 0.7993197278911565,
+    "habits only": 0.7074829931972789,
+    "true place known": 0.935374149659864,
+    "placebo": 0.8401360544217688,
+    "full memory, never looks around": 0.6700680272108843,
+    "learned looking, seed 0": 0.7891156462585034,
+    "learned looking, seed 1": 0.7857142857142857,
+    "learned looking, seed 2": 0.7925170068027211
+   },
+   "why missed with full memory": {
+    "never saw one": 21,
+    "knows a right place": 28,
+    "names a wrong place": 5,
+    "saw it before, knows no place": 24
+   }
+  }
+ },
+ "policies": [
+  [
+   -12.49953923341186,
+   1.849468211258228,
+   -0.6950521703988948,
+   -0.35256681784203786,
+   -0.07431001953097895,
+   -2.4365414396868075,
+   -0.27990786839240966,
+   -0.0812646886874744,
+   -0.02038216897048848,
+   0.7700310254586784,
+   0.11812711789530077
+  ],
+  [
+   -13.582155929357622,
+   2.022214220105657,
+   -1.3623980717282937,
+   0.6548933352332797,
+   -0.08409247977592099,
+   -2.2677015999573733,
+   -0.5411765403621173,
+   -0.8361066680476604,
+   -0.4292901240203281,
+   -0.07780184302641596,
+   -0.12365886430566676
+  ],
+  [
+   -14.181819644159967,
+   2.0,
+   0.0,
+   0.0,
+   0.0,
+   -1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "engine check": [],
+ "comparisons": {
+  "primary: full memory - no memory": {
+   "mean difference": 0.18705698228317283,
+   "smallest": 0.08244274809160312,
+   "largest": 0.3418560606060606,
+   "kitchens above zero": 7,
+   "p": 0.015625
+  },
+  "full memory - last place only": {
+   "mean difference": 0.006168264505719168,
+   "smallest": -0.011244377811094441,
+   "largest": 0.018939393939393923,
+   "kitchens above zero": 5,
+   "p": 0.15625
+  },
+  "full memory - habits only": {
+   "mean difference": 0.042181065225758534,
+   "smallest": 0.008396946564885543,
+   "largest": 0.10321969696969702,
+   "kitchens above zero": 7,
+   "p": 0.015625
+  },
+  "true place known - full memory": {
+   "mean difference": 0.03949460582446667,
+   "smallest": 0.021470396877033227,
+   "largest": 0.05681818181818177,
+   "kitchens above zero": 7,
+   "p": 0.015625
+  },
+  "learned looking - clock rule": {
+   "mean difference": 0.007415531422997509,
+   "smallest": -0.005633255633255563,
+   "largest": 0.017045454545454475,
+   "kitchens above zero": 5,
+   "p": 0.109375
+  },
+  "clock rule - never looks around": {
+   "mean difference": 0.0054291779736291524,
+   "smallest": -0.015742128935532174,
+   "largest": 0.022144522144522227,
+   "kitchens above zero": 4,
+   "p": 0.359375
+  }
+ },
+ "other notice": {
+  "8 s": {
+   "mean difference": 0.17268912358723396,
+   "smallest": 0.0763636363636363,
+   "largest": 0.2856253889234599,
+   "kitchens above zero": 7,
+   "p": 0.015625
+  },
+  "20 s": {
+   "mean difference": 0.1687653510718212,
+   "smallest": 0.0650542118432027,
+   "largest": 0.3584521384928717,
+   "kitchens above zero": 7,
+   "p": 0.015625
+  }
+ }
+}
