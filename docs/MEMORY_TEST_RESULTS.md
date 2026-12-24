@@ -15,6 +15,8 @@ simulated**, and the rates of the mistakes are partly assumptions.
 * It knows better than the simple rules how sure it can be, except with perfect eyes and when all misses repeat. Then
   "believes the last look" is better.
 * When all misses repeat, no memory helps much more than the last place seen.
+* **Which kind of eyes is real?** Measured afterwards on two real detectors: about 40 % of the misses last, so "half repeat"
+  is the nearest column, not "all repeat" ([NEW_VIEW.md](NEW_VIEW.md)).
 
 Plan, pushed before the run: [MEMORY_TEST_PLAN.md](MEMORY_TEST_PLAN.md) (commit `cce8ecb`). One run. All numbers:
 [`memory_test_test.json`](../benchmarks/results/memory_test_test.json).
