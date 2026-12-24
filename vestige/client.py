@@ -125,7 +125,8 @@ class VestigeClient:
             The results are the same; ranges are faster.
         vector_size: Dimensionality of the embedding vectors.
         decay_lambda: Temporal decay rate for recency weighting (per ms;
-            defaults to a one-hour half-life).
+            0, the default, ranks by similarity alone). Derive one from a
+            half-life with ``vestige.temporal.decay.lambda_from_half_life``.
         distance: Distance metric — ``"cosine"``, ``"dot"``, or ``"euclidean"``.
         max_retries: Maximum number of retry attempts for transient Qdrant failures.
         retry_backoff: Base delay in seconds for exponential backoff between retries.

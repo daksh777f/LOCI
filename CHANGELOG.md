@@ -8,6 +8,24 @@ The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [0.4.0] — Unreleased
 
+### Fixed
+- **Recency ranking returned the wrong memories.** It re-ordered only the most similar page by age, so a
+  fresh memory that was a little less similar could never appear. The search now continues until no unseen
+  memory could enter the top results (`vestige/temporal/exact_topk.py`), on servers, in memory and on the
+  device. Results: [docs/ENGINE_REPAIR.md](docs/ENGINE_REPAIR.md).
+- With euclidean distance, or a negative similarity, recency preferred *older* memories. Age now always
+  lowers a score.
+- A summary inside a spatial box could be missed behind closer ones outside the box.
+
+### Changed — behaviour you may notice
+- **Recency is off by default** (`decay_lambda=0`; it was a half-life of one hour). Now that the ranking is
+  exact, that default would let almost anything seen today beat a perfect match from yesterday. To keep
+  recency: `decay_lambda=lambda_from_half_life(3_600_000)`.
+- Spatial boxes are matched with exact x, y and z ranges instead of Hilbert buckets, which were slower at
+  every size measured. `spatial_index="hilbert"` brings the buckets back; the results are the same.
+- An insert no longer reads the earlier memories of its scene. The in-memory store keeps vectors and
+  filtered fields in flat arrays.
+
 ### Changed — the project is now called Vestige
 - **Package:** `import vestige`; the distribution is `vestige-robotics` (was `loci-stdb`), the native
   module `vestige-core`, the commands `vestige` and `vestige-mcp`.

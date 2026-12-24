@@ -7,7 +7,7 @@ Score formula::
 ``lambda_`` is expressed per millisecond. Because that unit is easy to
 misjudge (1e-4/ms is a ~6.9 second half-life), prefer deriving it from a
 half-life with :func:`lambda_from_half_life`. The library default is
-:data:`DEFAULT_DECAY_LAMBDA` (one-hour half-life).
+:data:`DEFAULT_DECAY_LAMBDA`: no decay, ranking by similarity alone.
 """
 
 from __future__ import annotations
@@ -34,8 +34,9 @@ def lambda_from_half_life(half_life_ms: float) -> float:
     return math.log(2) / half_life_ms
 
 
-#: Default decay rate used by the clients: one-hour half-life.
-DEFAULT_DECAY_LAMBDA = lambda_from_half_life(3_600_000)
+#: Default decay rate used by the clients: off. With a half-life of an hour, a perfect match
+#: from yesterday would lose to almost anything seen today.
+DEFAULT_DECAY_LAMBDA = 0.0
 
 
 def decay_score(

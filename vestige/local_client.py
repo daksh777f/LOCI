@@ -88,8 +88,9 @@ class LocalVestigeClient:
             default (coarsest) query resolution. Ignored when an explicit
             ``resolutions`` list is provided — ``resolutions`` wins.
         vector_size: Dimensionality of embedding vectors.
-        decay_lambda: Temporal decay rate (per ms; defaults to a one-hour
-            half-life).
+        decay_lambda: Temporal decay rate per ms; 0, the default, ranks by
+            similarity alone. Derive one from a half-life with
+            ``vestige.temporal.decay.lambda_from_half_life``.
         distance: Distance metric — ``"cosine"``, ``"dot"``, or ``"euclidean"``.
         retention_policy: Optional policy that purges expired raw points
             from the data collection (cutoff-based; never touches the

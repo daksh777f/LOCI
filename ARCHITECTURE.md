@@ -110,9 +110,11 @@ epochs and scene IDs are carried forward between stages, narrowing the timestamp
 Range and scene filter so finer passes do not re-scan unrelated data. Always
 returns results at the finest available granularity.
 
-**temporal decay** — Re-ranks results using exponential decay:
-`score = similarity × exp(-λ × age_ms)`.  λ defaults to
-`DEFAULT_DECAY_LAMBDA`, a **one-hour half-life**; derive custom rates from a
+**temporal decay** — Ranks by `similarity × exp(-λ × age_ms)` (a negative
+similarity is divided by the factor, so age always lowers a score).  λ is **0 by
+default**, which ranks by similarity alone.  The result is the true top-k of that
+score, not a re-ordered similarity page: see `vestige/temporal/exact_topk.py`.
+Derive a rate from a
 half-life with `vestige.temporal.decay.lambda_from_half_life()` rather than
 setting the per-millisecond `decay_lambda` directly.
 
