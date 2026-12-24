@@ -93,9 +93,12 @@ does no good at all when misses repeat.
 
 * **Taking looks of one visit as dependent.** My [detector study](ABSENCE_RESULTS.md) shows that real detectors miss the same thing
   again and again. I expected that a memory which knows this would do better. My simple version did not, on the design kitchens
-  and again here. It assumes that half of the misses last for a visit. It also does not use the fact that a thing that was
-  just detected is not hidden, so it lets go of missing things too slowly. **A better version is untested**, so this does
-  not show that the idea is wrong. It stays in the library as an option (`Rates(blind=...)`) and is off by default.
+  and again here. It assumes that half of the misses last for a visit, and it forgets that a thing that
+  was just detected is not hidden. So I tried a better model after the test, on the two design kitchens only: it knows that,
+  and it is even told how often misses repeat. **It did not help either.** Wherever misses repeat, its error was higher than
+  that of the default rule in both kitchens, and it found at most 0.5 points fewer and 0.1 points more
+  ([`memory_test_repeats.json`](../benchmarks/results/memory_test_repeats.json)). I stop here: with these simulated eyes,
+  a memory rule does not repair misses that repeat. It stays in the library as an option (`Rates(blind=...)`) and is off by default.
 * **Finding more than the simple rules.** A better belief did not turn into clearly more finds. One possible reason is that
   finding needs only the right order of the places, not the right certainty. A robot that can choose to look again or to ask might use the belief better. I have not tested that.
 
