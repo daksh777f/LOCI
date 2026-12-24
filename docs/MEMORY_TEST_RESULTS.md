@@ -1,13 +1,15 @@
 # Open memory test: which memory helps a robot whose eyes make mistakes?
 
-Eight memories were given the same day, the same simulated robot and the same simulated eyes. Only the memory was
-swapped. The people and their movements are real (HD-EPIC, seven kitchens). **The robot, its eyes and their mistakes are
+Four simple rules, the old Vestige, the new Vestige rule, a variant of it, and a robot without memory were given the
+same day, the same simulated robot and the same simulated eyes. Only the memory was swapped. The people and their movements are real (HD-EPIC, seven kitchens). **The robot, its eyes and their mistakes are
 simulated**, and the rates of the mistakes are partly assumptions.
 
 **In short**
 
-* Vestige can now store "I looked, and it was not there", in `vestige.Presence`. With 12 % fresh misses the robot
+* Vestige can now store "I looked, and it was not there" and "somebody took it", in `vestige.Presence`. With 12 % fresh misses the robot
   found 1.7 points more in time than with the old Vestige (86.8 % against 85.0 %, 6 of 7 kitchens).
+* **It does not always find more than the old Vestige.** With perfect eyes, or when all misses repeat, it finds slightly
+  fewer things (0.2 to 0.6 points).
 * **It is not better at finding things than the best simple rule.** It is level with it for four kinds of eyes. For
   the other two (half of the misses repeat, 30 % fresh) it is 0.7 and 0.5 points ahead, which is not settled.
 * It knows better than the simple rules how sure it can be, except with perfect eyes and when all misses repeat. Then
@@ -16,6 +18,20 @@ simulated**, and the rates of the mistakes are partly assumptions.
 
 Plan, pushed before the run: [MEMORY_TEST_PLAN.md](MEMORY_TEST_PLAN.md) (commit `cce8ecb`). One run. All numbers:
 [`memory_test_test.json`](../benchmarks/results/memory_test_test.json).
+
+## Against the old Vestige
+
+| eyes | new, found | old, found | new minus old, points | kitchens where new finds more | new, error | old, error |
+|:--|--:|--:|--:|--:|--:|--:|
+| perfect | 95.7 | 96.0 | -0.3 | 2 of 7 | 0.044 | 0.108 |
+| 12 % fresh | 86.8 | 85.0 | +1.7 | 6 of 7 | 0.041 | 0.094 |
+| 12 % half repeat | 84.3 | 83.8 | +0.5 | 5 of 7 | 0.051 | 0.113 |
+| 12 % all repeat | 82.0 | 82.2 | -0.2 | 1 of 7 | 0.071 | 0.145 |
+| 30 % fresh | 75.9 | 73.9 | +2.1 | 7 of 7 | 0.052 | 0.099 |
+| 30 % all repeat | 68.1 | 68.7 | -0.6 | 0 of 7 | 0.101 | 0.182 |
+
+Only the row "12 % fresh" was a registered question; the others are a description. The old Vestige stores sightings only.
+The new one also stores looks and things that were taken away, so the difference is the effect of both together.
 
 ## Against the best simple rival
 
@@ -76,11 +92,12 @@ does no good at all when misses repeat.
 ## What did not work
 
 * **Taking looks of one visit as dependent.** My [detector study](ABSENCE_RESULTS.md) shows that real detectors miss the same thing
-  again and again. I expected that a memory which knows this would do better. It did not, on the design kitchens and again
-  here, even when all misses repeated. It lets go of missing things too slowly. It stays in the library as an option
-  (`Rates(blind=...)`) and is off by default.
-* **Finding more than the simple rules.** A better belief did not turn into clearly more finds, because this robot only uses
-  the most believed place. A robot that can choose to look again or to ask might use the belief better. I have not tested that.
+  again and again. I expected that a memory which knows this would do better. My simple version did not, on the design kitchens
+  and again here. It assumes that half of the misses last for a visit. It also does not use the fact that a thing that was
+  just detected is not hidden, so it lets go of missing things too slowly. **A better version is untested**, so this does
+  not show that the idea is wrong. It stays in the library as an option (`Rates(blind=...)`) and is off by default.
+* **Finding more than the simple rules.** A better belief did not turn into clearly more finds. One possible reason is that
+  finding needs only the right order of the places, not the right certainty. A robot that can choose to look again or to ask might use the belief better. I have not tested that.
 
 ## Limits
 

@@ -120,9 +120,10 @@ memory.gone(0.2, 0.5, 0.1, now + 120_000, cup)  # somebody took it
 print(memory.where(cup))  # []
 ```
 
-I gave eight memories the same day, robot and faulty eyes. With 12 % of the looks missing a thing at random, this found
-1.7 points more in time than the old Vestige (6 of 7 kitchens). It is **not** better at finding things than the best
-simple rule, and when the same misses repeat, no memory helps much. The robot and its eyes are simulated:
+I gave this and other memories the same day, robot and faulty eyes. With 12 % of things missed at random, storing looks
+and "somebody took it" together found 1.7 points more in time than the old Vestige (6 of 7 kitchens). With perfect
+eyes, or when the same misses always repeat, it found slightly fewer (0.2 to 0.6 points). It is **not** better at
+finding things than the best simple rule. The robot and its eyes are simulated:
 [docs/MEMORY_TEST_RESULTS.md](docs/MEMORY_TEST_RESULTS.md).
 
 ## When may a memory say "it was not there"?
