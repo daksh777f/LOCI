@@ -188,6 +188,21 @@ jobs:
   # working tree and prove /insert and /query actually work against Qdrant.
   # VESTIGE_VECTOR_SIZE=8 keeps the JSON payloads tiny; the server validates
   # vector length against this setting.
+  ros2:
+    # The real node in ROS 2 Jazzy: a drawn room is sent through it, and it must believe what the
+    # library believes. Needs no recordings.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the ROS 2 image
+        run: docker build -f ros/Dockerfile -t vestige-ros .
+
+      - name: Send a drawn room through the node
+        run: >
+          docker run --rm --shm-size 512m vestige-ros
+          bash -c 'vestige-ros & python3 ros/replay.py'
+
   docker-smoke:
     runs-on: ubuntu-latest
     steps:
