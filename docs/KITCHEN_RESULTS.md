@@ -3,7 +3,8 @@
 One registered run on seven real kitchens. The plan was pushed first: [KITCHEN_PLAN.md](KITCHEN_PLAN.md).
 All numbers are in [`kitchen_test.json`](../benchmarks/results/kitchen_test.json).
 
-**With its memory, the robot found 90.7 % of the things in time. Without it, the same robot found 72.0 %.**
+**With its memory, the robot found 90.7 % of the things in time. Without it, the same robot found 72.0 %**
+(averages over the seven kitchens).
 Memory helped in all seven kitchens (p = 0.016, the smallest value seven kitchens can give).
 
 The people, the things and their 10,122 pick-ups in 32 hours of recording are real
@@ -29,7 +30,8 @@ thing was found before the person picked it up, or it was not.
 | P09 | 1,716 | 95.5 | 84.8 | 94.6 | 93.5 | 97.9 | 93.2 | 94.9 |
 | **mean** | 10,122 | **90.7** | **72.0** | **90.1** | **86.5** | **94.7** | **90.2** | **91.5** |
 
-"No memory" is not a blind robot. It still searches in a good order, from habits in two other kitchens.
+"No memory" is not a blind robot. It still searches in a good order, from habits in two other kitchens,
+and it still knows when it last opened each closed place.
 
 | comparison, in points | mean | range | above zero | p |
 |:--|--:|:--|:--|--:|
@@ -51,21 +53,22 @@ that never looks around when idle 59.8 %.
 ## What did not work
 
 * **Learning did not clearly help.** The learned rule for looking around was 0.7 points better than a fixed
-  20-minute clock, and this can be chance (p = 0.11). A full reinforcement-learning policy lost to
-  the hand-made planner on the design kitchens, so I did not test it here.
-* **Habits add little to the last place seen**: 0.6 points (p = 0.16). Remembering where each thing was
-  last seen does most of the work.
+  20-minute clock, and this can be chance (p = 0.11). It was found by direct policy
+  search. I also began to train a neural network, but stopped after one round, so this study says nothing
+  about reinforcement learning with a network.
+* **Habits add little to the last place seen**: 0.6 points (p = 0.16). The two overlap: over no
+  memory, the last place alone gains 18.1 points and habits alone gain 14.5.
 * **Looking around when idle did not help overall** (+0.5 points, p = 0.36). It helped for closed places and cost
   time elsewhere. In P04, P05 and P06 the robot did better without it.
 
 ## What is left
 
-A robot that always knows the true place would find 94.7 %. So a perfect memory could add 3.9 points at
-most with this robot. The 907 misses with full memory:
+A robot that always knows the true place would find 94.7 %. That is 3.9 points more,
+with the same planner. The 907 misses with full memory:
 
 | the robot, when asked | misses | share |
 |:--|--:|--:|
-| knew a right place, but came too late | 414 | 46 % |
+| memory included a right place, but the thing was not found in time | 414 | 46 % |
 | had seen one before, but knew no place for it now | 222 | 24 % |
 | had never seen one | 203 | 22 % |
 | memory named a wrong place | 65 | 7 % |
@@ -74,8 +77,10 @@ most with this robot. The 907 misses with full memory:
 ## Does this use Vestige?
 
 The replays keep the robot's memory in plain arrays, for speed. On the two design kitchens I ran the same
-replay with every event stored in Vestige and every recall done as a vector search. It gave the same
-result for every request, with 3,750 and 3,097 memories
+replay with every sighting event stored in Vestige and recalled by a vector search. When each place was
+last looked into stayed in an array. The vectors are a fixed random direction per kind of thing: a
+stand-in, not a semantic result, so the search acts as an exact lookup. It gave the same result for every
+request, with 3,750 and 3,097 memories
 ([`kitchen_design.json`](../benchmarks/results/kitchen_design.json)). I did not repeat this on the seven
 test kitchens. The study shows what this kind of memory is worth, not that Vestige beats another store.
 

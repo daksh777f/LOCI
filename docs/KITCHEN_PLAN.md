@@ -89,4 +89,11 @@ P01 and P08 together with three seeds and averaged, and I report it whatever it 
 
 ## Changes after registration
 
-None.
+The rules, the code and the comparisons did not change. Two corrections to the text (2026-12-24, after
+the test):
+
+* The section on the learned policy says that a trained network stayed below its rival "from nothing or
+  as a correction". My logs show only one training round of the correction, after which I stopped. It was
+  below the planner in both kitchens then, but one round is too little for a conclusion.
+* The numbers of the policy search in that section come from a prototype. They have no result file in
+  this repository.
