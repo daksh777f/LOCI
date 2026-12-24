@@ -13,7 +13,7 @@
 │  funnel.py  — multi-scale coarse→fine search  │
 ├───────────────────────────────────────────────┤
 │           Indexing & Routing Layer            │
-│  spatial/  — 4D Hilbert encoding + bucketing  │
+│  spatial/  — box ranges, optional Hilbert     │
 │  temporal/ — logical epochs: consolidation,   │
 │              retention, decay scoring         │
 ├───────────────────────────────────────────────┤
@@ -90,7 +90,9 @@ issues **one search on `loci_data` plus one on `loci_summary`** and merges the
 results (the async client runs the two searches **concurrently** via
 `asyncio.gather`).
 
-Hilbert cover rules: when the time window falls inside a **single epoch**, the
+**The box** — by default three indexed ranges on `x`, `y` and `z`. The Hilbert
+cover is used only with `spatial_index="hilbert"` or `adaptive=True`; it was slower at
+every size measured ([docs/FILTER_STRATEGIES.md](docs/FILTER_STRATEGIES.md)). Its rules: when the time window falls inside a **single epoch**, the
 bucket cover uses that epoch's normalised t-bounds — full 4D selectivity. When
 the window spans **multiple epochs**, or there is no window, the cover is
 computed over the full t range `[0, 1]` — spatial-only selectivity — because
@@ -131,7 +133,7 @@ Three client implementations share identical APIs:
 
 Both support:
 - `insert()` / `insert_batch()` — with automatic causal linking within scenes
-- `query()` — spatiotemporal ANN search with Hilbert pre-filtering
+- `query()` — vector search inside a box and a time window
 - `predict_and_retrieve()` — the novel predict-then-search primitive
 - `get_trajectory()` — causal chain traversal
 
@@ -153,12 +155,11 @@ insert_batch(states)
 
 query(vector, bounds, time_window)
   → time window → indexed timestamp_ms Range condition
-  → single-epoch window: epoch-local 4D Hilbert cover
-    multi-epoch or no window: spatial-only cover (t carried by the Range)
-  → search loci_data (Range + Hilbert MatchAny)
-    + search loci_summary (Range only, no Hilbert payload)
+  → box → indexed x, y, z Range conditions (or a Hilbert cover, if selected)
+  → search loci_data + search loci_summary with the same ranges
     (async client runs both searches concurrently)
-  → merge → exact post-filter → apply temporal decay → re-rank
+  → with recency on: repeat on the time span in which an unseen memory could still win
+  → merge → exact check → rank
   → return WorldStates with vectors
 
 predict_and_retrieve(context_vector, predictor_fn, horizon)

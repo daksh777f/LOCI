@@ -39,7 +39,8 @@ On all three S1 is slower than S2 at the same recall: median 17.612 ± 3.388 ms 
 0.702 ± 0.095 ms on D2, 8.648 ± 2.646 ms against 0.487 ± 0.107 ms at 20k, and 12.383 ± 4.491 ms
 against 0.706 ± 0.282 ms at 200k. S1's time includes computing the Hilbert buckets in
 Python and sending them as a `MatchAny` list, which is how the engine ships. H5 is therefore falsified at every measured N, and the registered commitment
-applies: route spatial queries through native range filters. That code change is not part of this page.
+applies: route spatial queries through native range filters. That code change was made later, in
+0.4.0: ranges are the default in every client. This page describes the engine before it.
 
 ### What the pattern used by other robot memory systems costs
 

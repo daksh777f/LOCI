@@ -139,7 +139,7 @@ together, and answers the questions embodied systems actually ask:
 |  | Plain vector DB | LLM agent memory | **Vestige** |
 |:--|:--|:--|:--|
 | Built for | any embedding | chat and text facts | **sensor and world-model embeddings in space and time** |
-| `(x, y, z, t)` as a first-class index | payload filters you wire up yourself | not applicable | **Hilbert-bucketed 4D address** |
+| `(x, y, z, t)` as a first-class index | payload filters you wire up yourself | not applicable | **indexed ranges inside the vector search** |
 | Space + time + similarity in one call | DIY | not applicable | **one `query(...)`** |
 | "Is this new?" | not built in | not built in | **novelty score** (1 − best similarity) |
 | Trajectories and causal links | not built in | not built in | **built in** |
@@ -248,33 +248,28 @@ Vestige is a memory layer on top of [Qdrant](https://qdrant.tech), with an
 in-process backend for zero-infra use. Three primitives make space and time
 first-class:
 
-### 1. Multi-resolution Hilbert bucketing
+### 1. Exact boxes in space and time
 
-`(x, y, z, t)` is encoded on a 4D Hilbert curve at several resolutions (p = 4,
-8, 12). A spatial bounding box becomes a single integer pre-filter on the
-curve, followed by an exact payload post-filter as the authoritative geometric
-check, so there are no false negatives at box boundaries. With
-`adaptive=True`, dense regions are promoted to finer resolutions at query time.
-
-**Measured on Qdrant Edge, this bucketing gave no speed benefit** over plain range filters, at the
-same recall ([docs/FILTER_STRATEGIES.md](docs/FILTER_STRATEGIES.md)). The Edge store therefore
-filters boxes with ranges only. The server clients and `LocalVestigeClient` still use the buckets.
+Position and time are indexed payload fields. A box and a time window become range conditions inside
+the vector search, so the search only visits memories that match, and nothing at the border of a box
+is lost.
 
 ```
-         Naive Qdrant              Vestige
-    ┌──────────────────┐     ┌──────────────────┐
-    │ x_min ≤ x ≤ x_max│     │                  │
-    │ y_min ≤ y ≤ y_max│ →   │ hilbert_r4 ∈ {…} │
-    │ z_min ≤ z ≤ z_max│     │  (single filter)  │
-    └──────────────────┘     └──────────────────┘
+    query(vector, box, window)
+        → x_min ≤ x ≤ x_max, y …, z …, t_start ≤ t ≤ t_end   (indexed ranges)
+        → nearest vectors among exactly those memories
 ```
+
+Vestige started with a 4D Hilbert curve for this step. I measured it against plain ranges and it was
+slower at every size, at the same recall ([docs/FILTER_STRATEGIES.md](docs/FILTER_STRATEGIES.md)), so
+ranges are now the default. `spatial_index="hilbert"` still selects the curve.
 
 ### 2. Bounded storage that ages like memory
 
 All raw states live in one **`loci_data`** collection and consolidated
 summaries in one **`loci_summary`** collection, so the collection count stays
 fixed however long you ingest. Epochs (default 5 s) are **logical**: the unit
-of consolidation and of Hilbert t-normalisation. Time-windowed queries use an
+of consolidation. Time-windowed queries use an
 indexed `timestamp_ms` range filter. With a `ConsolidationPolicy`, old
 episodes fold into per-scene summaries instead of being deleted: recent memory
 stays sharp, old memory becomes gist, and storage stays bounded.
@@ -314,7 +309,7 @@ time range.
 │  funnel.py  — multi-scale coarse→fine search  │
 ├───────────────────────────────────────────────┤
 │           Indexing & Routing Layer            │
-│  spatial/  — multi-res Hilbert + overlap      │
+│  spatial/  — box ranges, optional Hilbert     │
 │  temporal/ — logical epochs: consolidation,   │
 │              retention, decay scoring         │
 ├───────────────────────────────────────────────┤
@@ -467,7 +462,11 @@ integration guides.
 
 ## Performance
 
-I publish what I measure, including where Vestige loses. All numbers below come
+I publish what I measure, including where Vestige loses.
+
+**The table below describes the engine before the 0.4.0 repairs**, which changed box search, inserts
+and recency ranking. Old and new code, measured side by side:
+[docs/ENGINE_REPAIR.md](docs/ENGINE_REPAIR.md). The numbers in the table come
 straight from `benchmarks/results/retrieval_latest.json` (in-memory
 `LocalVestigeClient` backend, 128-dim vectors, 500 queries per scenario, seed 42,
 Apple Silicon / arm64, Python 3.14). Latency depends heavily on query type:
@@ -512,7 +511,7 @@ the design.
 
 **SpatCode** (WWW 2026, arXiv 2601.09530) encodes coordinates into the
 embedding space for soft/fuzzy retrieval via RoPE-style positional encoding.
-Vestige uses Hilbert bucketing for **exact geometric range queries** with
+Vestige uses indexed ranges for **exact geometric range queries** with
 deterministic behavior. Use SpatCode when semantic proximity matters (e.g.
 "find images taken near this location"). Use Vestige when physical boundaries
 matter (e.g. "find all observations within this 3D bounding box in the last 5
