@@ -23,7 +23,7 @@ The highest-impact contributions right now are **integrations with the tools
 physical-AI builders already use**. Each one is self-contained and a great
 first project:
 
-- **ROS 2**: a node that turns odometry + camera embeddings into Vestige memories
+- **ROS 2**: a run of [the node](docs/ROS2.md) on a real robot, or a service that turns camera embeddings into memories
   and exposes recall/novelty as services.
 - **LeRobot**: a dataset loader and a policy-memory example.
 - **NVIDIA Isaac Sim / Habitat**: an end-to-end example with real embeddings.
