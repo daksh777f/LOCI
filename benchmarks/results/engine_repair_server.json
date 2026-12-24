@@ -1,0 +1,228 @@
+{
+ "data": "synthetic: random unit vectors, places and times within one day",
+ "commits": {
+  "old": "deefdcf",
+  "new": "0417ad2"
+ },
+ "machine": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel, Windows, Python 3.12.7",
+ "settings": {
+  "dimensions": 128,
+  "k": 10,
+  "rounds": 5,
+  "half_life_ms": 3600000
+ },
+ "summary": {
+  "1000": {
+   "box search ms": {
+    "old": 57.579239999176934,
+    "new": 19.925899998634122,
+    "times faster": 3.1966655903431653,
+    "plus or minus": 1.84976277498738
+   },
+   "box and window search ms": {
+    "old": 47.29195999971125,
+    "new": 11.082679996616207,
+    "times faster": 4.270831835490483,
+    "plus or minus": 1.8407668814960134
+   },
+   "insert ms": {
+    "old": 58.99778000020888,
+    "new": 22.22215999790933,
+    "times faster": 2.7281631933112087,
+    "plus or minus": 0.773812588936857
+   },
+   "recency recall@10": {
+    "old": 0.2495,
+    "new": 1.0,
+    "old range": [
+     0.24499999999999997,
+     0.265
+    ],
+    "new range": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "10000": {
+   "box search ms": {
+    "old": 66.67534000298474,
+    "new": 17.230639993795194,
+    "times faster": 4.380398726279247,
+    "plus or minus": 1.7606014514160493
+   },
+   "box and window search ms": {
+    "old": 65.84566000383347,
+    "new": 18.558440005290322,
+    "times faster": 3.9812735388014926,
+    "plus or minus": 1.7957510888616754
+   },
+   "insert ms": {
+    "old": 359.5139800047036,
+    "new": 28.495820000534877,
+    "times faster": 12.525461553567837,
+    "plus or minus": 3.6208596870585246
+   },
+   "recency recall@10": {
+    "old": 0.1325,
+    "new": 1.0,
+    "old range": [
+     0.10250000000000001,
+     0.17
+    ],
+    "new range": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "rounds": {
+  "1000": [
+   {
+    "old": {
+     "box search ms": 47.70369999459945,
+     "box and window search ms": 41.110999998636544,
+     "insert ms": 49.88789999333676,
+     "recency recall@10": 0.24499999999999997
+    },
+    "new": {
+     "box search ms": 19.25630000187084,
+     "box and window search ms": 12.693099997704849,
+     "insert ms": 21.612399999867193,
+     "recency recall@10": 1.0
+    }
+   },
+   {
+    "new": {
+     "box search ms": 14.698700004373677,
+     "box and window search ms": 11.4222999982303,
+     "insert ms": 20.695100000011735,
+     "recency recall@10": 1.0
+    },
+    "old": {
+     "box search ms": 78.4404000005452,
+     "box and window search ms": 73.54759999725502,
+     "insert ms": 56.44090000714641,
+     "recency recall@10": 0.24500000000000002
+    }
+   },
+   {
+    "old": {
+     "box search ms": 43.37439998926129,
+     "box and window search ms": 48.232700006337836,
+     "insert ms": 57.442499994067475,
+     "recency recall@10": 0.24500000000000002
+    },
+    "new": {
+     "box search ms": 22.963700001128018,
+     "box and window search ms": 10.391099989647046,
+     "insert ms": 29.062299989163876,
+     "recency recall@10": 1.0
+    }
+   },
+   {
+    "new": {
+     "box search ms": 29.101099993567914,
+     "box and window search ms": 10.470699999132194,
+     "insert ms": 18.875599998864345,
+     "recency recall@10": 1.0
+    },
+    "old": {
+     "box search ms": 61.803700009477325,
+     "box and window search ms": 46.63769999751821,
+     "insert ms": 67.28970000403933,
+     "recency recall@10": 0.24749999999999997
+    }
+   },
+   {
+    "old": {
+     "box search ms": 56.57400000200141,
+     "box and window search ms": 26.930799998808652,
+     "insert ms": 63.92790000245441,
+     "recency recall@10": 0.265
+    },
+    "new": {
+     "box search ms": 13.609699992230162,
+     "box and window search ms": 10.436199998366646,
+     "insert ms": 20.8654000016395,
+     "recency recall@10": 1.0
+    }
+   }
+  ],
+  "10000": [
+   {
+    "old": {
+     "box search ms": 54.41620000055991,
+     "box and window search ms": 59.381900005973876,
+     "insert ms": 315.673400007654,
+     "recency recall@10": 0.14750000000000002
+    },
+    "new": {
+     "box search ms": 13.145299992174841,
+     "box and window search ms": 20.497900011832826,
+     "insert ms": 21.27420000033453,
+     "recency recall@10": 1.0
+    }
+   },
+   {
+    "new": {
+     "box search ms": 32.442599986097775,
+     "box and window search ms": 16.42940001329407,
+     "insert ms": 40.021799999522045,
+     "recency recall@10": 1.0
+    },
+    "old": {
+     "box search ms": 66.037900003721,
+     "box and window search ms": 61.236199995619245,
+     "insert ms": 484.6947000041837,
+     "recency recall@10": 0.17
+    }
+   },
+   {
+    "old": {
+     "box search ms": 73.04840000870172,
+     "box and window search ms": 72.40390000515617,
+     "insert ms": 389.05670000531245,
+     "recency recall@10": 0.1325
+    },
+    "new": {
+     "box search ms": 13.599199999589473,
+     "box and window search ms": 14.022200004546903,
+     "insert ms": 28.224599998793565,
+     "recency recall@10": 1.0
+    }
+   },
+   {
+    "new": {
+     "box search ms": 13.85160000063479,
+     "box and window search ms": 10.97269999445416,
+     "insert ms": 22.190000003320165,
+     "recency recall@10": 1.0
+    },
+    "old": {
+     "box search ms": 76.46460000250954,
+     "box and window search ms": 63.09670000337064,
+     "insert ms": 169.4226000108756,
+     "recency recall@10": 0.11000000000000001
+    }
+   },
+   {
+    "old": {
+     "box search ms": 63.40959999943152,
+     "box and window search ms": 73.10960000904743,
+     "insert ms": 438.7224999954924,
+     "recency recall@10": 0.10250000000000001
+    },
+    "new": {
+     "box search ms": 13.11449999047909,
+     "box and window search ms": 30.87000000232365,
+     "insert ms": 30.76850000070408,
+     "recency recall@10": 1.0
+    }
+   }
+  ]
+ },
+ "engine": "Qdrant server",
+ "conditions": "Qdrant 1.18.3 in Docker Desktop on the same laptop, container limited to 1200 MB; about 0.3 GB of memory free before the run; qdrant-client 1.20.1 warns that it is two minor versions ahead of the server"
+}
