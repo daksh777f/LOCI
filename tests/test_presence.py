@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from vestige import LocalVestigeClient, Presence, WorldState
-from vestige.presence import BLIND, MISS, belief, chance_of_misses
+from vestige.presence import Rates, belief
 
 CUP, PAN = [1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0]
 A, B = (0.2, 0.4, 0.5), (0.8, 0.4, 0.5)
@@ -73,15 +73,29 @@ def test_a_moved_thing_is_believed_at_the_new_spot_first(memory):
     assert [round(b.state.x, 1) for b in memory.where(CUP)] == [0.8, 0.2]
 
 
-def test_many_looks_in_one_visit_are_weaker_than_the_same_looks_in_many():
-    assert belief([0, 9]) > 0.5
-    assert belief([0] + [1] * 9) < 0.05
-    assert belief([0, 9], blind=0.0) < 0.05  # every look as fresh evidence: far too sure
+def test_many_looks_in_one_visit_are_weaker_when_things_may_stay_hidden():
+    hides = Rates(blind=0.076)
+    assert belief([0, 9], hides) > 2 * belief([0] + [1] * 9, hides)
+    assert belief([0, 9], hides) > 2 * belief([0, 9])  # every look a fresh proof
 
 
-def test_one_visit_never_says_more_than_the_blind_share():
-    assert chance_of_misses(10_000, False, 0.1, 0.4) == pytest.approx(0.1)
-    assert chance_of_misses(0, False, 0.1, 0.4) == 1.0
+def test_with_no_reason_to_doubt_the_belief_is_full_or_empty():
+    sure = Rates(blind=0.0, miss=0.0, wrong=0.0, leave_visit=0.0, leave_look=0.0)
+    assert belief([0], sure) == 1.0
+    assert belief([0, 3], sure) == 0.0
+    assert belief([0, 1], Rates(miss=0.0, wrong=0.0, leave_visit=0.1)) == 0.0
+
+
+def test_one_miss_follows_bayes_rule():
+    rates = Rates(blind=0.1, miss=0.4, wrong=0.0, leave_visit=0.2, leave_look=0.0)
+    missed = 0.8 * (0.1 + 0.9 * 0.4)
+    assert belief([0, 1], rates) == pytest.approx(missed / (missed + 0.2))
+
+
+def test_looks_correct_a_false_sighting_even_when_things_may_stay_hidden():
+    never_there = belief([20], Rates(blind=0.06, miss=0.06))
+    assert never_there < 0.6
+    assert never_there < belief([20], Rates(blind=0.06, miss=0.06, wrong=0.0)) - 0.3
 
 
 def test_visits_are_split_by_the_gap(memory):
@@ -106,13 +120,13 @@ def test_the_defaults_are_the_measured_ones():
     misses = json.loads((results / "absence.json").read_text(encoding="utf-8"))["misses"]
     never = misses["dfine"]["2.0 Hz"]["independent"]["at_most_5_percent"]["observed"]
     why = json.loads((results / "absence_why_missed.json").read_text(encoding="utf-8"))
-    assert pytest.approx(never, abs=5e-4) == BLIND
-    assert pytest.approx(1 - why["dfine"]["per_frame"]["observed"], abs=5e-3) == MISS
+    assert never == pytest.approx(0.076, abs=5e-4)  # quoted at Rates.blind
+    assert pytest.approx(1 - why["dfine"]["per_frame"]["observed"], abs=5e-3) == Rates().miss
 
 
 def test_wrong_use_is_refused():
     client = LocalVestigeClient(vector_size=4)
     with pytest.raises(ValueError, match="two clients"):
         Presence(client, client)
-    with pytest.raises(ValueError, match="blind"):
-        Presence(client, LocalVestigeClient(vector_size=4), blind=1.0)
+    with pytest.raises(ValueError, match="rate"):
+        Rates(blind=1.0)
