@@ -19,12 +19,14 @@ from typing import Any, cast
 from qdrant_client import QdrantClient
 from qdrant_client.http.exceptions import UnexpectedResponse
 from qdrant_client.models import (
+    Direction,
     Distance,
     FieldCondition,
     Filter,
     FilterSelector,
     MatchAny,
     MatchValue,
+    OrderBy,
     PayloadSchemaType,
     PointStruct,
     Range,
@@ -37,7 +39,12 @@ from vestige.retrieval.predict import PredictRetrieveResult, PredictThenRetrieve
 from vestige.retrieval.predict import predict_and_retrieve as _predict_and_retrieve
 from vestige.schema import ScoredWorldState, WorldState
 from vestige.spatial.adaptive import AdaptiveResolution
-from vestige.spatial.filtering import exact_payload_match
+from vestige.spatial.filtering import (
+    AXES,
+    box_ranges,
+    exact_payload_match,
+    resolve_spatial_index,
+)
 from vestige.spatial.hilbert import HilbertIndex
 from vestige.spatial.query_plan import bounds_for_epoch, choose_query_resolution
 from vestige.temporal.consolidation import (
@@ -50,6 +57,7 @@ from vestige.temporal.consolidation import (
     summary_collection_name,
 )
 from vestige.temporal.decay import DEFAULT_DECAY_LAMBDA, apply_decay
+from vestige.temporal.exact_topk import RecencySearch
 from vestige.temporal.retention import RetentionManager, RetentionPolicy
 from vestige.temporal.sharding import epoch_id
 
@@ -88,7 +96,6 @@ def _point_vector(point: Any) -> list[float]:
 
 
 _EXACT_FILTER_OVERFETCH = 3
-_OVERFETCH_GROWTH = 4  # factor by which a truncated, under-filled search is widened
 _SCROLL_PAGE_SIZE = 256
 
 # Map public distance names to Qdrant enum values
@@ -113,9 +120,13 @@ class VestigeClient:
         spatial_resolution: Hilbert curve resolution order (bits per dimension)
             used as the default (coarsest) query resolution. Ignored when an
             explicit ``resolutions`` list is provided — ``resolutions`` wins.
+        spatial_index: How a spatial box is pre-filtered: ``"range"`` (default)
+            uses plain x, y and z ranges, ``"hilbert"`` adds Hilbert buckets.
+            The results are the same; ranges are faster.
         vector_size: Dimensionality of the embedding vectors.
         decay_lambda: Temporal decay rate for recency weighting (per ms;
-            defaults to a one-hour half-life).
+            0, the default, ranks by similarity alone). Derive one from a
+            half-life with ``vestige.temporal.decay.lambda_from_half_life``.
         distance: Distance metric — ``"cosine"``, ``"dot"``, or ``"euclidean"``.
         max_retries: Maximum number of retry attempts for transient Qdrant failures.
         retry_backoff: Base delay in seconds for exponential backoff between retries.
@@ -146,6 +157,7 @@ class VestigeClient:
         max_retries: int = 3,
         retry_backoff: float = 0.5,
         resolutions: list[int] | None = None,
+        spatial_index: str | None = None,
         api_key: str | None = None,
         collection_prefix: str = "",
         base_url: str | None = None,
@@ -191,6 +203,7 @@ class VestigeClient:
         # Frontier of time this client has inserted; maintenance clocks off
         # max(wall clock, frontier) so future-dated streams still age out.
         self._newest_timestamp_ms = 0
+        self._spatial_index = resolve_spatial_index(spatial_index, adaptive=adaptive)
         # Explicit resolutions win; otherwise spatial_resolution becomes the
         # coarsest (default) query resolution alongside the finer defaults.
         self._hilbert = HilbertIndex(
@@ -234,8 +247,7 @@ class VestigeClient:
         self._ensure_collection(self._data_collection, hilbert_indices=True)
 
     def _ensure_summary_collection(self) -> None:
-        # Summaries carry no Hilbert payload; spatial queries reach them
-        # via the exact post-filter on x/y/z.
+        # Summaries carry no Hilbert payload; the x/y/z ranges reach them.
         self._ensure_collection(self._summary_collection, hilbert_indices=False)
 
     def _ensure_collection(self, name: str, *, hilbert_indices: bool) -> None:
@@ -253,6 +265,12 @@ class VestigeClient:
                 return
             if not self._collection_exists(name):
                 self._create_collection(name, hilbert_indices=hilbert_indices)
+            else:
+                # Collections made by older versions have no x/y/z index.
+                try:
+                    self._create_spatial_indexes(name, hilbert_indices=hilbert_indices)
+                except Exception as exc:
+                    logger.warning("Could not add spatial indexes to %s: %s", name, exc)
             self._collection_ready[name] = True
 
     def _create_collection(self, name: str, *, hilbert_indices: bool) -> None:
@@ -270,13 +288,7 @@ class VestigeClient:
             if not _is_already_exists_error(exc):
                 raise
             return
-        if hilbert_indices:
-            for r in self._hilbert.resolutions:
-                self._qdrant.create_payload_index(
-                    collection_name=name,
-                    field_name=f"hilbert_r{r}",
-                    field_schema=PayloadSchemaType.INTEGER,
-                )
+        self._create_spatial_indexes(name, hilbert_indices=hilbert_indices)
         self._qdrant.create_payload_index(
             collection_name=name,
             field_name="timestamp_ms",
@@ -292,6 +304,18 @@ class VestigeClient:
             field_name="scene_id",
             field_schema=PayloadSchemaType.KEYWORD,
         )
+
+    def _create_spatial_indexes(self, name: str, *, hilbert_indices: bool) -> None:
+        """Index the fields a spatial box is matched against. Idempotent in Qdrant."""
+        fields: list[tuple[str, PayloadSchemaType]] = [(a, PayloadSchemaType.FLOAT) for a in AXES]
+        if hilbert_indices and self._spatial_index == "hilbert":
+            fields += [
+                (f"hilbert_r{r}", PayloadSchemaType.INTEGER) for r in self._hilbert.resolutions
+            ]
+        for field, schema in fields:
+            self._qdrant.create_payload_index(
+                collection_name=name, field_name=field, field_schema=schema
+            )
 
     def _collection_exists(self, name: str) -> bool:
         """Probe Qdrant for a collection using the HTTP server's 404 contract."""
@@ -534,19 +558,14 @@ class VestigeClient:
     ) -> list[ScoredWorldState]:
         """Search and return scored results for downstream reranking.
 
-        Runs ONE search over the ``loci_data`` collection with
-        must-conditions [timestamp Range (when a window or epoch
-        restriction is given), Hilbert MatchAny (when spatial bounds are
-        given)], PLUS one search over ``loci_summary`` (vector + timestamp
-        Range only — summaries carry no Hilbert payload), then merges both
-        result sets before the exact post-filter and decay re-rank.
+        Runs one search over the raw memories and one over the summaries, both
+        with the same exact conditions: x, y and z ranges for a box, a timestamp
+        range for a window. The results are merged and re-ranked by decay.
 
-        Hilbert bucket selection: when the time window maps to a SINGLE
-        epoch, the cover uses that epoch's normalised t-bounds (full 4D
-        selectivity).  When the window spans multiple epochs, or there is
-        no window, the cover is computed with the full t range [0, 1] —
-        spatial-only selectivity — and the timestamp Range condition
-        carries the t-dimension instead.
+        With ``spatial_index="hilbert"`` the raw search also gets the Hilbert
+        buckets that cover the box. A window inside a single epoch uses that
+        epoch's normalised time bounds; otherwise the cover spans all times,
+        because the time part of the encoding is relative to its epoch.
 
         Scores follow the higher-is-better convention for every distance
         metric: raw Qdrant euclidean distances (smaller-is-better) are
@@ -564,15 +583,9 @@ class VestigeClient:
         # restriction's envelope (funnel narrowing).
         ts_lo, ts_hi = self._timestamp_range(time_window_ms, _epoch_ids)
 
-        # Over-fetch whenever post-search filtering (spatial exact match,
-        # min_confidence, epoch membership) or decay re-ranking can
-        # reorder/drop hits, else truncation could evict the top-k.
-        needs_overfetch = (
-            spatial_bounds is not None
-            or min_confidence is not None
-            or _epoch_ids is not None
-            or self._decay_lambda > 0
-        )
+        # Boxes, time windows and min_confidence are exact in the filter. Only an
+        # epoch restriction and decay re-ranking can still drop or reorder hits.
+        needs_overfetch = _epoch_ids is not None or self._decay_lambda > 0
         fetch_limit = limit * _EXACT_FILTER_OVERFETCH if needs_overfetch else limit
 
         base_conditions: list[FieldCondition] = []
@@ -584,12 +597,18 @@ class VestigeClient:
             base_conditions.append(
                 FieldCondition(key="confidence", range=Range(gte=min_confidence))
             )
+        if spatial_bounds is not None:
+            # Exact, and it reaches the summaries too.
+            base_conditions.extend(
+                FieldCondition(key=axis, range=Range(gte=lo, lte=hi))
+                for axis, (lo, hi) in box_ranges(spatial_bounds).items()
+            )
         base_conditions.extend(extra_filter_to_conditions(_extra_payload_filter))
 
-        # --- Raw data search (Hilbert pre-filter + timestamp Range) ---
+        # --- Raw data search (plus Hilbert buckets when chosen) ---
         data_conditions = list(base_conditions)
         skip_data = False
-        if spatial_bounds is not None:
+        if spatial_bounds is not None and self._spatial_index == "hilbert":
             hids, field = self._hilbert_cover(spatial_bounds, time_window_ms, overlap_factor)
             if hids:
                 data_conditions.append(FieldCondition(key=field, match=MatchAny(any=hids)))
@@ -613,15 +632,14 @@ class VestigeClient:
                 return False
             return _epoch_ids is None or self._epoch_restriction_ok(r, _epoch_ids)
 
+        now_ms = int(time.time() * 1000)
         batches = [
-            self._search_widening(
+            self._search_ranked(
                 name,
                 vector,
                 conditions,
-                fetch_limit,
+                RecencySearch(limit, fetch_limit, now_ms, self._decay_lambda, survives),
                 summary=summary,
-                limit=limit,
-                survives=survives if needs_overfetch else None,
             )
             for name, conditions, summary in search_jobs
         ]
@@ -646,7 +664,6 @@ class VestigeClient:
         if _epoch_ids is not None:
             all_results = [r for r in all_results if self._epoch_restriction_ok(r, _epoch_ids)]
 
-        now_ms = int(time.time() * 1000)
         apply_decay(all_results, now_ms, self._decay_lambda)
         all_results = all_results[:limit]
 
@@ -970,30 +987,29 @@ class VestigeClient:
             return False
         return coarse_id(ep, policy) in {coarse_id(e, policy) for e in epoch_ids}
 
-    def _search_widening(
+    def _search_ranked(
         self,
         name: str,
         vector: list[float],
         conditions: list[FieldCondition],
-        fetch: int,
+        search: RecencySearch,
         *,
         summary: bool,
-        limit: int,
-        survives: Callable[[dict], bool] | None,
     ) -> list[dict] | None:
-        """Search, widening while the page is full and too few hits pass ``survives``.
+        """Search until no unseen hit can enter the top results.
 
-        The Hilbert cover is a superset of the exact box, so the exact post-filter
-        can drop many of the nearest hits. When a search returns a full page and
-        fewer than ``limit`` hits survive, the true top-k may lie beyond it.
+        Returns None when the first search failed. When a later one fails, the
+        hits so far are returned.
         """
         while True:
-            batch = self._search_collection(name, vector, conditions, fetch, summary=summary)
-            if batch is None or survives is None or len(batch) < fetch:
-                return batch
-            if sum(1 for r in batch if survives(r)) >= limit:
-                return batch
-            fetch *= _OVERFETCH_GROWTH
+            span = list(conditions)
+            if search.since_ms is not None:
+                span.append(FieldCondition(key="timestamp_ms", range=Range(gte=search.since_ms)))
+            page = self._search_collection(name, vector, span, search.fetch, summary=summary)
+            if page is None:
+                return search.found or None
+            if not search.feed(page):
+                return search.found
 
     def _search_collection(
         self,
@@ -1239,22 +1255,34 @@ class VestigeClient:
     def _find_latest_predecessor(self, scene_id: str, before_ms: int) -> str | None:
         """Latest raw point in *scene_id* strictly before *before_ms*.
 
-        A single filtered scroll over the data collection — summaries are
-        naturally excluded by collection and never become predecessors.
-        Scrolls unordered (server-side ordering breaks pagination) and
-        picks the max-timestamp point client-side.
+        Asks the server for the single newest match. Servers that cannot order
+        a scroll (older than 1.8, or no timestamp index) get the full scan.
+        Summaries live in another collection and never become predecessors.
         """
         if not scene_id:
             return None
+        earlier = Filter(
+            must=[
+                FieldCondition(key="scene_id", match=MatchValue(value=scene_id)),
+                FieldCondition(key="timestamp_ms", range=Range(lt=before_ms)),
+            ]
+        )
+        try:
+            newest, _ = self._qdrant.scroll(
+                collection_name=self._data_collection,
+                scroll_filter=earlier,
+                order_by=OrderBy(key="timestamp_ms", direction=Direction.DESC),
+                limit=1,
+                with_payload=False,
+                with_vectors=False,
+            )
+            return str(newest[0].id) if newest else None
+        except Exception:
+            logger.debug("Ordered scroll failed in %s", self._data_collection, exc_info=True)
         try:
             points = self._scroll_all(
                 collection=self._data_collection,
-                scroll_filter=Filter(
-                    must=[
-                        FieldCondition(key="scene_id", match=MatchValue(value=scene_id)),
-                        FieldCondition(key="timestamp_ms", range=Range(lt=before_ms)),
-                    ]
-                ),
+                scroll_filter=earlier,
             )
         except Exception:
             logger.debug("Failed to find predecessor in %s", self._data_collection, exc_info=True)

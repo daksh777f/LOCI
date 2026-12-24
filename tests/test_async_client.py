@@ -125,7 +125,7 @@ async def test_summary_collection_has_no_hilbert_indexes(async_client, mock_asyn
     field_names = [
         c.kwargs["field_name"] for c in mock_async_qdrant.create_payload_index.call_args_list
     ]
-    assert sorted(field_names) == ["scale_level", "scene_id", "timestamp_ms"]
+    assert sorted(field_names) == ["scale_level", "scene_id", "timestamp_ms", "x", "y", "z"]
 
 
 # ---------------------------------------------------------------------------
@@ -185,6 +185,7 @@ async def test_find_latest_predecessor_paginates_scroll_results(async_client, mo
     page_2 = [_point(i) for i in range(256, 300)]
 
     mock_async_qdrant.scroll.side_effect = [
+        RuntimeError("this server cannot order a scroll"),
         (page_1, "page-2"),
         (page_2, None),
     ]
@@ -192,9 +193,21 @@ async def test_find_latest_predecessor_paginates_scroll_results(async_client, mo
     predecessor = await async_client._find_latest_predecessor("scene_a", 20_000)
 
     assert predecessor == "p299"
-    assert mock_async_qdrant.scroll.call_args_list[1].kwargs["offset"] == "page-2"
+    assert mock_async_qdrant.scroll.call_args_list[2].kwargs["offset"] == "page-2"
     # The scan targets the single raw data collection.
     assert mock_async_qdrant.scroll.call_args.kwargs["collection_name"] == "loci_data"
+
+
+@pytest.mark.asyncio
+async def test_find_latest_predecessor_asks_for_one_point(async_client, mock_async_qdrant):
+    """An insert must not read the whole scene back."""
+    newest = MagicMock(id="p9")
+    mock_async_qdrant.scroll.return_value = ([newest], None)
+    assert await async_client._find_latest_predecessor("scene_a", 20_000) == "p9"
+    mock_async_qdrant.scroll.assert_called_once()
+    kwargs = mock_async_qdrant.scroll.call_args.kwargs
+    assert (kwargs["limit"], kwargs["with_vectors"]) == (1, False)
+    assert kwargs["order_by"].direction == "desc"
 
 
 @pytest.mark.asyncio
@@ -208,7 +221,7 @@ async def test_find_latest_predecessor_unordered_pages(async_client, mock_async_
         return point
 
     points = [_point("a", 100), _point("latest", 900), _point("b", 500)]
-    mock_async_qdrant.scroll.side_effect = [(points, None)]
+    mock_async_qdrant.scroll.side_effect = [RuntimeError("no order"), (points, None)]
 
     predecessor = await async_client._find_latest_predecessor("scene_a", 20_000)
 
@@ -459,7 +472,7 @@ def _confidence_hit(i: int, confidence: float = 1.0) -> MagicMock:
 
 
 @pytest.mark.asyncio
-async def test_min_confidence_pushed_down_and_overfetched(async_client, mock_async_qdrant):
+async def test_min_confidence_is_exact_in_the_filter(async_client, mock_async_qdrant):
     await async_client.insert(_make_state())
 
     qr = MagicMock()
@@ -477,7 +490,7 @@ async def test_min_confidence_pushed_down_and_overfetched(async_client, mock_asy
     assert len(results) == 5
 
     kwargs = mock_async_qdrant.query_points.call_args.kwargs
-    assert kwargs["limit"] == 15
+    assert kwargs["limit"] == 5
     conf_conditions = [
         c for c in kwargs["query_filter"].must if getattr(c, "key", None) == "confidence"
     ]

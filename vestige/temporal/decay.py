@@ -7,7 +7,7 @@ Score formula::
 ``lambda_`` is expressed per millisecond. Because that unit is easy to
 misjudge (1e-4/ms is a ~6.9 second half-life), prefer deriving it from a
 half-life with :func:`lambda_from_half_life`. The library default is
-:data:`DEFAULT_DECAY_LAMBDA` (one-hour half-life).
+:data:`DEFAULT_DECAY_LAMBDA`: no decay, ranking by similarity alone.
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ import math
 # math.exp underflows to exactly 0.0 below ~-745. Clamping the exponent keeps
 # the decay factor positive so old results still rank by similarity instead of
 # collapsing into an arbitrary-order tie at 0.0.
-_MIN_EXPONENT = -700.0
+MAX_EXPONENT = 700.0
 
 
 def lambda_from_half_life(half_life_ms: float) -> float:
@@ -34,8 +34,9 @@ def lambda_from_half_life(half_life_ms: float) -> float:
     return math.log(2) / half_life_ms
 
 
-#: Default decay rate used by the clients: one-hour half-life.
-DEFAULT_DECAY_LAMBDA = lambda_from_half_life(3_600_000)
+#: Default decay rate used by the clients: off. With a half-life of an hour, a perfect match
+#: from yesterday would lose to almost anything seen today.
+DEFAULT_DECAY_LAMBDA = 0.0
 
 
 def decay_score(
@@ -52,11 +53,14 @@ def decay_score(
             vectors more.  Use :func:`lambda_from_half_life` to derive one.
 
     Returns:
-        Decayed similarity score.  The decay exponent is clamped so the
-        factor never underflows to exactly 0.0; beyond the clamp horizon
+        Decayed similarity score.  Age always lowers it: a positive score
+        shrinks towards 0 and a negative one (a negated euclidean distance, an
+        opposite direction) moves away from 0.  The decay exponent is clamped
+        so the factor never underflows to exactly 0.0; beyond the clamp horizon
         ordering degrades gracefully to similarity order.
     """
-    return raw_similarity * math.exp(max(-lambda_ * age_ms, _MIN_EXPONENT))
+    exponent = min(lambda_ * age_ms, MAX_EXPONENT)
+    return raw_similarity * math.exp(-exponent if raw_similarity >= 0 else exponent)
 
 
 def apply_decay(

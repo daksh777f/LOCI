@@ -206,7 +206,7 @@ class TestQueryStats:
             },
         )
         stats = client.last_query_stats
-        assert stats.hilbert_ids_in_filter > 0
+        assert stats.hilbert_ids_in_filter == 0  # plain ranges by default
 
     def test_stats_decay_disabled(self, client):
         client.insert(_make_state())

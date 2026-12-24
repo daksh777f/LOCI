@@ -48,9 +48,9 @@ def test_lambda_from_half_life_rejects_non_positive() -> None:
         lambda_from_half_life(-1.0)
 
 
-def test_default_lambda_is_one_hour_half_life() -> None:
-    assert math.isclose(DEFAULT_DECAY_LAMBDA, lambda_from_half_life(3_600_000))
-    assert math.isclose(decay_score(1.0, 3_600_000), 0.5, rel_tol=1e-9)
+def test_recency_is_off_by_default() -> None:
+    assert DEFAULT_DECAY_LAMBDA == 0
+    assert decay_score(0.7, 3_600_000) == 0.7
 
 
 def test_apply_decay_reranks() -> None:

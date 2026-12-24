@@ -235,7 +235,7 @@ button.mini:hover { border-color: var(--accent); }
         </form>
         <div class="opts">
           <label><input type="checkbox" id="hist"> history (superseded positions)</label>
-          <label title="Qdrant Formula: score x exp decay of age, computed on the device"><input type="checkbox" id="recent"> prefer recent (decay, 10 min half-life)</label>
+          <label title="Score x exp decay of age. Searches until no unseen memory could rank higher"><input type="checkbox" id="recent"> prefer recent (decay, 10 min half-life)</label>
           <label title="Qdrant MMR re-ranking on the device"><input type="checkbox" id="diverse"> diverse (MMR)</label>
         </div>
         <div id="route"></div>
@@ -302,7 +302,7 @@ const LABEL = { SYNC_NOW: "SYNC NOW", DEDUPE: "DEDUPE", SUMMARIZE_SYNC: "SUMMARI
 const ROUTE = { ANSWER_LOCAL: "ANSWERED LOCALLY", ESCALATE_CLOUD: "ESCALATED TO CLOUD", LOW_CONFIDENCE_OFFLINE: "LOW CONFIDENCE (OFFLINE)", ABSTAIN: "ABSTAINED" };
 const FEATURES = [
   ["dense_hnsw", "Dense vectors · HNSW"], ["sparse_bm25", "Sparse · built-in BM25"],
-  ["payload_filter", "Payload-index filters"], ["decay_formula", "Formula · time decay"],
+  ["payload_filter", "Payload-index filters"],
   ["mmr", "MMR diversity"], ["facets", "Facet counts"],
   ["upsert", "Upserts (WAL-durable)"], ["payload_update", "Payload updates"],
   ["scroll", "Scroll (sync diffs)"], ["retrieve", "Retrieve by id"],

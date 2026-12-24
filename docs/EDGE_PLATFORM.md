@@ -48,7 +48,7 @@ owed (the script checks the model against its published STS-B score, about 0.82)
 | PS03 goal | What implements it | Evidence |
 |---|---|---|
 | Searchable semantic memory on the device | `EdgeMemoryStore`: Qdrant Edge shards (writable + fleet mirror), named dense + BM25 sparse vectors, integer Hilbert-cell and time payload indexes, provenance and versions on every record | the whole pre-existing Vestige suite also passes on Edge (`make test BACKEND=edge`) |
-| Low-latency vector and hybrid search offline | dense HNSW + Qdrant's built-in BM25, fused with RRF; on-device **recency decay** (Qdrant `Formula` + `Decay`) and **MMR** diversity | real data: recall@10 0.988 (hybrid), BM25 p95 1.3 ms over 9,225 sentences; synthetic 5,000 x 384-d: recall@10 1.0 vs exact, hybrid p95 2.1 ms |
+| Low-latency vector and hybrid search offline | dense HNSW + Qdrant's built-in BM25, fused with RRF; on-device **recency decay** (exact, see `vestige/temporal/exact_topk.py`) and **MMR** diversity | real data: recall@10 0.988 (hybrid), BM25 p95 1.3 ms over 9,225 sentences; synthetic 5,000 x 384-d: recall@10 1.0 vs exact, hybrid p95 2.1 ms |
 | Decide what stays local and what syncs | `SyncPolicy` (private / urgent / duplicate / moved / new / ambiguous), judged against the device's own shard **and** the fleet mirror; every verdict stored with its evidence | 14.7% of bytes with 100% of events kept (synthetic ground truth); 0% of 300 genuinely new memories suppressed |
 | Sync with the server when connectivity returns | durable SQLite outbox (backoff + jitter), idempotent push, delta pull; cloud = local stand-in, **Qdrant Server** (`QdrantServerCloud`) or **HTTP** (`cloud_http`) | one contract suite passes on all three cloud backends (31 tests) |
 | Intermittent connectivity | every read and write is local; device processes survive outages and `kill -9` | `tests/test_edge_multiprocess.py`: outage, kill -9 mid-outage, restart, backlog delivered |
@@ -69,7 +69,6 @@ can watch the engine work. Capabilities in use:
 | Built-in BM25 model (`Bm25`) | on-device keyword retrieval, no model download |
 | Hybrid retrieval with RRF | dense and BM25 branches over both shards, fused |
 | Payload indexes + filters | integer Hilbert-cell buckets, time ranges, sync state, roles ("where is it now?") |
-| `Formula` + exponential `Decay` | recency-aware ranking computed inside the engine |
 | MMR | diverse results instead of near-duplicates |
 | Facets | on-device counts for dashboards (sync state, roles) |
 | WAL durability | crash safety, verified with `kill -9` |

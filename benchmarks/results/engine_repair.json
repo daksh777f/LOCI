@@ -1,0 +1,226 @@
+{
+ "data": "synthetic: random unit vectors, places and times within one day",
+ "commits": {
+  "old": "deefdcf",
+  "new": "9556bc6"
+ },
+ "machine": "Intel64 Family 6 Model 140 Stepping 2, GenuineIntel, Windows, Python 3.12.7",
+ "settings": {
+  "dimensions": 128,
+  "k": 10,
+  "rounds": 5,
+  "half_life_ms": 3600000
+ },
+ "summary": {
+  "1000": {
+   "box search ms": {
+    "old": 24.829819999285974,
+    "new": 0.8627399947727099,
+    "times faster": 32.1830498291775,
+    "plus or minus": 11.495811502737723
+   },
+   "box and window search ms": {
+    "old": 17.33401999808848,
+    "new": 0.5336400005035102,
+    "times faster": 34.209187685671594,
+    "plus or minus": 9.630375867867345
+   },
+   "insert ms": {
+    "old": 25.833819995750673,
+    "new": 0.32090000167954713,
+    "times faster": 84.97060924407172,
+    "plus or minus": 83.83524976373783
+   },
+   "recency recall@10": {
+    "old": 0.2495,
+    "new": 1.0,
+    "old range": [
+     0.24499999999999997,
+     0.265
+    ],
+    "new range": [
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "10000": {
+   "box search ms": {
+    "old": 86.7422200011788,
+    "new": 1.1309800029266626,
+    "times faster": 79.289792595514,
+    "plus or minus": 25.531760275924764
+   },
+   "box and window search ms": {
+    "old": 61.98541999910958,
+    "new": 2.4956600042060018,
+    "times faster": 66.25905801579668,
+    "plus or minus": 51.83818769630478
+   },
+   "insert ms": {
+    "old": 228.56789999932516,
+    "new": 0.7907399965915829,
+    "times faster": 437.21865028097363,
+    "plus or minus": 338.4207402345829
+   },
+   "recency recall@10": {
+    "old": 0.1325,
+    "new": 1.0,
+    "old range": [
+     0.10250000000000001,
+     0.17
+    ],
+    "new range": [
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "rounds": {
+  "1000": [
+   {
+    "old": {
+     "box search ms": 25.503900003968738,
+     "box and window search ms": 15.691499997046776,
+     "insert ms": 15.116299997316673,
+     "recency recall@10": 0.24499999999999997
+    },
+    "new": {
+     "box search ms": 1.530499997898005,
+     "box and window search ms": 0.7569000008516014,
+     "insert ms": 0.3887999919243157,
+     "recency recall@10": 1.0
+    }
+   },
+   {
+    "new": {
+     "box search ms": 0.6194999878061935,
+     "box and window search ms": 0.3552000125637278,
+     "insert ms": 0.3023000026587397,
+     "recency recall@10": 1.0
+    },
+    "old": {
+     "box search ms": 21.68099999835249,
+     "box and window search ms": 14.108700008364394,
+     "insert ms": 22.038299997802824,
+     "recency recall@10": 0.24500000000000002
+    }
+   },
+   {
+    "old": {
+     "box search ms": 21.328100003302097,
+     "box and window search ms": 19.261099994764663,
+     "insert ms": 18.513599992729723,
+     "recency recall@10": 0.24500000000000002
+    },
+    "new": {
+     "box search ms": 0.5178999999770895,
+     "box and window search ms": 0.5487000016728416,
+     "insert ms": 0.3080000024056062,
+     "recency recall@10": 1.0
+    }
+   },
+   {
+    "new": {
+     "box search ms": 0.7162999972933903,
+     "box and window search ms": 0.6775999936508015,
+     "insert ms": 0.3226000117138028,
+     "recency recall@10": 1.0
+    },
+    "old": {
+     "box search ms": 25.657899997895584,
+     "box and window search ms": 24.76580000075046,
+     "insert ms": 15.911999988020398,
+     "recency recall@10": 0.24749999999999997
+    }
+   },
+   {
+    "old": {
+     "box search ms": 29.97819999291096,
+     "box and window search ms": 12.842999989516102,
+     "insert ms": 57.58890000288375,
+     "recency recall@10": 0.265
+    },
+    "new": {
+     "box search ms": 0.9294999908888713,
+     "box and window search ms": 0.32979999377857894,
+     "insert ms": 0.28279999969527125,
+     "recency recall@10": 1.0
+    }
+   }
+  ],
+  "10000": [
+   {
+    "old": {
+     "box search ms": 93.95200001017656,
+     "box and window search ms": 75.13270000345074,
+     "insert ms": 155.46150000591297,
+     "recency recall@10": 0.14750000000000002
+    },
+    "new": {
+     "box search ms": 1.031799998600036,
+     "box and window search ms": 0.7203999994089827,
+     "insert ms": 0.387999985832721,
+     "recency recall@10": 1.0
+    }
+   },
+   {
+    "new": {
+     "box search ms": 0.9179000044241548,
+     "box and window search ms": 0.7367999933194369,
+     "insert ms": 0.3681999951368198,
+     "recency recall@10": 1.0
+    },
+    "old": {
+     "box search ms": 96.02409999934025,
+     "box and window search ms": 71.80049999442417,
+     "insert ms": 275.65989999857266,
+     "recency recall@10": 0.17
+    }
+   },
+   {
+    "old": {
+     "box search ms": 95.97499998926651,
+     "box and window search ms": 68.04949999786913,
+     "insert ms": 295.19399999117013,
+     "recency recall@10": 0.1325
+    },
+    "new": {
+     "box search ms": 1.4826999977231026,
+     "box and window search ms": 0.8287000091513619,
+     "insert ms": 0.4343000036897138,
+     "recency recall@10": 1.0
+    }
+   },
+   {
+    "new": {
+     "box search ms": 0.9966000070562586,
+     "box and window search ms": 1.1268000089330599,
+     "insert ms": 0.6953999982215464,
+     "recency recall@10": 1.0
+    },
+    "old": {
+     "box search ms": 82.68140000291169,
+     "box and window search ms": 47.563000000081956,
+     "insert ms": 163.0486999929417,
+     "recency recall@10": 0.11000000000000001
+    }
+   },
+   {
+    "old": {
+     "box search ms": 65.07860000419896,
+     "box and window search ms": 47.38139999972191,
+     "insert ms": 253.47540000802837,
+     "recency recall@10": 0.10250000000000001
+    },
+    "new": {
+     "box search ms": 1.225900006829761,
+     "box and window search ms": 9.065600010217167,
+     "insert ms": 2.0678000000771135,
+     "recency recall@10": 1.0
+    }
+   }
+  ]
+ }
+}

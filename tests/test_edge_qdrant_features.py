@@ -39,6 +39,24 @@ def test_recency_decay_prefers_the_recent_sighting_of_the_same_thing(store):
     assert hits[1].score < 0.01  # 8 half-lives old: its score is scaled by 2^-8
 
 
+def test_recency_finds_the_true_top_k_behind_many_similar_old_ones(store):
+    rng = np.random.default_rng(5)
+    now, half_life, n = 1_000_000_000, 1_000_000, 500
+    vectors = [unit(v) for v in rng.normal(size=(n, DIM))]
+    ages = rng.integers(0, 50 * half_life, n)
+    ids = [
+        store.put(Memory(f"m{i}", v, 0.5, 0.5, 0, int(now - a))).id
+        for i, (v, a) in enumerate(zip(vectors, ages, strict=True))
+    ]
+    for _ in range(10):
+        q = np.array(unit(rng.normal(size=DIM)))
+        sims = np.array(vectors) @ q
+        halvings = ages / half_life
+        truth = np.where(sims >= 0, sims * 0.5**halvings, sims * 2.0**halvings)
+        hits = store.search(vector=q.tolist(), limit=5, recency_half_life_ms=half_life, now_ms=now)
+        assert [h.id for h in hits] == [ids[i] for i in np.argsort(-truth)[:5]]
+
+
 def test_recency_half_life_semantics(store):
     v = unit(np.ones(DIM))
     store.put(Memory("a", v, 0.5, 0.5, 0, 1_000, text="x"))
@@ -78,7 +96,6 @@ def test_every_engine_call_is_recorded_with_its_real_shape(store):
     assert "update" in kinds and "query" in kinds and "retrieve" in kinds
     details = " | ".join(o["detail"] for o in ops if o["op"] == "query")
     assert "nearest(dense)" in details and "nearest(bm25)" in details
-    assert "formula(decay)(nearest(dense))" in details
     assert {o["shard"] for o in ops if o["op"] == "query"} == {"local", "mirror"}
     assert all(o["us"] >= 0 and o["device"] == "robot-a" for o in ops)
     stats = {s["kind"]: s for s in store.ops.stats()}

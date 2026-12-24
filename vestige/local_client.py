@@ -31,7 +31,12 @@ from vestige.payload_filters import extra_filter_to_memory
 from vestige.retrieval.predict import PredictRetrieveResult
 from vestige.schema import ScoredWorldState, WorldState
 from vestige.spatial.adaptive import AdaptiveResolution
-from vestige.spatial.filtering import exact_payload_match
+from vestige.spatial.filtering import (
+    AXES,
+    box_ranges,
+    exact_payload_match,
+    resolve_spatial_index,
+)
 from vestige.spatial.hilbert import HilbertIndex
 from vestige.spatial.query_plan import bounds_for_epoch, choose_query_resolution
 from vestige.temporal.consolidation import (
@@ -44,13 +49,13 @@ from vestige.temporal.consolidation import (
     summary_collection_name,
 )
 from vestige.temporal.decay import DEFAULT_DECAY_LAMBDA, apply_decay
+from vestige.temporal.exact_topk import RecencySearch
 from vestige.temporal.retention import RetentionManager, RetentionPolicy
 from vestige.temporal.sharding import epoch_id
 
 logger = logging.getLogger(__name__)
 
 _EXACT_FILTER_OVERFETCH = 3
-_OVERFETCH_GROWTH = 4  # factor by which a truncated, under-filled search is widened
 
 
 @dataclass
@@ -83,8 +88,9 @@ class LocalVestigeClient:
             default (coarsest) query resolution. Ignored when an explicit
             ``resolutions`` list is provided — ``resolutions`` wins.
         vector_size: Dimensionality of embedding vectors.
-        decay_lambda: Temporal decay rate (per ms; defaults to a one-hour
-            half-life).
+        decay_lambda: Temporal decay rate per ms; 0, the default, ranks by
+            similarity alone. Derive one from a half-life with
+            ``vestige.temporal.decay.lambda_from_half_life``.
         distance: Distance metric — ``"cosine"``, ``"dot"``, or ``"euclidean"``.
         retention_policy: Optional policy that purges expired raw points
             from the data collection (cutoff-based; never touches the
@@ -102,6 +108,9 @@ class LocalVestigeClient:
         store: Optional storage backend with the ``MemoryStore`` interface
             (e.g. :class:`vestige.backends.edge.EdgeStore`). Defaults to the
             in-memory numpy store.
+        spatial_index: How a spatial box is pre-filtered: ``"range"`` (default)
+            uses plain x, y and z ranges, ``"hilbert"`` adds Hilbert buckets.
+            The results are the same; ranges are faster.
     """
 
     def __init__(
@@ -117,6 +126,7 @@ class LocalVestigeClient:
         consolidation_policy: ConsolidationPolicy | None = None,
         collection_prefix: str = "",
         store: MemoryStore | Any | None = None,
+        spatial_index: str | None = None,
     ) -> None:
         if epoch_size_ms <= 0:
             raise ValueError(f"epoch_size_ms must be positive, got {epoch_size_ms}")
@@ -137,6 +147,7 @@ class LocalVestigeClient:
         # Frontier of time this store has seen; maintenance clocks off
         # max(wall clock, frontier) so future-dated streams still age out.
         self._newest_timestamp_ms = 0
+        self._spatial_index = resolve_spatial_index(spatial_index, adaptive=adaptive)
         # Explicit resolutions win; otherwise spatial_resolution becomes the
         # coarsest (default) query resolution alongside the finer defaults.
         self._hilbert = HilbertIndex(
@@ -189,14 +200,15 @@ class LocalVestigeClient:
     def _ensure_summary_collection(self) -> None:
         if self._summary_ready:
             return
-        # Summaries carry no Hilbert payload; spatial queries reach them
-        # via the exact post-filter on x/y/z.
+        # Summaries carry no Hilbert payload; the x/y/z ranges reach them.
         self._create_collection(self._summary_collection, hilbert_indices=False)
         self._summary_ready = True
 
     def _create_collection(self, name: str, *, hilbert_indices: bool) -> None:
         self._store.create_collection(name, self._vector_size, self._distance)
-        if hilbert_indices:
+        for axis in AXES:
+            self._store.create_payload_index(name, axis)
+        if hilbert_indices and self._spatial_index == "hilbert":
             for r in self._hilbert.resolutions:
                 self._store.create_payload_index(name, f"hilbert_r{r}")
         self._store.create_payload_index(name, "timestamp_ms")
@@ -340,23 +352,14 @@ class LocalVestigeClient:
     ) -> list[ScoredWorldState]:
         """Search and return scored results for downstream reranking.
 
-        Runs ONE search over the ``loci_data`` collection with
-        must-conditions [timestamp Range (when a window or epoch
-        restriction is given), Hilbert MatchAny (when spatial bounds are
-        given)], PLUS one search over ``loci_summary`` (vector + timestamp
-        Range only — summaries carry no Hilbert payload), then merges both
-        result sets before the exact post-filter and decay re-rank.
-        Summaries are always searched with the timestamp filter; when no
-        summaries exist the extra search is a cheap in-process no-op.
+        Runs one search over the raw memories and one over the summaries, both
+        with the same exact conditions: x, y and z ranges for a box, a timestamp
+        range for a window. The results are merged and re-ranked by decay.
 
-        Hilbert bucket selection: when the time window maps to a SINGLE
-        epoch, the cover uses that epoch's normalised t-bounds (full
-        4D selectivity).  When the window spans multiple epochs, or there
-        is no window, the cover is computed with the full t range [0, 1]
-        — spatial-only selectivity.  This is deliberate: Hilbert
-        t-encoding is epoch-relative, so a multi-epoch t-cover is
-        meaningless, and the timestamp Range condition carries the
-        t-dimension instead.
+        With ``spatial_index="hilbert"`` the raw search also gets the Hilbert
+        buckets that cover the box. A window inside a single epoch uses that
+        epoch's normalised time bounds; otherwise the cover spans all times,
+        because the time part of the encoding is relative to its epoch.
 
         Scores follow the higher-is-better convention for every distance
         metric (the memory backend negates euclidean distances), so decay
@@ -376,15 +379,9 @@ class LocalVestigeClient:
         # restriction's envelope (funnel narrowing).
         ts_lo, ts_hi = self._timestamp_range(time_window_ms, _epoch_ids)
 
-        # Over-fetch whenever post-search filtering (spatial exact match,
-        # min_confidence, epoch membership) or decay re-ranking can
-        # reorder/drop hits, else truncation could evict the top-k.
-        needs_overfetch = (
-            spatial_bounds is not None
-            or min_confidence is not None
-            or _epoch_ids is not None
-            or self._decay_lambda > 0
-        )
+        # Boxes, time windows and min_confidence are exact in the filter. Only an
+        # epoch restriction and decay re-ranking can still drop or reorder hits.
+        needs_overfetch = _epoch_ids is not None or self._decay_lambda > 0
         fetch_limit = limit * _EXACT_FILTER_OVERFETCH if needs_overfetch else limit
 
         base_filter: dict = {}
@@ -392,14 +389,28 @@ class LocalVestigeClient:
             base_filter["timestamp_ms"] = {"gte": ts_lo, "lte": ts_hi}
         if min_confidence is not None:
             base_filter["confidence"] = {"gte": min_confidence}
+        if spatial_bounds is not None:
+            # Exact, and it reaches the summaries too.
+            for axis, (lo, hi) in box_ranges(spatial_bounds).items():
+                base_filter[axis] = {"gte": lo, "lte": hi}
         base_filter.update(extra_filter_to_memory(_extra_payload_filter))
 
         all_results: list[dict] = []
 
-        # --- Raw data search (Hilbert pre-filter + timestamp Range) ---
+        def survives(result: dict) -> bool:
+            return self._survives_exact_filters(
+                result, spatial_bounds, time_window_ms, min_confidence, _epoch_ids
+            )
+
+        now_ms = int(time.time() * 1000)
+
+        def ranked() -> RecencySearch:
+            return RecencySearch(limit, fetch_limit, now_ms, self._decay_lambda, survives)
+
+        # --- Raw data search (plus Hilbert buckets when chosen) ---
         data_filter = dict(base_filter)
         skip_data = False
-        if spatial_bounds is not None:
+        if spatial_bounds is not None and self._spatial_index == "hilbert":
             hids, field = self._hilbert_cover(spatial_bounds, time_window_ms, overlap_factor)
             if hids:
                 data_filter[field] = {"any": hids}
@@ -408,48 +419,18 @@ class LocalVestigeClient:
                 skip_data = True  # no bucket overlaps the requested region
         if not skip_data and self._store.collection_exists(self._data_collection):
             stats.shards_searched += 1
-            fetch = fetch_limit
-            while True:
-                hits = self._store.search(
-                    collection=self._data_collection,
-                    query_vector=vector,
-                    limit=fetch,
-                    payload_filter=data_filter if data_filter else None,
-                )
-                # The Hilbert cover is a superset of the exact box, so the
-                # exact post-filter below can drop many of the nearest hits.
-                # If the search was truncated and too few hits survive, the
-                # true top-k may lie beyond ``fetch``: widen and search again.
-                if not (needs_overfetch and len(hits) >= fetch):
-                    break
-                survivors = sum(
-                    1
-                    for hit in hits
-                    if self._survives_exact_filters(
-                        _hit_to_result(hit, summary=False),
-                        spatial_bounds,
-                        time_window_ms,
-                        min_confidence,
-                        _epoch_ids,
-                    )
-                )
-                if survivors >= limit:
-                    break
-                fetch *= _OVERFETCH_GROWTH
-            stats.total_candidates += len(hits)
-            all_results.extend(_hit_to_result(hit, summary=False) for hit in hits)
+            found = self._search_ranked(self._data_collection, vector, data_filter, ranked())
+            stats.total_candidates += len(found)
+            all_results.extend(found)
 
         # --- Summary search (no Hilbert condition) ---
         if self._store.collection_exists(self._summary_collection):
             stats.shards_searched += 1
-            hits = self._store.search(
-                collection=self._summary_collection,
-                query_vector=vector,
-                limit=fetch_limit,
-                payload_filter=base_filter if base_filter else None,
+            found = self._search_ranked(
+                self._summary_collection, vector, base_filter, ranked(), summary=True
             )
-            stats.total_candidates += len(hits)
-            all_results.extend(_hit_to_result(hit, summary=True) for hit in hits)
+            stats.total_candidates += len(found)
+            all_results.extend(found)
 
         if spatial_bounds is not None or time_window_ms is not None or min_confidence is not None:
             all_results = [
@@ -466,7 +447,6 @@ class LocalVestigeClient:
             all_results = [r for r in all_results if self._epoch_restriction_ok(r, _epoch_ids)]
 
         # Decay and re-rank
-        now_ms = int(time.time() * 1000)
         apply_decay(all_results, now_ms, self._decay_lambda)
         stats.decay_applied = self._decay_lambda > 0
         all_results = all_results[:limit]
@@ -621,6 +601,31 @@ class LocalVestigeClient:
     # ------------------------------------------------------------------
     # Query helpers
     # ------------------------------------------------------------------
+
+    def _search_ranked(
+        self,
+        collection: str,
+        vector: list[float],
+        payload_filter: dict,
+        search: RecencySearch,
+        *,
+        summary: bool = False,
+    ) -> list[dict]:
+        """Search until no unseen hit can enter the top results."""
+        while True:
+            span = dict(payload_filter)
+            if search.since_ms is not None:
+                window = span.get("timestamp_ms", {})
+                since = max(search.since_ms, window.get("gte", search.since_ms))
+                span["timestamp_ms"] = {**window, "gte": since}
+            hits = self._store.search(
+                collection=collection,
+                query_vector=vector,
+                limit=search.fetch,
+                payload_filter=span or None,
+            )
+            if not search.feed([_hit_to_result(hit, summary=summary) for hit in hits]):
+                return search.found
 
     def _survives_exact_filters(
         self,
@@ -844,18 +849,19 @@ class LocalVestigeClient:
     def _find_latest_predecessor(self, scene_id: str, before_ms: int) -> str | None:
         """Latest raw point in *scene_id* strictly before *before_ms*.
 
-        A single filtered scroll over the data collection — summaries are
+        One lookup in the data collection — summaries are
         naturally excluded by collection and never become predecessors.
         """
         if not scene_id:
             return None
+        earlier = {"scene_id": scene_id, "timestamp_ms": {"lt": before_ms}}
+        latest_id = getattr(self._store, "latest_id", None)
+        if latest_id is not None:
+            found = latest_id(self._data_collection, earlier, "timestamp_ms")
+            return None if found is None else str(found)
+        # A custom store without that method: read the whole scene.
         results = self._scroll_all(
-            collection=self._data_collection,
-            payload_filter={
-                "scene_id": scene_id,
-                "timestamp_ms": {"lt": before_ms},
-            },
-            order_by="timestamp_ms",
+            collection=self._data_collection, payload_filter=earlier, order_by="timestamp_ms"
         )
         if results:
             # Scroll returns ascending order; last item is the latest predecessor

@@ -122,7 +122,7 @@ class AnswerGate:
         diverse: bool = False,
     ) -> Answer:
         """Confidence is always plain similarity; ``recency_half_life_ms`` / ``diverse`` only
-        change how the answer's hits are ranked (Qdrant decay formula / MMR, on the device)."""
+        change how the answer's hits are ranked (recency decay / MMR, on the device)."""
         t0 = time.perf_counter()
         now = now_ms if now_ms is not None else int(time.time() * 1000)
         cfg = self.cfg

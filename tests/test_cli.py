@@ -277,6 +277,9 @@ def test_migrate_copies_points_verbatim(monkeypatch, capsys):
     data_fields = {f for col, f in fake.index_calls if col == "loci_data"}
     summary_fields = {f for col, f in fake.index_calls if col == "loci_summary"}
     assert data_fields == {
+        "x",
+        "y",
+        "z",
         "hilbert_r4",
         "hilbert_r8",
         "hilbert_r12",
@@ -284,7 +287,7 @@ def test_migrate_copies_points_verbatim(monkeypatch, capsys):
         "scene_id",
         "scale_level",
     }
-    assert summary_fields == {"timestamp_ms", "scene_id", "scale_level"}
+    assert summary_fields == {"x", "y", "z", "timestamp_ms", "scene_id", "scale_level"}
 
     # Without --delete-old the legacy collections survive, other tenants too.
     assert fake.deleted == []
