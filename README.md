@@ -261,24 +261,25 @@ time range.
 ```
 ┌───────────────────────────────────────────────┐
 │              Application Layer                │
-│  VestigeClient / AsyncVestigeClient / LocalVestigeClient│
+│  VestigeClient / AsyncVestigeClient /         │
+│  LocalVestigeClient                           │
 │  insert · query · predict_and_retrieve        │
 │  REST server · MCP server · CLI               │
 ├───────────────────────────────────────────────┤
 │              Retrieval Layer                  │
-│  predict.py — predict-then-retrieve + novelty │
-│  funnel.py  — multi-scale coarse→fine search  │
+│  predict.py : predict-then-retrieve + novelty │
+│  funnel.py  : multi-scale coarse→fine search  │
 ├───────────────────────────────────────────────┤
 │           Indexing & Routing Layer            │
-│  spatial/  — box ranges, optional Hilbert     │
-│  temporal/ — logical epochs: consolidation,   │
+│  spatial/  : box ranges, optional Hilbert     │
+│  temporal/ : logical epochs: consolidation,   │
 │              retention, decay scoring         │
 ├───────────────────────────────────────────────┤
 │              Adapters Layer                   │
-│  V-JEPA 2 · DreamerV3 · Generic numpy/torch  │
+│  V-JEPA 2 · DreamerV3 · Generic numpy/torch   │
 ├───────────────────────────────────────────────┤
 │              Storage Layer                    │
-│  Qdrant — two bounded collections per tenant: │
+│  Qdrant : two bounded collections per tenant: │
 │    loci_data (raw) + loci_summary (aged)      │
 │  MemoryStore (in-process, no infra needed)    │
 └───────────────────────────────────────────────┘
@@ -316,22 +317,32 @@ ruff check vestige/ tests/ && ruff format --check vestige/ tests/ && mypy vestig
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
 
-## Why "Vestige"?
+## The name
 
-A vestige is a trace that something leaves behind. That is what this project
-keeps for machines: every memory has a place and a time, and that address is how
-you find it again.
+> A **vestige** is a trace that something leaves behind.
 
-The project started under the name LOCI, after the
-[method of loci](https://en.wikipedia.org/wiki/Method_of_loci), the 2,500-year-old
-memory-palace technique. Code written for that name keeps working: `import loci`, the
-command `loci` and settings such as `LOCI_API_KEY` still do what they did. The names of
-stored collections (`loci_data`, `loci_summary`) stay, so existing memories open as before.
+Vestige keeps such traces for machines. Every memory has a place and a time, and that is how you find it again.
 
-## Citation
+<details>
+<summary><b>Do you have code from when it was called LOCI?</b> It still works.</summary>
 
-If Vestige helps your research, please cite it (GitHub's **"Cite this
-repository"** button uses [CITATION.cff](CITATION.cff)):
+<br>
+
+The first name came from the [method of loci](https://en.wikipedia.org/wiki/Method_of_loci), a 2,500-year-old way
+to remember things by place.
+
+| Old name | Today |
+|:--|:--|
+| `import loci` | still works |
+| the command `loci` | still works |
+| settings such as `LOCI_API_KEY` | still work |
+| stored collections `loci_data` and `loci_summary` | keep their names, so old memories open as before |
+
+</details>
+
+## Cite it
+
+Used Vestige in research? Please cite it. The **Cite this repository** button on GitHub gives you the same entry.
 
 ```bibtex
 @software{vestige2026,
@@ -344,14 +355,21 @@ repository"** button uses [CITATION.cff](CITATION.cff)):
 
 ## License
 
-Apache 2.0, Copyright 2026 Daksh Goel. If you redistribute Vestige or something built from it, the
-license asks you to keep its copyright notices and the attribution in [NOTICE](NOTICE). If you use it
-in research, please cite it as above.
+**Apache 2.0.** Copyright 2026 Daksh Goel.
 
-**Using Vestige in your project?** Keep `LICENSE`, `NOTICE` and the copyright lines at the top of the
-files, and show the credit where your users find your other third-party notices:
+| You want to | What to do |
+|:--|:--|
+| **Use it**, also in a commercial product | Go ahead. |
+| **Share it**, or something built from it | Keep [LICENSE](LICENSE), [NOTICE](NOTICE) and the copyright lines at the top of the files. Say which files you changed. |
+| **Show the credit** | Put the line below where your users find your other third-party notices. |
 
-> Includes Vestige by Daksh Goel (https://github.com/daksh777f/Vestige), Apache License 2.0.
+```text
+Includes Vestige by Daksh Goel (https://github.com/daksh777f/Vestige), Apache License 2.0.
+```
 
-If you're building for the physical world, **⭐ star the repo** to follow
-along. It genuinely helps other robotics and world-model builders find Vestige.
+---
+
+<p align="center">
+  <b>Building for the physical world?</b><br>
+  ⭐ Star the repo to follow along. It helps other robot builders find Vestige.
+</p>
