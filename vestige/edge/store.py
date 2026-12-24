@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import hashlib
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -20,11 +21,14 @@ import qdrant_edge as qe
 from vestige.edge.ids import content_hash, memory_id
 from vestige.edge.qdrant_ops import InstrumentedShard, OpsLog, UpdateOps
 from vestige.spatial.hilbert import HilbertIndex
+from vestige.temporal.decay import apply_decay, lambda_from_half_life
+from vestige.temporal.exact_topk import RecencySearch
 
 _INT_FIELDS = ("timestamp_ms",)
 _FLOAT_FIELDS = ("x", "y", "z")
 _KEYWORD_FIELDS = ("sync_state", "device_id", "role", "kind")
 _RRF_K = 60
+_END_OF_TIME_MS = 2**53
 _HIDDEN_ROLES = ("merged", "previous")
 ROLE_FIELDS = ("entity_id", "role", "merged_into", "entity_devices", "entity_size")
 
@@ -194,14 +198,22 @@ class EdgeMemoryStore:
 
         Scoring runs inside Qdrant Edge, on the device:
 
-        * ``recency_half_life_ms``: the dense score is multiplied by an exponential time decay
-          (a Qdrant ``Formula`` with ``Decay``): a memory ``half_life`` old counts half.
+        * ``recency_half_life_ms``: the dense score decays with age: a memory ``half_life`` old
+          counts half. The search continues until no unseen memory could rank higher
+          (:mod:`vestige.temporal.exact_topk`).
         * ``diverse``: the dense branch uses Qdrant's MMR, so near-duplicate hits do not crowd
           out the rest (``diversity`` is MMR's lambda: 1 = pure relevance, 0 = pure diversity).
         """
         if vector is None and not text:
             raise ValueError("search needs a vector, text, or both")
-        flt = self._filter(bounds, time_window_ms, current_only=current_only)
+
+        def flt(since_ms: int | None = None) -> Any:
+            window = time_window_ms
+            if since_ms is not None:
+                lo, hi = window if window is not None else (since_ms, _END_OF_TIME_MS)
+                window = (max(lo, since_ms), hi)
+            return self._filter(bounds, window, current_only=current_only)
+
         shards = [("local", self._shard)]
         if include_mirror and self._mirror is not None:
             shards.append(("mirror", self._mirror))
@@ -225,29 +237,23 @@ class EdgeMemoryStore:
             return per_branch[0][:limit]
         return _rrf(per_branch, limit)
 
-    def _branch_hits(self, query: Any, flt: Any, limit: int, shards: list) -> list[SearchHit]:
+    def _branch_hits(
+        self, query: Any, flt: Callable[..., Any], limit: int, shards: list
+    ) -> list[SearchHit]:
         pool = max(limit * 3, 20)
         merged: dict[str, SearchHit] = {}
         for source, shard in shards:  # local first, so it wins duplicate IDs
             if isinstance(query, _Recency):
-                req = qe.QueryRequest(
-                    prefetches=[
-                        qe.Prefetch(
-                            query=query.nearest, filter=flt, limit=pool, params=self._search_params
-                        )
-                    ],
-                    query=query.formula(),
-                    limit=pool,
-                    with_payload=True,
-                )
-            else:
-                req = qe.QueryRequest(
-                    query=query,
-                    filter=flt,
-                    limit=pool,
-                    with_payload=True,
-                    params=self._search_params,
-                )
+                for hit in self._recent_hits(query, flt, pool, shard, source):
+                    merged.setdefault(hit.id, hit)
+                continue
+            req = qe.QueryRequest(
+                query=query,
+                filter=flt(),
+                limit=pool,
+                with_payload=True,
+                params=self._search_params,
+            )
             ordered = isinstance(query, qe.Mmr)  # MMR's order is the answer; its scores are not
             for rank, h in enumerate(shard.query(req)):
                 score = 1.0 / (rank + 1) if ordered else float(h.score)
@@ -255,6 +261,31 @@ class EdgeMemoryStore:
                     str(h.id), SearchHit(str(h.id), score, dict(h.payload or {}), source)
                 )
         return sorted(merged.values(), key=lambda h: -h.score)
+
+    def _recent_hits(
+        self, query: _Recency, flt: Callable[..., Any], pool: int, shard: Any, source: str
+    ) -> list[SearchHit]:
+        lambda_ = lambda_from_half_life(query.half_life_ms)
+        search = RecencySearch(pool, pool, query.now_ms, lambda_, lambda hit: True)
+        while True:
+            req = qe.QueryRequest(
+                query=query.nearest,
+                filter=flt(search.since_ms),
+                limit=search.fetch,
+                with_payload=True,
+                params=self._search_params,
+            )
+            page = []
+            for h in shard.query(req):
+                payload = dict(h.payload or {})
+                stamp = payload.get("timestamp_ms", 0)
+                page.append(
+                    {"id": str(h.id), "score": float(h.score), "timestamp_ms": stamp, "p": payload}
+                )
+            if not search.feed(page):
+                break
+        ranked = apply_decay(search.found, query.now_ms, lambda_)[:pool]
+        return [SearchHit(r["id"], r["decayed_score"], r["p"], source) for r in ranked]
 
     # -- fleet mirror ----------------------------------------------------
 
@@ -476,22 +507,11 @@ class EdgeMemoryStore:
 
 @dataclass
 class _Recency:
-    """Dense nearest-neighbour re-scored on-device by ``score * exp_decay(age)``."""
+    """Dense nearest-neighbour whose score halves with every half-life of age."""
 
     nearest: Any
     now_ms: int
     half_life_ms: int
-
-    def formula(self) -> Any:
-        x = qe.Expression
-        decay = x.Decay(
-            qe.DecayKind.Exp,
-            x.Variable("timestamp_ms"),
-            x.Constant(float(self.now_ms)),
-            0.5,  # the factor at distance == scale: one half-life
-            float(self.half_life_ms),
-        )
-        return qe.Formula(x.Mult([x.Variable("$score"), decay]))
 
 
 def _quantization_config(mode: str | None) -> Any:
