@@ -159,3 +159,14 @@ def test_a_find_needs_eyes_that_see_the_thing(system):
     assert rate(Replay(world, Eyes(), system).run()) > 0
     assert rate(Replay(world, Eyes(miss=1.0), system).run()) == 0
     assert rate(Replay(world, Eyes(confuse=1.0), system).run()) == 0
+
+
+def test_model_of_repeats_equals_the_default_rule_when_nothing_repeats():
+    from benchmarks.memory_test.repeats import state_belief
+    from vestige.presence import Rates, belief
+
+    rates = Rates(miss=0.3)
+    for visits in ([0], [3], [0, 2], [1, 0, 4]):
+        assert state_belief(visits, 0.3, 0.0, rates) == pytest.approx(belief(visits, rates))
+    # Just detected, then missed: if misses last, the thing is gone. A visit later it may hide.
+    assert state_belief([1], 0.3, 1.0, rates) < state_belief([0, 1], 0.3, 1.0, rates)
