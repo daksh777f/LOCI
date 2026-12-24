@@ -200,7 +200,7 @@ together, and answers the questions embodied systems actually ask:
 No server, no Docker, no GPU:
 
 ```bash
-pip install git+https://github.com/daksh777f/Vestige.git
+pip install vestige-robotics
 ```
 
 ```python
@@ -283,7 +283,7 @@ so Claude Desktop, Claude Code, or any MCP client gets five tools:
 `remember`, `recall`, `novelty`, `trajectory`, and `memory_stats`.
 
 ```bash
-pip install "vestige-robotics[mcp] @ git+https://github.com/daksh777f/Vestige.git"
+pip install "vestige-robotics[mcp]"
 claude mcp add vestige-memory --env VESTIGE_MCP_MODE=local -- vestige-mcp
 ```
 
@@ -415,7 +415,7 @@ python3 -c 'import json; print(json.dumps({
 ### Python client on Qdrant
 
 ```bash
-pip install git+https://github.com/daksh777f/Vestige.git
+pip install vestige-robotics
 docker run -p 6333:6333 qdrant/qdrant
 ```
 

@@ -10,7 +10,7 @@ trajectories.
 ## Install
 
 ```bash
-pip install "vestige-robotics[mcp] @ git+https://github.com/daksh777f/Vestige.git"
+pip install "vestige-robotics[mcp]"
 ```
 
 The `mcp` extra pulls in the official MCP Python SDK (`mcp>=1.2,<2`).

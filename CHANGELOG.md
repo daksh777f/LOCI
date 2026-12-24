@@ -6,7 +6,7 @@ The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
 
-## [0.4.0] — Unreleased
+## [0.4.0] — 2026-12-24
 
 ### Added
 - `vestige.influence.influence()`: which memories caused an action, found by replaying the decision with

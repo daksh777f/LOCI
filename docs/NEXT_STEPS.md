@@ -1,6 +1,6 @@
 # Vestige — Next Steps Plan
 
-Status: v0.3, not on PyPI yet (planned name: `vestige-robotics`; `loci-stdb` there comes from another repository). Connection retry logic, funnel search
+Status: v0.4 (`vestige-robotics` on PyPI; `loci-stdb` there comes from another repository). Connection retry logic, funnel search
 exposure (`funnel_query()` on all three clients), and adaptive Hilbert
 resolution are shipped. This document prioritizes the remaining work.
 

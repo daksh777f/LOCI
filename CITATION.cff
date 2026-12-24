@@ -16,6 +16,7 @@ repository-code: "https://github.com/daksh777f/Vestige"
 url: "https://github.com/daksh777f/Vestige"
 license: Apache-2.0
 version: 0.4.0
+date-released: 2026-12-24
 keywords:
   - physical AI
   - embodied AI
