@@ -1,0 +1,379 @@
+{
+ "kitchens": [
+  "P01",
+  "P08"
+ ],
+ "note": "exploratory, after the test, two design kitchens; robot and eyes simulated",
+ "table": {
+  "12 % missed, fresh every look": {
+   "believes the last look": {
+    "P01": {
+     "found": 0.8363844393592678,
+     "asked": 23134,
+     "squared error": 0.05035877928589954,
+     "says gone": 20273,
+     "says gone but there": 964,
+     "truly gone": 19510
+    },
+    "P08": {
+     "found": 0.9093719806763284,
+     "asked": 11820,
+     "squared error": 0.07554991539763113,
+     "says gone": 10068,
+     "says gone but there": 797,
+     "truly gone": 9367
+    }
+   },
+   "Vestige, looks fresh": {
+    "P01": {
+     "found": 0.8800533943554538,
+     "asked": 22380,
+     "squared error": 0.030533184674790124,
+     "says gone": 18329,
+     "says gone but there": 223,
+     "truly gone": 18881
+    },
+    "P08": {
+     "found": 0.9325603864734301,
+     "asked": 11304,
+     "squared error": 0.03379351789417783,
+     "says gone": 8652,
+     "says gone but there": 107,
+     "truly gone": 8957
+    }
+   },
+   "repeats modelled, told how many": {
+    "P01": {
+     "found": 0.8800533943554538,
+     "asked": 22380,
+     "squared error": 0.030533184674790124,
+     "says gone": 18329,
+     "says gone but there": 223,
+     "truly gone": 18881
+    },
+    "P08": {
+     "found": 0.9325603864734301,
+     "asked": 11304,
+     "squared error": 0.03379351789417783,
+     "says gone": 8652,
+     "says gone but there": 107,
+     "truly gone": 8957
+    }
+   },
+   "repeats modelled, half assumed": {
+    "P01": {
+     "found": 0.8813882532418001,
+     "asked": 22513,
+     "squared error": 0.033151388915590954,
+     "says gone": 17977,
+     "says gone but there": 215,
+     "truly gone": 18981
+    },
+    "P08": {
+     "found": 0.9331400966183575,
+     "asked": 11369,
+     "squared error": 0.04198091894313413,
+     "says gone": 8351,
+     "says gone but there": 99,
+     "truly gone": 9021
+    }
+   }
+  },
+  "12 % missed, half repeat": {
+   "believes the last look": {
+    "P01": {
+     "found": 0.8382913806254768,
+     "asked": 18660,
+     "squared error": 0.05284030010718114,
+     "says gone": 15816,
+     "says gone but there": 791,
+     "truly gone": 15220
+    },
+    "P08": {
+     "found": 0.8759420289855072,
+     "asked": 10207,
+     "squared error": 0.07445870481042421,
+     "says gone": 8531,
+     "says gone but there": 686,
+     "truly gone": 7919
+    }
+   },
+   "Vestige, looks fresh": {
+    "P01": {
+     "found": 0.8575514874141876,
+     "asked": 18693,
+     "squared error": 0.041713420365017434,
+     "says gone": 15020,
+     "says gone but there": 417,
+     "truly gone": 15284
+    },
+    "P08": {
+     "found": 0.8892753623188406,
+     "asked": 9935,
+     "squared error": 0.05197770315911803,
+     "says gone": 7763,
+     "says gone but there": 356,
+     "truly gone": 7695
+    }
+   },
+   "repeats modelled, told how many": {
+    "P01": {
+     "found": 0.8554538520213577,
+     "asked": 18628,
+     "squared error": 0.04359267175236581,
+     "says gone": 14433,
+     "says gone but there": 374,
+     "truly gone": 15229
+    },
+    "P08": {
+     "found": 0.8898550724637682,
+     "asked": 10207,
+     "squared error": 0.05578668263713423,
+     "says gone": 7529,
+     "says gone but there": 325,
+     "truly gone": 7928
+    }
+   },
+   "repeats modelled, half assumed": {
+    "P01": {
+     "found": 0.8554538520213577,
+     "asked": 18628,
+     "squared error": 0.04359267175236581,
+     "says gone": 14433,
+     "says gone but there": 374,
+     "truly gone": 15229
+    },
+    "P08": {
+     "found": 0.8898550724637682,
+     "asked": 10207,
+     "squared error": 0.05578668263713423,
+     "says gone": 7529,
+     "says gone but there": 325,
+     "truly gone": 7928
+    }
+   }
+  },
+  "12 % missed, all repeat": {
+   "believes the last look": {
+    "P01": {
+     "found": 0.8335240274599544,
+     "asked": 10407,
+     "squared error": 0.06860766791582588,
+     "says gone": 7564,
+     "says gone but there": 510,
+     "truly gone": 7258
+    },
+    "P08": {
+     "found": 0.8423188405797101,
+     "asked": 5587,
+     "squared error": 0.08233398961875783,
+     "says gone": 3854,
+     "says gone but there": 372,
+     "truly gone": 3570
+    }
+   },
+   "Vestige, looks fresh": {
+    "P01": {
+     "found": 0.8344774980930586,
+     "asked": 10316,
+     "squared error": 0.0746279114162538,
+     "says gone": 7074,
+     "says gone but there": 475,
+     "truly gone": 7177
+    },
+    "P08": {
+     "found": 0.8405797101449274,
+     "asked": 5649,
+     "squared error": 0.084796724858904,
+     "says gone": 3734,
+     "says gone but there": 362,
+     "truly gone": 3613
+    }
+   },
+   "repeats modelled, told how many": {
+    "P01": {
+     "found": 0.8325705568268497,
+     "asked": 10250,
+     "squared error": 0.07579618337340398,
+     "says gone": 6429,
+     "says gone but there": 413,
+     "truly gone": 7132
+    },
+    "P08": {
+     "found": 0.838840579710145,
+     "asked": 5718,
+     "squared error": 0.09340762598615186,
+     "says gone": 3212,
+     "says gone but there": 302,
+     "truly gone": 3659
+    }
+   },
+   "repeats modelled, half assumed": {
+    "P01": {
+     "found": 0.8329519450800916,
+     "asked": 10184,
+     "squared error": 0.07508720166602813,
+     "says gone": 6383,
+     "says gone but there": 408,
+     "truly gone": 7074
+    },
+    "P08": {
+     "found": 0.8401932367149758,
+     "asked": 5681,
+     "squared error": 0.08693767054567689,
+     "says gone": 3223,
+     "says gone but there": 301,
+     "truly gone": 3641
+    }
+   }
+  },
+  "30 % missed, fresh every look": {
+   "believes the last look": {
+    "P01": {
+     "found": 0.6990846681922198,
+     "asked": 24647,
+     "squared error": 0.08268754818030592,
+     "says gone": 22214,
+     "says gone but there": 1846,
+     "truly gone": 20560
+    },
+    "P08": {
+     "found": 0.7878260869565218,
+     "asked": 15437,
+     "squared error": 0.1222387769644361,
+     "says gone": 13754,
+     "says gone but there": 1795,
+     "truly gone": 12051
+    }
+   },
+   "Vestige, looks fresh": {
+    "P01": {
+     "found": 0.7683066361556065,
+     "asked": 24017,
+     "squared error": 0.038973382857599555,
+     "says gone": 19130,
+     "says gone but there": 307,
+     "truly gone": 20019
+    },
+    "P08": {
+     "found": 0.8544927536231884,
+     "asked": 14686,
+     "squared error": 0.03880998996009091,
+     "says gone": 11024,
+     "says gone but there": 163,
+     "truly gone": 11526
+    }
+   },
+   "repeats modelled, told how many": {
+    "P01": {
+     "found": 0.7683066361556065,
+     "asked": 24017,
+     "squared error": 0.038973382857599555,
+     "says gone": 19130,
+     "says gone but there": 307,
+     "truly gone": 20019
+    },
+    "P08": {
+     "found": 0.8544927536231884,
+     "asked": 14686,
+     "squared error": 0.03880998996009091,
+     "says gone": 11024,
+     "says gone but there": 163,
+     "truly gone": 11526
+    }
+   },
+   "repeats modelled, half assumed": {
+    "P01": {
+     "found": 0.7726926010678872,
+     "asked": 24366,
+     "squared error": 0.04446516526460038,
+     "says gone": 18798,
+     "says gone but there": 305,
+     "truly gone": 20337
+    },
+    "P08": {
+     "found": 0.8504347826086956,
+     "asked": 14785,
+     "squared error": 0.050619887448150803,
+     "says gone": 10576,
+     "says gone but there": 156,
+     "truly gone": 11635
+    }
+   }
+  },
+  "30 % missed, all repeat": {
+   "believes the last look": {
+    "P01": {
+     "found": 0.6758199847444698,
+     "asked": 10280,
+     "squared error": 0.09863813229571984,
+     "says gone": 7904,
+     "says gone but there": 845,
+     "truly gone": 7228
+    },
+    "P08": {
+     "found": 0.7026086956521739,
+     "asked": 7007,
+     "squared error": 0.12301983730555159,
+     "says gone": 5244,
+     "says gone but there": 774,
+     "truly gone": 4558
+    }
+   },
+   "Vestige, looks fresh": {
+    "P01": {
+     "found": 0.6746758199847444,
+     "asked": 10303,
+     "squared error": 0.10749448043886364,
+     "says gone": 7233,
+     "says gone but there": 755,
+     "truly gone": 7253
+    },
+    "P08": {
+     "found": 0.7035748792270532,
+     "asked": 6960,
+     "squared error": 0.12652823395255236,
+     "says gone": 4874,
+     "says gone but there": 725,
+     "truly gone": 4534
+    }
+   },
+   "repeats modelled, told how many": {
+    "P01": {
+     "found": 0.6699084668192219,
+     "asked": 10348,
+     "squared error": 0.1152840717455659,
+     "says gone": 6508,
+     "says gone but there": 651,
+     "truly gone": 7283
+    },
+    "P08": {
+     "found": 0.7043478260869565,
+     "asked": 6782,
+     "squared error": 0.1359288632306942,
+     "says gone": 3703,
+     "says gone but there": 469,
+     "truly gone": 4413
+    }
+   },
+   "repeats modelled, half assumed": {
+    "P01": {
+     "found": 0.6691456903127383,
+     "asked": 10349,
+     "squared error": 0.1098983403722672,
+     "says gone": 6477,
+     "says gone but there": 620,
+     "truly gone": 7296
+    },
+    "P08": {
+     "found": 0.7051207729468599,
+     "asked": 6704,
+     "squared error": 0.12747500934256586,
+     "says gone": 3799,
+     "says gone but there": 481,
+     "truly gone": 4351
+    }
+   }
+  }
+ }
+}

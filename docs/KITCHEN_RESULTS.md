@@ -88,6 +88,10 @@ test kitchens. The study shows what this kind of memory is worth, not that Vesti
 
 * Seeing is perfect. A real detector misses things and confuses kinds.
 * Only things that somebody moved are annotated. A real kitchen holds many more.
+* Found later (24 December 2026): a thing that nobody moves in a session has no label there, so it vanished
+  from my replay for that session. I replayed everything with such things left in place. Memory is then worth 18.5
+  points and not 18.7, still in 7 of 7 kitchens (p = 0.016;
+  [`kitchen_untouched_check.json`](../benchmarks/results/kitchen_untouched_check.json)).
 * A stale memory costs time here, never a wrong delivery.
 * Finding is counted, not grasping or handing over.
 * Seven kitchens are few. The p value cannot be smaller than 0.016.

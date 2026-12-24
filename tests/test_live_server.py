@@ -21,7 +21,7 @@ import numpy as np
 import pytest
 from qdrant_client import QdrantClient
 
-from vestige import AsyncVestigeClient, VestigeClient, WorldState
+from vestige import AsyncVestigeClient, LocalVestigeClient, Presence, VestigeClient, WorldState
 from vestige.temporal.decay import decay_score, lambda_from_half_life
 
 URL = os.environ.get("VESTIGE_LIVE_QDRANT_URL", "")
@@ -157,3 +157,36 @@ def test_an_older_collection_gets_the_position_indexes(prefix: str) -> None:
     assert {"x", "y", "z"} <= set(admin.get_collection(name).payload_schema)
     again.close()
     admin.close()
+
+
+@pytest.mark.parametrize("mode", ["range", "hilbert"])
+def test_presence_believes_the_same_as_in_memory(prefix: str, mode: str) -> None:
+    def server(name: str) -> VestigeClient:
+        return VestigeClient(
+            URL, vector_size=DIM, spatial_index=mode, collection_prefix=prefix + name
+        )
+
+    live = Presence(server("seen_"), server("looks_"))
+    local = Presence(LocalVestigeClient(vector_size=DIM), LocalVestigeClient(vector_size=DIM))
+    rng = np.random.default_rng(2)
+    spots, things = rng.random((4, 3)), np.eye(DIM)[:3]
+    t = int(time.time() * 1000) - 24 * HOUR
+    for _ in range(60):
+        t += int(rng.choice([5_000, HOUR]))
+        x, y, z = (float(v) for v in spots[rng.integers(4)])
+        thing = things[rng.integers(3)].tolist()
+        event = rng.choice(["saw", "looked", "gone"], p=[0.4, 0.5, 0.1])
+        for memory in (live, local):
+            if event == "saw":
+                memory.saw(WorldState(x=x, y=y, z=z, timestamp_ms=t, vector=thing))
+            elif event == "looked":
+                memory.looked(x, y, z, t, DIM)
+            else:
+                memory.gone(x, y, z, t, thing)
+    seen = 0
+    for thing in things:
+        a, b = (m.where(thing.tolist()) for m in (live, local))
+        assert [i.state.timestamp_ms for i in a] == [i.state.timestamp_ms for i in b]
+        assert [i.belief for i in a] == pytest.approx([i.belief for i in b])
+        seen += len(a)
+    assert seen > 3
