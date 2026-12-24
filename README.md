@@ -94,10 +94,11 @@ With that memory taken away, and nothing else changed, it found 72.0 %** (averag
 What did not work is in the report too: a learned rule for looking around was not clearly better than a
 simple clock, and knowing habits added little to the last place seen.
 
-**The next step fixed the robot, and learning then won by a little.** A robot that breaks off idle walks,
+**The next step fixed the robot. Learning then had a small lead, not yet confirmed.** A robot that breaks off idle walks,
 watches the person and opens each place once found 96.2 % instead of 90.0 %. With only 4 seconds of notice,
 a policy that learned where the next need will be found 57.5 % and a simple rule chosen in advance 56.6 %.
-The policy was ahead in all seven kitchens. This is a second use of the same kitchens, so new homes must confirm it:
+The policy was ahead in all seven kitchens, but the lead depends on which simple rule it meets, and this is a
+second use of the same kitchens. New homes must confirm it. The replays use plain arrays, not Vestige:
 [docs/AHEAD_RESULTS.md](docs/AHEAD_RESULTS.md).
 
 The robot, its travel and its perfect eyes are simulated. All numbers and limits of the first study:

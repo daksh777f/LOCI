@@ -1,4 +1,4 @@
-# Result: a better robot, and a small win for learning
+# Result: a better robot, and a small lead for learning, not yet confirmed
 
 One registered run on seven real kitchens. The plan was pushed first: [AHEAD_PLAN.md](AHEAD_PLAN.md).
 All numbers: [`kitchen_ahead_test.json`](../benchmarks/results/kitchen_ahead_test.json).
@@ -9,8 +9,10 @@ recordings from new homes. The people and their movements are real, **the robot 
 
 * With 12 s of notice the better robot found 96.2 % of the things in time, the first robot 90.0 %.
 * With 4 s of notice, waiting where the person works found 56.6 %, waiting in the middle 35.2 %.
+  The middle is a poor place in some kitchens. Against one fixed place in the busiest area the gain is 4.3 points.
 * A learned policy for where to wait found 57.5 %: 0.9 points more than that rule, and more in all
-  seven kitchens. The win is small.
+  seven kitchens. The lead is small. On the two design kitchens there was none (69.1 % for both), and the plan
+  expected none.
 
 ## The three registered questions
 
@@ -60,7 +62,9 @@ With 4 s of notice, for each kitchen:
 ## Where the gain came from
 
 The first study asked why a learned policy did not win. The robot was the bottleneck. It could not break
-off an idle walk, and it did not see what the person put away. Both repairs help without any learning.
+off an idle walk, and it did not see what the person put away. With 12 s of notice, both repairs help without any
+learning. With 4 s, robot 4 is worse than the first robot in P02, P03 and P05 (14.1 points better on average,
+p = 0.27), because it waits in the middle.
 Opening each closed place once in a session is then as good as opening doors all the time
 (96.2 and 95.9 %), with 63 instead of 297 doors an hour.
 
@@ -75,18 +79,32 @@ These were not registered ([`kitchen_ahead_check.json`](../benchmarks/results/ki
 
 | rival of the learned policy, 4 s of notice | found | learned minus rival | above zero | p |
 |:--|--:|--:|:--|--:|
+| fade 5 s | 55.1 | +2.5 | 7 of 7 | 0.016 |
+| fade 10 s | 55.6 | +2.0 | 7 of 7 | 0.016 |
+| fade 20 s (the registered rule) | 56.6 | +0.9 | 7 of 7 | 0.016 |
+| fade 40 s | 56.6 | +1.0 | 6 of 7 | 0.047 |
+| fade 80 s | 56.9 | +0.6 | 6 of 7 | 0.172 |
+| fade 200 s | 56.2 | +1.4 | 6 of 7 | 0.078 |
+| fade 1000 s | 53.9 | +3.7 | 6 of 7 | 0.031 |
+| no fade: one fixed place in the busiest area | 52.3 | +5.2 | 6 of 7 | 0.031 |
 | fade tuned on the other eight kitchens | 56.7 | +0.9 | 7 of 7 | 0.016 |
-| the fade that is best in each kitchen, chosen with its own score | 57.2 | +0.4 | 6 of 7 | 0.266 |
-| one fixed place: most use so far within reach | 52.3 | +5.2 | 6 of 7 | 0.031 |
+| best fade of each kitchen, chosen with its own score | 57.2 | +0.4 | 6 of 7 | 0.266 |
 
-* **The rival was not badly tuned.** The learned policy keeps its lead against a fade tuned on the other
-  eight kitchens. Against the best fade picked with hindsight, the lead can be chance.
+* **The lead depends on the rival.** It holds against the registered rule and against a fade tuned on the
+  other kitchens. Against the best single fade (80 s), seen afterwards, it can be chance.
 * **The 21 points of question 2 flatter the rule.** The middle is a bad place in P03, P05 and P07. Against one
   fixed place in the busiest area, the rule gains 4.3 points (6 of 7 kitchens, p = 0.031).
+
+## Does this use Vestige?
+
+No. These replays keep the robot's memory in plain arrays. The [first study](KITCHEN_RESULTS.md) checked on two
+kitchens that Vestige gives the first robot the same result. I did not repeat that check for this robot.
 
 ## Limits
 
 * All limits of the [first study](KITCHEN_RESULTS.md#limits) hold: seven kitchens, perfect seeing, only moved things.
+* The seven policies share most of their training kitchens, so the seven differences are not fully
+  independent and their p values are approximate.
 * Watching is optimistic. The robot sees every thing the person puts down or takes, with no blind spot.
 * The new robot walks more: 427 instead of 259 m an hour (robot 4 and robot 1, 12 s).
 * With 12 s of notice, where the robot waits makes no clear difference, learned or not.
