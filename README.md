@@ -84,6 +84,17 @@ The rest of this README covers the underlying Vestige spatiotemporal memory engi
 
 ---
 
+## Does a memory help a robot? A test on seven real kitchens
+
+I replayed 32 hours of real people working in seven kitchens (HD-EPIC) with a simulated robot. It was
+told what the person needs 12 seconds ahead. **With its memory it found 90.7 % of the things in time.
+With that memory taken away, and nothing else changed, it found 72.0 %** (averages over the kitchens,
+10,122 pick-ups in all). Memory helped in all seven kitchens (p = 0.016, plan registered first, one run).
+
+What did not work is in the report too: a learned rule for looking around was not clearly better than a
+simple clock, and knowing habits added little to the last place seen. The robot, its travel and its
+perfect eyes are simulated. All numbers and limits: [docs/KITCHEN_RESULTS.md](docs/KITCHEN_RESULTS.md).
+
 ## When may a memory say "it was not there"?
 
 A memory that detected no chair may have seen an empty corner, may never have looked there, or may have

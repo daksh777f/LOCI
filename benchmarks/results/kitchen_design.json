@@ -1,0 +1,127 @@
+{
+ "commit": "4c0f8f9ddaefeaf70d2f9a81ed7e467efd1c0b44",
+ "data": "HD-EPIC movement annotations, real people; the robot is simulated",
+ "kitchens": {
+  "P01": {
+   "requests": 1748,
+   "days": 3,
+   "hours": 5.06,
+   "places": 39,
+   "annotation": {
+    "tracks": 2300,
+    "place jumped between moves": 66,
+    "without two places": 133,
+    "overlapping": 12
+   },
+   "found in time": {
+    "full memory": 0.9456521739130435,
+    "no memory": 0.7368421052631579,
+    "last place only": 0.9410755148741419,
+    "habits only": 0.8930205949656751,
+    "true place known": 0.9776887871853547,
+    "placebo": 0.9456521739130435,
+    "full memory, never looks around": 0.9130434782608695
+   },
+   "metres": {
+    "full memory": 1180,
+    "no memory": 1568,
+    "last place only": 1185,
+    "habits only": 1324,
+    "true place known": 1106,
+    "placebo": 1180,
+    "full memory, never looks around": 760
+   },
+   "placebo changed": 0,
+   "found in time, thing in a closed place": {
+    "full memory": 0.8166666666666667,
+    "no memory": 0.20277777777777778,
+    "last place only": 0.7833333333333333,
+    "habits only": 0.5861111111111111,
+    "true place known": 0.9277777777777778,
+    "placebo": 0.8166666666666667,
+    "full memory, never looks around": 0.6222222222222222
+   },
+   "why missed with full memory": {
+    "never saw one": 36,
+    "knows a right place": 33,
+    "saw it before, knows no place": 21,
+    "names a wrong place": 5
+   }
+  },
+  "P08": {
+   "requests": 1725,
+   "days": 6,
+   "hours": 4.03,
+   "places": 27,
+   "annotation": {
+    "tracks": 2831,
+    "place jumped between moves": 182,
+    "without two places": 603,
+    "overlapping": 14
+   },
+   "found in time": {
+    "full memory": 0.9669565217391304,
+    "no memory": 0.9107246376811594,
+    "last place only": 0.9634782608695652,
+    "habits only": 0.9559420289855073,
+    "true place known": 0.9814492753623189,
+    "placebo": 0.9669565217391304,
+    "full memory, never looks around": 0.9617391304347827
+   },
+   "metres": {
+    "full memory": 688,
+    "no memory": 890,
+    "last place only": 693,
+    "habits only": 754,
+    "true place known": 638,
+    "placebo": 688,
+    "full memory, never looks around": 359
+   },
+   "placebo changed": 0,
+   "found in time, thing in a closed place": {
+    "full memory": 0.8870056497175142,
+    "no memory": 0.3954802259887006,
+    "last place only": 0.8757062146892656,
+    "habits only": 0.7457627118644068,
+    "true place known": 0.9322033898305084,
+    "placebo": 0.8870056497175142,
+    "full memory, never looks around": 0.711864406779661
+   },
+   "why missed with full memory": {
+    "knows a right place": 40,
+    "saw it before, knows no place": 5,
+    "never saw one": 9,
+    "names a wrong place": 3
+   }
+  }
+ },
+ "policies": [],
+ "engine check": [
+  {
+   "kitchen": "P01",
+   "memories written": 3750,
+   "same ledger": true
+  },
+  {
+   "kitchen": "P08",
+   "memories written": 3097,
+   "same ledger": true
+  }
+ ],
+ "other notice": {
+  "8 s": {
+   "mean difference": 0.1837172103786383,
+   "smallest": 0.06263616557734208,
+   "largest": 0.30479825517993453,
+   "kitchens above zero": 2,
+   "p": 0.5
+  },
+  "20 s": {
+   "mean difference": 0.09945363215075359,
+   "smallest": 0.06070087609511887,
+   "largest": 0.1382063882063883,
+   "kitchens above zero": 2,
+   "p": 0.5
+  }
+ }
+}
