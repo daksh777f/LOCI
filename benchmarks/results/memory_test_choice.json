@@ -1,0 +1,20 @@
+{
+ "Vestige, looks fresh": {
+  "12 % missed, fresh every look": 0.03216335128448398,
+  "12 % missed, half repeat": 0.046845561762067736,
+  "12 % missed, all repeat": 0.0797123181375789,
+  "30 % missed, fresh every look": 0.03889168640884523,
+  "30 % missed, all repeat": 0.117011357195708
+ },
+ "Vestige, looks depend": {
+  "12 % missed, fresh every look": 0.07651441508287096,
+  "12 % missed, half repeat": 0.07503340558081914,
+  "12 % missed, all repeat": 0.0863145595234375,
+  "30 % missed, fresh every look": 0.12613891209364816,
+  "30 % missed, all repeat": 0.12698222657223615
+ },
+ "mean": {
+  "Vestige, looks fresh": 0.06292485495773677,
+  "Vestige, looks depend": 0.09819670377060238
+ }
+}

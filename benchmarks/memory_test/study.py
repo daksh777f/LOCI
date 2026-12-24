@@ -46,6 +46,7 @@ EYES = {
     "30 % missed, all repeat": (0.30, CONFUSE, 1.0),
 }
 SEEDS = 3
+CHOSEN = FRESH  # by the rule in choose()
 
 
 NONE, KNOWS = "no memory", "knows every true place"
@@ -198,12 +199,23 @@ def main(which: str) -> None:
                 line += f" | {100 * (no - wrong) / gone:4.1f} %"
             print(line)
 
-    new, old, doubt, newest = (SYSTEMS[i] for i in (6, 5, 4, 2))
+    new, old, doubt, newest = CHOSEN, SYSTEMS[5], SYSTEMS[4], SYSTEMS[2]
+    print("\nmy rule - the best simple rival, picked on these kitchens")
+    out["against the best simple rival"] = {}
+    for eyes in EYES:
+        most = max(SYSTEMS[1:5], key=lambda s: found(eyes, s).mean())
+        least = min(SYSTEMS[1:5], key=lambda s: error(eyes, s).mean())
+        d, e = found(eyes, new) - found(eyes, most), error(eyes, new) - error(eyes, least)
+        out["against the best simple rival"][eyes] = {
+            "found": {"rival": most, "each": d.tolist(), "mean": float(d.mean())},
+            "squared error": {"rival": least, "each": e.tolist(), "mean": float(e.mean())},
+        }
+        print(f"{eyes:30} {100 * d.mean():+5.1f} ({most}) | {e.mean():+.4f} ({least})")
     fresh, repeats = "30 % missed, fresh every look", "30 % missed, all repeat"
     often, always = "12 % missed, fresh every look", "12 % missed, all repeat"
     questions = {
-        "1. squared error: looks - doubt": error(always, new) - error(always, doubt),
-        "2. found: looks - before": found(often, new) - found(often, old),
+        "1. squared error: mine - doubt": error(always, new) - error(always, doubt),
+        "2. found: mine - before": found(often, new) - found(often, old),
         "3. lead of doubt: repeats - fresh": (found(repeats, doubt) - found(repeats, newest))
         - (found(fresh, doubt) - found(fresh, newest)),
     }
