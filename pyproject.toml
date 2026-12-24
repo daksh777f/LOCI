@@ -94,6 +94,7 @@ dev = [
 [project.scripts]
 vestige = "vestige.cli:main"
 vestige-mcp = "vestige.mcp.server:main"
+vestige-ros = "vestige.ros.node:main"
 # The old command names.
 loci = "vestige.cli:main"
 loci-mcp = "vestige.mcp.server:main"
@@ -187,5 +188,12 @@ module = [
     "fastembed",
     "onnxruntime",
     "tokenizers",
+    # ROS 2 comes from the ROS installation, not from PyPI.
+    "rclpy.*",
+    "tf2_ros",
+    "message_filters",
+    "sensor_msgs.*",
+    "std_msgs.*",
+    "vision_msgs.*",
 ]
 ignore_missing_imports = true
