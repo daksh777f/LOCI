@@ -106,6 +106,25 @@ kitchens (p = 0.062). The gains of the memory (18.5 points) and of the better ro
 The robot, its travel and its perfect eyes are simulated. All numbers and limits of the first study:
 [docs/KITCHEN_RESULTS.md](docs/KITCHEN_RESULTS.md).
 
+**What if the eyes make mistakes?** Vestige can now store "I looked, and it was not there":
+
+```python
+from vestige import LocalVestigeClient, Presence, WorldState
+
+cup, now = [1.0, 0.0, 0.0, 0.0], 1_700_000_000_000
+memory = Presence(LocalVestigeClient(vector_size=4), LocalVestigeClient(vector_size=4))
+memory.saw(WorldState(x=0.2, y=0.5, z=0.1, timestamp_ms=now, vector=cup))
+memory.looked(0.2, 0.5, 0.1, now + 60_000, vector_size=4)  # looked again, no cup
+print(memory.where(cup)[0].belief)  # lower than before the look
+memory.gone(0.2, 0.5, 0.1, now + 120_000, cup)  # somebody took it
+print(memory.where(cup))  # []
+```
+
+I gave eight memories the same day, robot and faulty eyes. With 12 % of the looks missing a thing at random, this found
+1.7 points more in time than the old Vestige (6 of 7 kitchens). It is **not** better at finding things than the best
+simple rule, and when the same misses repeat, no memory helps much. The robot and its eyes are simulated:
+[docs/MEMORY_TEST_RESULTS.md](docs/MEMORY_TEST_RESULTS.md).
+
 ## When may a memory say "it was not there"?
 
 A memory that detected no chair may have seen an empty corner, may never have looked there, or may have
