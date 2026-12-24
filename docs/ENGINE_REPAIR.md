@@ -5,7 +5,7 @@ own earlier code, not with another system.
 
 **Data:** synthetic. Random 128-dimensional unit vectors, random places, times spread over one day.
 **Engine:** `LocalVestigeClient`, the in-memory store. The clients for a Qdrant server have the same
-changes, covered by unit tests; their speed is not yet measured.
+changes, covered by unit tests and by tests against a real server in CI; their speed is not yet measured.
 
 | 10,000 memories | Before | After | Times faster (95 % interval) |
 |:--|--:|--:|:--|
