@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import struct
 import time
 import urllib.request
@@ -12,7 +13,9 @@ import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[1] / "data" / "absence"
+DATA = Path(
+    os.environ.get("ABSENCE_DATA") or Path(__file__).resolve().parents[1] / "data" / "absence"
+)
 LEDGER = DATA / "bytes.json"
 CAP_BYTES = 8_000_000_000
 
