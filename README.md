@@ -8,6 +8,8 @@
 </p>
 
 <p align="center">
+  <a href="https://pypi.org/project/vestige-robotics/"><img src="https://img.shields.io/pypi/v/vestige-robotics?label=PyPI&color=3775A9&logo=pypi&logoColor=white" alt="Vestige on PyPI"></a>
+  <a href="https://pypi.org/project/vestige-robotics/"><img src="https://img.shields.io/pypi/pyversions/vestige-robotics?logo=python&logoColor=white" alt="Python versions"></a>
   <a href="https://github.com/daksh777f/Vestige/actions/workflows/ci.yml"><img src="https://github.com/daksh777f/Vestige/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green.svg" alt="License: Apache 2.0"></a>
   <a href="docs/MCP_SERVER.md"><img src="https://img.shields.io/badge/MCP-server-8A2BE2" alt="MCP server"></a>
@@ -15,6 +17,11 @@
 </p>
 
 <p align="center">
+  <code>pip install vestige-robotics</code>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/vestige-robotics/"><b>Get it on PyPI</b></a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#run-the-demo">Demo</a> ·
   <a href="#mcp-server-spatial-memory-for-agents">MCP server</a> ·
