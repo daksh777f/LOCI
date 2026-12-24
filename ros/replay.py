@@ -96,13 +96,16 @@ class Player(Node):
         self.found = self.create_publisher(Detection3DArray, "detections", q)
         self.ask = self.create_publisher(String, "/vestige/ask", 10)
         self.reply: dict | None = None
+        self.asked = ""
         self.create_subscription(String, "/vestige/answer", self.on_answer, 10)
 
     def on_answer(self, msg: String) -> None:
-        self.reply = json.loads(msg.data)
+        reply = json.loads(msg.data)
+        if reply["name"] == self.asked:  # on a slow machine, older answers still arrive
+            self.reply = reply
 
     def question(self, name: str, wait_s: float = 1.0) -> dict | None:
-        self.reply = None
+        self.reply, self.asked = None, name
         self.ask.publish(String(data=name))
         end = time.monotonic() + wait_s
         while self.reply is None and time.monotonic() < end:
