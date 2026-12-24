@@ -13,6 +13,8 @@ The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   each memory hidden.
 - A registered study of what a memory is worth to a robot, on seven real kitchens:
   [docs/KITCHEN_RESULTS.md](docs/KITCHEN_RESULTS.md), code in `benchmarks/kitchen/`.
+- A second study with a better robot and a learned policy for where to wait:
+  [docs/AHEAD_RESULTS.md](docs/AHEAD_RESULTS.md).
 
 ### Fixed
 - **Recency ranking returned the wrong memories.** It re-ordered only the most similar page by age, so a
