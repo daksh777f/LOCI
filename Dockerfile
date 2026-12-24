@@ -2,7 +2,7 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Build from the working tree, NOT PyPI: installing vestige-robotics from PyPI here
+# Build from the working tree, NOT PyPI: installing a released package here
 # would silently pin the container to the last published release while running
 # HEAD's server.py against it (a mismatch that broke /insert in the past).
 # README.md must be copied because pyproject declares it as the package readme.

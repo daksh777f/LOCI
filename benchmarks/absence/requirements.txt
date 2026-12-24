@@ -6,3 +6,4 @@ openvino==2026.5.1
 tokenizers>=0.20
 numba>=0.61  # benchmarks/recheck and benchmarks/selfaudit only
 scipy>=1.13  # benchmarks/selfaudit only
+lz4>=4.3  # benchmarks/robot only

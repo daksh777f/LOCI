@@ -107,6 +107,9 @@ target on average over rooms (of the places with the object, the share that get 
 not protect each class: all results and limits are in
 [docs/ABSENCE_RESULTS.md](docs/ABSENCE_RESULTS.md).
 
+I then tested the simplest rule from that study on recordings of a real robot, with the limit fixed
+before. It failed: [docs/ROBOT_RESULTS.md](docs/ROBOT_RESULTS.md).
+
 ```python
 from vestige.spatial.absence import AbsenceRule, LowScoreEvidence, choose_threshold
 
