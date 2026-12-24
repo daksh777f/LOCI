@@ -257,6 +257,7 @@ class TestInsert:
         page_2 = [_point(i) for i in range(256, 300)]
 
         mock_qdrant.scroll.side_effect = [
+            RuntimeError("this server cannot order a scroll"),
             (page_1, "page-2"),
             (page_2, None),
         ]
@@ -264,9 +265,19 @@ class TestInsert:
         predecessor = client._find_latest_predecessor("scene_a", 20_000)
 
         assert predecessor == "p299"
-        assert mock_qdrant.scroll.call_args_list[1].kwargs["offset"] == "page-2"
+        assert mock_qdrant.scroll.call_args_list[2].kwargs["offset"] == "page-2"
         # The scan targets the single raw data collection.
         assert mock_qdrant.scroll.call_args.kwargs["collection_name"] == "loci_data"
+
+    def test_find_latest_predecessor_asks_for_one_point(self, client, mock_qdrant):
+        """An insert must not read the whole scene back."""
+        newest = MagicMock(id="p9")
+        mock_qdrant.scroll.return_value = ([newest], None)
+        assert client._find_latest_predecessor("scene_a", 20_000) == "p9"
+        mock_qdrant.scroll.assert_called_once()
+        kwargs = mock_qdrant.scroll.call_args.kwargs
+        assert (kwargs["limit"], kwargs["with_vectors"]) == (1, False)
+        assert kwargs["order_by"].direction == "desc"
 
     def test_find_latest_predecessor_unordered_pages(self, client, mock_qdrant):
         """The latest predecessor is chosen by timestamp, not page position."""
@@ -279,7 +290,7 @@ class TestInsert:
 
         # Unordered scroll: latest timestamp arrives mid-page.
         points = [_point("a", 100), _point("latest", 900), _point("b", 500)]
-        mock_qdrant.scroll.side_effect = [(points, None)]
+        mock_qdrant.scroll.side_effect = [RuntimeError("no order"), (points, None)]
 
         predecessor = client._find_latest_predecessor("scene_a", 20_000)
 

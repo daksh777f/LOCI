@@ -185,6 +185,7 @@ async def test_find_latest_predecessor_paginates_scroll_results(async_client, mo
     page_2 = [_point(i) for i in range(256, 300)]
 
     mock_async_qdrant.scroll.side_effect = [
+        RuntimeError("this server cannot order a scroll"),
         (page_1, "page-2"),
         (page_2, None),
     ]
@@ -192,9 +193,21 @@ async def test_find_latest_predecessor_paginates_scroll_results(async_client, mo
     predecessor = await async_client._find_latest_predecessor("scene_a", 20_000)
 
     assert predecessor == "p299"
-    assert mock_async_qdrant.scroll.call_args_list[1].kwargs["offset"] == "page-2"
+    assert mock_async_qdrant.scroll.call_args_list[2].kwargs["offset"] == "page-2"
     # The scan targets the single raw data collection.
     assert mock_async_qdrant.scroll.call_args.kwargs["collection_name"] == "loci_data"
+
+
+@pytest.mark.asyncio
+async def test_find_latest_predecessor_asks_for_one_point(async_client, mock_async_qdrant):
+    """An insert must not read the whole scene back."""
+    newest = MagicMock(id="p9")
+    mock_async_qdrant.scroll.return_value = ([newest], None)
+    assert await async_client._find_latest_predecessor("scene_a", 20_000) == "p9"
+    mock_async_qdrant.scroll.assert_called_once()
+    kwargs = mock_async_qdrant.scroll.call_args.kwargs
+    assert (kwargs["limit"], kwargs["with_vectors"]) == (1, False)
+    assert kwargs["order_by"].direction == "desc"
 
 
 @pytest.mark.asyncio
@@ -208,7 +221,7 @@ async def test_find_latest_predecessor_unordered_pages(async_client, mock_async_
         return point
 
     points = [_point("a", 100), _point("latest", 900), _point("b", 500)]
-    mock_async_qdrant.scroll.side_effect = [(points, None)]
+    mock_async_qdrant.scroll.side_effect = [RuntimeError("no order"), (points, None)]
 
     predecessor = await async_client._find_latest_predecessor("scene_a", 20_000)
 

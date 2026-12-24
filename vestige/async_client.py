@@ -19,12 +19,14 @@ from typing import Any, cast
 from qdrant_client import AsyncQdrantClient
 from qdrant_client.http.exceptions import UnexpectedResponse
 from qdrant_client.models import (
+    Direction,
     Distance,
     FieldCondition,
     Filter,
     FilterSelector,
     MatchAny,
     MatchValue,
+    OrderBy,
     PayloadSchemaType,
     PointStruct,
     Range,
@@ -1234,22 +1236,34 @@ class AsyncVestigeClient:
     async def _find_latest_predecessor(self, scene_id: str, before_ms: int) -> str | None:
         """Latest raw point in *scene_id* strictly before *before_ms*.
 
-        A single filtered scroll over the data collection — summaries are
-        naturally excluded by collection and never become predecessors.
-        Scrolls unordered (server-side ordering breaks pagination) and
-        picks the max-timestamp point client-side.
+        Asks the server for the single newest match. Servers that cannot order
+        a scroll (older than 1.8, or no timestamp index) get the full scan.
+        Summaries live in another collection and never become predecessors.
         """
         if not scene_id:
             return None
+        earlier = Filter(
+            must=[
+                FieldCondition(key="scene_id", match=MatchValue(value=scene_id)),
+                FieldCondition(key="timestamp_ms", range=Range(lt=before_ms)),
+            ]
+        )
+        try:
+            newest, _ = await self._qdrant.scroll(
+                collection_name=self._data_collection,
+                scroll_filter=earlier,
+                order_by=OrderBy(key="timestamp_ms", direction=Direction.DESC),
+                limit=1,
+                with_payload=False,
+                with_vectors=False,
+            )
+            return str(newest[0].id) if newest else None
+        except Exception:
+            logger.debug("Ordered scroll failed in %s", self._data_collection, exc_info=True)
         try:
             points = await self._scroll_all(
                 collection=self._data_collection,
-                scroll_filter=Filter(
-                    must=[
-                        FieldCondition(key="scene_id", match=MatchValue(value=scene_id)),
-                        FieldCondition(key="timestamp_ms", range=Range(lt=before_ms)),
-                    ]
-                ),
+                scroll_filter=earlier,
             )
         except Exception:
             logger.debug("Failed to find predecessor in %s", self._data_collection, exc_info=True)

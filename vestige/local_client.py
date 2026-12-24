@@ -856,18 +856,19 @@ class LocalVestigeClient:
     def _find_latest_predecessor(self, scene_id: str, before_ms: int) -> str | None:
         """Latest raw point in *scene_id* strictly before *before_ms*.
 
-        A single filtered scroll over the data collection — summaries are
+        One lookup in the data collection — summaries are
         naturally excluded by collection and never become predecessors.
         """
         if not scene_id:
             return None
+        earlier = {"scene_id": scene_id, "timestamp_ms": {"lt": before_ms}}
+        latest_id = getattr(self._store, "latest_id", None)
+        if latest_id is not None:
+            found = latest_id(self._data_collection, earlier, "timestamp_ms")
+            return None if found is None else str(found)
+        # A custom store without that method: read the whole scene.
         results = self._scroll_all(
-            collection=self._data_collection,
-            payload_filter={
-                "scene_id": scene_id,
-                "timestamp_ms": {"lt": before_ms},
-            },
-            order_by="timestamp_ms",
+            collection=self._data_collection, payload_filter=earlier, order_by="timestamp_ms"
         )
         if results:
             # Scroll returns ascending order; last item is the latest predecessor
