@@ -49,13 +49,13 @@ from vestige.temporal.consolidation import (
     summary_collection_name,
 )
 from vestige.temporal.decay import DEFAULT_DECAY_LAMBDA, apply_decay
+from vestige.temporal.exact_topk import RecencySearch
 from vestige.temporal.retention import RetentionManager, RetentionPolicy
 from vestige.temporal.sharding import epoch_id
 
 logger = logging.getLogger(__name__)
 
 _EXACT_FILTER_OVERFETCH = 3
-_OVERFETCH_GROWTH = 4  # factor by which a truncated, under-filled search is widened
 
 
 @dataclass
@@ -401,6 +401,11 @@ class LocalVestigeClient:
                 result, spatial_bounds, time_window_ms, min_confidence, _epoch_ids
             )
 
+        now_ms = int(time.time() * 1000)
+
+        def ranked() -> RecencySearch:
+            return RecencySearch(limit, fetch_limit, now_ms, self._decay_lambda, survives)
+
         # --- Raw data search (plus Hilbert buckets when chosen) ---
         data_filter = dict(base_filter)
         skip_data = False
@@ -413,26 +418,18 @@ class LocalVestigeClient:
                 skip_data = True  # no bucket overlaps the requested region
         if not skip_data and self._store.collection_exists(self._data_collection):
             stats.shards_searched += 1
-            hits = self._search_widening(
-                self._data_collection, vector, data_filter, fetch_limit, limit, survives
-            )
-            stats.total_candidates += len(hits)
-            all_results.extend(_hit_to_result(hit, summary=False) for hit in hits)
+            found = self._search_ranked(self._data_collection, vector, data_filter, ranked())
+            stats.total_candidates += len(found)
+            all_results.extend(found)
 
         # --- Summary search (no Hilbert condition) ---
         if self._store.collection_exists(self._summary_collection):
             stats.shards_searched += 1
-            hits = self._search_widening(
-                self._summary_collection,
-                vector,
-                base_filter,
-                fetch_limit,
-                limit,
-                survives,
-                summary=True,
+            found = self._search_ranked(
+                self._summary_collection, vector, base_filter, ranked(), summary=True
             )
-            stats.total_candidates += len(hits)
-            all_results.extend(_hit_to_result(hit, summary=True) for hit in hits)
+            stats.total_candidates += len(found)
+            all_results.extend(found)
 
         if spatial_bounds is not None or time_window_ms is not None or min_confidence is not None:
             all_results = [
@@ -449,7 +446,6 @@ class LocalVestigeClient:
             all_results = [r for r in all_results if self._epoch_restriction_ok(r, _epoch_ids)]
 
         # Decay and re-rank
-        now_ms = int(time.time() * 1000)
         apply_decay(all_results, now_ms, self._decay_lambda)
         stats.decay_applied = self._decay_lambda > 0
         all_results = all_results[:limit]
@@ -605,34 +601,30 @@ class LocalVestigeClient:
     # Query helpers
     # ------------------------------------------------------------------
 
-    def _search_widening(
+    def _search_ranked(
         self,
         collection: str,
         vector: list[float],
         payload_filter: dict,
-        fetch: int,
-        limit: int,
-        survives: Callable[[dict], bool],
+        search: RecencySearch,
         *,
         summary: bool = False,
     ) -> list[dict]:
-        """Search, widening while the page is full and too few hits pass ``survives``.
-
-        The filter is exact for boxes and time windows, but only an envelope
-        for an epoch restriction, so the true top-k may lie beyond the page.
-        """
+        """Search until no unseen hit can enter the top results."""
         while True:
+            span = dict(payload_filter)
+            if search.since_ms is not None:
+                window = span.get("timestamp_ms", {})
+                since = max(search.since_ms, window.get("gte", search.since_ms))
+                span["timestamp_ms"] = {**window, "gte": since}
             hits = self._store.search(
                 collection=collection,
                 query_vector=vector,
-                limit=fetch,
-                payload_filter=payload_filter or None,
+                limit=search.fetch,
+                payload_filter=span or None,
             )
-            if len(hits) < fetch:
-                return hits
-            if sum(survives(_hit_to_result(h, summary=summary)) for h in hits) >= limit:
-                return hits
-            fetch *= _OVERFETCH_GROWTH
+            if not search.feed([_hit_to_result(hit, summary=summary) for hit in hits]):
+                return search.found
 
     def _survives_exact_filters(
         self,

@@ -60,13 +60,13 @@ from vestige.temporal.consolidation import (
     summary_collection_name,
 )
 from vestige.temporal.decay import DEFAULT_DECAY_LAMBDA, apply_decay
+from vestige.temporal.exact_topk import RecencySearch
 from vestige.temporal.retention import RetentionManager, RetentionPolicy
 from vestige.temporal.sharding import epoch_id
 
 logger = logging.getLogger(__name__)
 
 _EXACT_FILTER_OVERFETCH = 3
-_OVERFETCH_GROWTH = 4  # factor by which a truncated, under-filled search is widened
 _SCROLL_PAGE_SIZE = 256
 
 # Map public distance names to Qdrant enum values
@@ -619,16 +619,15 @@ class AsyncVestigeClient:
                 return False
             return _epoch_ids is None or self._epoch_restriction_ok(r, _epoch_ids)
 
+        now_ms = int(time.time() * 1000)
         batches = await asyncio.gather(
             *(
-                self._search_widening(
+                self._search_ranked(
                     name,
                     vector,
                     conditions,
-                    fetch_limit,
+                    RecencySearch(limit, fetch_limit, now_ms, self._decay_lambda, survives),
                     summary=summary,
-                    limit=limit,
-                    survives=survives,
                 )
                 for name, conditions, summary in search_jobs
             )
@@ -654,8 +653,6 @@ class AsyncVestigeClient:
         if _epoch_ids is not None:
             all_results = [r for r in all_results if self._epoch_restriction_ok(r, _epoch_ids)]
 
-        # Apply temporal decay and re-rank
-        now_ms = int(time.time() * 1000)
         apply_decay(all_results, now_ms, self._decay_lambda)
         all_results = all_results[:limit]
 
@@ -1009,30 +1006,29 @@ class AsyncVestigeClient:
             return False
         return coarse_id(ep, policy) in {coarse_id(e, policy) for e in epoch_ids}
 
-    async def _search_widening(
+    async def _search_ranked(
         self,
         name: str,
         vector: list[float],
         conditions: list[FieldCondition],
-        fetch: int,
+        search: RecencySearch,
         *,
         summary: bool,
-        limit: int,
-        survives: Callable[[dict], bool] | None,
     ) -> list[dict] | None:
-        """Search, widening while the page is full and too few hits pass ``survives``.
+        """Search until no unseen hit can enter the top results.
 
-        The Hilbert cover is a superset of the exact box, so the exact post-filter
-        can drop many of the nearest hits. When a search returns a full page and
-        fewer than ``limit`` hits survive, the true top-k may lie beyond it.
+        Returns None when the first search failed. When a later one fails, the
+        hits so far are returned.
         """
         while True:
-            batch = await self._search_collection(name, vector, conditions, fetch, summary=summary)
-            if batch is None or survives is None or len(batch) < fetch:
-                return batch
-            if sum(1 for r in batch if survives(r)) >= limit:
-                return batch
-            fetch *= _OVERFETCH_GROWTH
+            span = list(conditions)
+            if search.since_ms is not None:
+                span.append(FieldCondition(key="timestamp_ms", range=Range(gte=search.since_ms)))
+            page = await self._search_collection(name, vector, span, search.fetch, summary=summary)
+            if page is None:
+                return search.found or None
+            if not search.feed(page):
+                return search.found
 
     async def _search_collection(
         self,
