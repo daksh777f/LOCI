@@ -79,6 +79,23 @@ Means over seven kitchens and three seeds.
 | **Vestige, looks fresh** | 0.044 | 0.041 | 0.051 | 0.071 | 0.052 | 0.101 |
 | Vestige, looks depend | 0.044 | 0.082 | 0.079 | 0.081 | 0.137 | 0.120 |
 
+### Is that only because nobody corrected the rivals?
+
+A rule that can only say 0 or 1 loses on squared error for a cheap reason: nobody told it how often it is right. So
+afterwards every memory, Vestige too, got a rising correction learned on one design kitchen and used on the other. The eyes
+have the miss rates that I measured on two real detectors. This is exploratory: two kitchens, no plan registered first.
+
+| memory, after the correction | D-FINE rates, P01 | P08 | OWL-ViT rates, P01 | P08 |
+|:--|--:|--:|--:|--:|
+| three missed looks (best rival) | 0.050 | 0.055 | 0.062 | 0.076 |
+| doubt, every look fresh | 0.050 | 0.055 | 0.065 | 0.077 |
+| **Vestige, looks fresh** | 0.040 | 0.048 | 0.056 | 0.069 |
+
+The error of Vestige is 9 to 19 % lower than that of the best corrected rival in all four cases. The correction hardly
+changes Vestige (0.041 to 0.040 in the first column), so its belief can be used as it is. All rows:
+[`memory_test_calibrated.json`](../benchmarks/results/memory_test_calibrated.json), made by
+`python -m benchmarks.memory_test.calibrated` (about six minutes).
+
 ## The three registered questions
 
 | question | result | kitchens | p after Holm |
