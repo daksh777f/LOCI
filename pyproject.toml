@@ -1,5 +1,5 @@
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling", "hatch-fancy-pypi-readme"]
 build-backend = "hatchling.build"
 
 [tool.hatch.metadata]
@@ -9,7 +9,7 @@ allow-direct-references = true
 name = "vestige-robotics"
 version = "0.4.0"
 description = "Spatial memory for Physical AI: a 4D (x, y, z, t) vector memory that lets robots, drones and world models remember what they saw, where and when, and detect what's new."
-readme = "README.md"
+dynamic = ["readme"]
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
@@ -113,6 +113,24 @@ native = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["vestige", "loci"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["docs/assets", "uv.lock"]  # 16 MB of pictures that nobody needs to build the package
+
+# PyPI shows the README alone, so links to files of this repository need the full address there.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(!\[[^\]]*\]\(|src=")(?!https?:|#)'
+replacement = '\1https://raw.githubusercontent.com/daksh777f/Vestige/main/'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '((?<!!)\[[^\]]*\]\(|href=")(?!https?:|#|mailto:)'
+replacement = '\1https://github.com/daksh777f/Vestige/blob/main/'
 
 # uv-specific: resolve the `native` group's vestige-core dependency to the local
 # Rust crate instead of PyPI. pip ignores this table; see the comment on the
