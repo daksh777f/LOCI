@@ -19,7 +19,7 @@ reason, ``blind``: hidden for a whole visit.
 
 Known limits: :meth:`Presence.gone` ends the belief completely, which is wrong when two alike things
 lie at one spot or when the thing was named wrongly. :meth:`Presence.where` reads all matching
-sightings and looks, so it slows down as they grow. Not yet tested on a real Qdrant server.
+sightings and looks, so it slows down as they grow.
 """
 
 from __future__ import annotations
@@ -41,7 +41,8 @@ class Rates:
     """Why a look may not show a thing. Measure these for your own detector and place."""
 
     blind: float = 0.0
-    """The thing is hidden from every look of a visit. Off. In my detector study
+    """The thing is hidden from every look of a visit. Off. A simple model: it does not
+    use that a thing that was just detected is not hidden. In my detector study
     D-FINE never detected 7.6 % of well-seen things in a visit (absence.json)."""
     miss: float = 0.42
     """One look misses a thing that is not hidden. D-FINE, per frame (absence_why_missed.json)."""
