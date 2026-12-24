@@ -5,7 +5,8 @@ own earlier code, not with another system.
 
 **Data:** synthetic. Random 128-dimensional unit vectors, random places, times spread over one day.
 **Engine:** `LocalVestigeClient`, the in-memory store. The clients for a Qdrant server have the same
-changes, covered by unit tests and by tests against a real server in CI; their speed is not yet measured.
+changes, covered by unit tests and by tests against a real server in CI. [Their speed](#on-a-qdrant-server) is
+measured further down.
 
 | 10,000 memories | Before | After | Times faster (95 % interval) |
 |:--|--:|--:|:--|
@@ -26,6 +27,33 @@ changes, covered by unit tests and by tests against a real server in CI; their s
 
 "Right" means equal to a full scan that scores every memory with Vestige's own recency formula. This is
 the repair of a fault, not a lead over anyone.
+
+## On a Qdrant server
+
+The same comparison with `VestigeClient` and a real Qdrant 1.18.3 server, in Docker on the same laptop
+([`engine_repair_server.json`](../benchmarks/results/engine_repair_server.json)):
+
+| 10,000 memories | Before | After | Times faster (95 % interval) |
+|:--|--:|--:|:--|
+| Search inside a box | 66.7 ms | 17.2 ms | 4.4 ± 1.8 |
+| Search inside a box and a time window | 65.8 ms | 18.6 ms | 4.0 ± 1.8 |
+| Insert one memory | 359.5 ms | 28.5 ms | 12.5 ± 3.6 |
+
+| 1,000 memories | Before | After | Times faster (95 % interval) |
+|:--|--:|--:|:--|
+| Search inside a box | 57.6 ms | 19.9 ms | 3.2 ± 1.8 |
+| Search inside a box and a time window | 47.3 ms | 11.1 ms | 4.3 ± 1.8 |
+| Insert one memory | 59.0 ms | 22.2 ms | 2.7 ± 0.8 |
+
+With recency on, the right results in the top 10 rose from 24.9 % to 100 % (1,000 memories) and from 13.3 % to
+100 % (10,000 memories).
+
+The gain is smaller than in memory, because every call also pays for the trip to the server. The laptop had about 0.3 GB of free
+memory before the run and the container was limited to 1,200 MB, so the times are high and the intervals wide. On a free
+machine both versions may be faster. The client (1.20.1) warned that it is newer than the server supports.
+
+**On Windows, write `127.0.0.1` and not `localhost`.** Python lost about two seconds for each new connection with
+`localhost`, because it tried IPv6 first and the container listened only on IPv4.
 
 ## The faults
 
