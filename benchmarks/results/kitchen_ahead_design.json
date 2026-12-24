@@ -1,0 +1,236 @@
+{
+ "commit": "02883b10e5b75eeb17c50f2086cf63a00a14e204",
+ "data": "HD-EPIC movement annotations, real people; the robot is simulated",
+ "4 s": {
+  "kitchens": {
+   "P01": {
+    "requests": 1953,
+    "examples": 12073,
+    "found in time": {
+     "first robot": 0.3712237583205325,
+     "+ breaks off idle walks": 0.5458269329237071,
+     "+ watches the person": 0.5591397849462365,
+     "+ opens each place once": 0.5494111623143881,
+     "+ waits where the person works": 0.5929339477726574,
+     "learned waiting": 0.5898617511520737,
+     "follows the person": 0.5340501792114696,
+     "opens doors all the time": 0.41321044546851,
+     "knows where the next need is": 0.647721454173067,
+     "true places known": 0.49923195084485406
+    },
+    "metres per hour": {
+     "first robot": 49.0,
+     "+ breaks off idle walks": 153.6,
+     "+ watches the person": 153.5,
+     "+ opens each place once": 121.7,
+     "+ waits where the person works": 153.4,
+     "learned waiting": 180.4,
+     "follows the person": 254.8,
+     "opens doors all the time": 330.0,
+     "knows where the next need is": 220.1,
+     "true places known": 75.7
+    },
+    "idle doors per hour": {
+     "+ breaks off idle walks": 91.0,
+     "+ watches the person": 90.8,
+     "+ opens each place once": 85.9,
+     "+ waits where the person works": 85.9,
+     "learned waiting": 85.9,
+     "follows the person": 85.9,
+     "opens doors all the time": 278.4,
+     "knows where the next need is": 85.9,
+     "true places known": 87.5
+    },
+    "weights": [
+     0.0897,
+     0.1892,
+     0.1243,
+     -0.0374,
+     0.0301,
+     -0.0641,
+     -0.3725,
+     0.6165,
+     0.0383,
+     0.0459,
+     0.2531,
+     0.1911,
+     -0.1692,
+     -0.0265,
+     0.1038
+    ]
+   },
+   "P08": {
+    "requests": 1964,
+    "examples": 11415,
+    "found in time": {
+     "first robot": 0.7046843177189409,
+     "+ breaks off idle walks": 0.7494908350305499,
+     "+ watches the person": 0.7530549898167006,
+     "+ opens each place once": 0.7591649694501018,
+     "+ waits where the person works": 0.7892057026476579,
+     "learned waiting": 0.7922606924643585,
+     "follows the person": 0.7321792260692465,
+     "opens doors all the time": 0.5147657841140529,
+     "knows where the next need is": 0.8131364562118126,
+     "true places known": 0.7357433808553971
+    },
+    "metres per hour": {
+     "first robot": 41.5,
+     "+ breaks off idle walks": 117.3,
+     "+ watches the person": 118.8,
+     "+ opens each place once": 73.2,
+     "+ waits where the person works": 97.6,
+     "learned waiting": 114.9,
+     "follows the person": 234.1,
+     "opens doors all the time": 383.0,
+     "knows where the next need is": 216.2,
+     "true places known": 53.3
+    },
+    "idle doors per hour": {
+     "+ breaks off idle walks": 61.1,
+     "+ watches the person": 61.1,
+     "+ opens each place once": 44.9,
+     "+ waits where the person works": 44.9,
+     "learned waiting": 44.9,
+     "follows the person": 44.9,
+     "opens doors all the time": 242.3,
+     "knows where the next need is": 44.9,
+     "true places known": 45.2
+    },
+    "weights": [
+     0.1069,
+     0.1951,
+     0.1066,
+     -0.0475,
+     0.026,
+     -0.0419,
+     -0.3988,
+     0.6424,
+     0.0383,
+     0.0275,
+     0.2288,
+     0.1802,
+     -0.1769,
+     -0.0242,
+     0.1082
+    ]
+   }
+  }
+ },
+ "12 s": {
+  "kitchens": {
+   "P01": {
+    "requests": 1748,
+    "examples": 12709,
+    "found in time": {
+     "first robot": 0.9456521739130435,
+     "+ breaks off idle walks": 0.965675057208238,
+     "+ watches the person": 0.9725400457665904,
+     "+ opens each place once": 0.9845537757437071,
+     "+ waits where the person works": 0.9816933638443935,
+     "learned waiting": 0.9816933638443935,
+     "follows the person": 0.9834096109839817,
+     "opens doors all the time": 0.9776887871853547,
+     "knows where the next need is": 0.9845537757437071,
+     "true places known": 0.9994279176201373
+    },
+    "metres per hour": {
+     "first robot": 232.0,
+     "+ breaks off idle walks": 365.9,
+     "+ watches the person": 367.6,
+     "+ opens each place once": 329.0,
+     "+ waits where the person works": 263.2,
+     "learned waiting": 263.2,
+     "follows the person": 418.0,
+     "opens doors all the time": 541.6,
+     "knows where the next need is": 303.2,
+     "true places known": 324.3
+    },
+    "idle doors per hour": {
+     "+ breaks off idle walks": 82.3,
+     "+ watches the person": 84.3,
+     "+ opens each place once": 84.7,
+     "+ waits where the person works": 84.7,
+     "learned waiting": 84.7,
+     "follows the person": 84.7,
+     "opens doors all the time": 302.7,
+     "knows where the next need is": 84.7,
+     "true places known": 84.5
+    },
+    "weights": [
+     0.059,
+     0.1355,
+     0.1426,
+     -0.0291,
+     0.0293,
+     -0.0422,
+     -0.3007,
+     0.6788,
+     0.0213,
+     0.052,
+     0.2651,
+     0.202,
+     -0.1704,
+     -0.0261,
+     0.0388
+    ]
+   },
+   "P08": {
+    "requests": 1725,
+    "examples": 12119,
+    "found in time": {
+     "first robot": 0.9681159420289855,
+     "+ breaks off idle walks": 0.976231884057971,
+     "+ watches the person": 0.9884057971014493,
+     "+ opens each place once": 0.9895652173913043,
+     "+ waits where the person works": 0.9901449275362318,
+     "learned waiting": 0.9884057971014493,
+     "follows the person": 0.9866666666666667,
+     "opens doors all the time": 0.9878260869565217,
+     "knows where the next need is": 0.991304347826087,
+     "true places known": 0.9965217391304347
+    },
+    "metres per hour": {
+     "first robot": 172.8,
+     "+ breaks off idle walks": 265.7,
+     "+ watches the person": 257.8,
+     "+ opens each place once": 207.9,
+     "+ waits where the person works": 189.2,
+     "learned waiting": 186.5,
+     "follows the person": 366.5,
+     "opens doors all the time": 636.8,
+     "knows where the next need is": 271.2,
+     "true places known": 204.6
+    },
+    "idle doors per hour": {
+     "+ breaks off idle walks": 54.1,
+     "+ watches the person": 54.6,
+     "+ opens each place once": 42.4,
+     "+ waits where the person works": 42.4,
+     "learned waiting": 42.4,
+     "follows the person": 42.4,
+     "opens doors all the time": 254.9,
+     "knows where the next need is": 42.4,
+     "true places known": 41.7
+    },
+    "weights": [
+     0.0823,
+     0.1273,
+     0.1352,
+     -0.0398,
+     0.0241,
+     -0.023,
+     -0.3313,
+     0.6868,
+     0.0328,
+     0.0347,
+     0.2616,
+     0.1785,
+     -0.1791,
+     -0.0287,
+     0.0517
+    ]
+   }
+  }
+ }
+}
