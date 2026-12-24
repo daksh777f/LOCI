@@ -212,4 +212,4 @@ def clear_view(
         return False
     patch = depth[v - 3 : v + 4, u - 3 : u + 4]
     patch = patch[np.isfinite(patch) & (patch > 0)]
-    return patch.size >= 5 and float(np.median(patch)) >= z - slack_m
+    return bool(patch.size >= 5 and np.median(patch) >= z - slack_m)
