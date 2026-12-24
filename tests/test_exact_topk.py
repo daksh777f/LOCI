@@ -10,6 +10,7 @@ import numpy as np
 import pytest
 
 from vestige import LocalVestigeClient, WorldState
+from vestige.temporal.consolidation import ConsolidationPolicy
 from vestige.temporal.decay import apply_decay, decay_score, lambda_from_half_life
 from vestige.temporal.exact_topk import oldest_age_that_can_win
 
@@ -21,7 +22,7 @@ DIM = 16
 @pytest.mark.parametrize("score", [0.9, 0.0, -0.9])
 def test_an_older_memory_never_ranks_above_an_equal_newer_one(score: float) -> None:
     hits = [{"id": i, "score": score, "timestamp_ms": NOW - i * HOUR} for i in (3, 1, 2)]
-    decayed = [h["decayed_score"] for h in apply_decay(hits, NOW)]
+    decayed = [h["decayed_score"] for h in apply_decay(hits, NOW, lambda_from_half_life(HOUR))]
     assert decayed == sorted(decayed, reverse=True)
     if score:
         assert [h["id"] for h in hits] == [1, 2, 3]
@@ -78,3 +79,43 @@ def test_matches_brute_force(distance: str, days: float) -> None:
         with patch("vestige.local_client.time.time", return_value=NOW / 1000):
             got = client.query(q.tolist(), spatial_bounds=box, time_window_ms=window, limit=10)
         assert [s.id for s in got] == [ids[i] for i in best]
+
+
+def test_matches_brute_force_across_raw_memories_and_summaries() -> None:
+    rng = np.random.default_rng(3)
+    lam = lambda_from_half_life(60_000)
+    client = LocalVestigeClient(
+        vector_size=DIM,
+        epoch_size_ms=5_000,
+        decay_lambda=lam,
+        consolidation_policy=ConsolidationPolicy(raw_window_epochs=20, summary_epoch_ratio=4),
+    )
+    vectors = rng.normal(size=(600, DIM))
+    with patch("vestige.local_client.time.time", return_value=NOW / 1000):
+        client.insert_batch(
+            [
+                WorldState(
+                    x=0.5,
+                    y=0.5,
+                    z=0.5,
+                    timestamp_ms=NOW - 1_000 * i,
+                    vector=v.tolist(),
+                    scene_id="s",
+                )
+                for i, v in enumerate(vectors)
+            ]
+        )
+        stored = {
+            name: client._store.scroll(collection=name, limit=10_000)
+            for name in (client._data_collection, client._summary_collection)
+        }
+        assert all(stored.values())
+        for _ in range(10):
+            q = rng.normal(size=DIM)
+            truth = {}
+            for point in (p for points in stored.values() for p in points):
+                v = np.asarray(point["vector"])
+                sim = float(v @ q / np.linalg.norm(v) / np.linalg.norm(q))
+                truth[point["id"]] = decay_score(sim, NOW - point["payload"]["timestamp_ms"], lam)
+            got = client.query(q.tolist(), limit=10)
+            assert [s.id for s in got] == sorted(truth, key=lambda i: -truth[i])[:10]
