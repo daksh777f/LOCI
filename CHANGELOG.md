@@ -15,6 +15,9 @@ The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   [docs/KITCHEN_RESULTS.md](docs/KITCHEN_RESULTS.md), code in `benchmarks/kitchen/`.
 - A second study with a better robot and a learned policy for where to wait:
   [docs/AHEAD_RESULTS.md](docs/AHEAD_RESULTS.md).
+- `vestige.Presence`: stores looks that did not show a thing and things that were taken away, and says how
+  sure it is that a thing is still there. Tested against simple rules and the old Vestige on seven real kitchens with a
+  simulated robot: [docs/MEMORY_TEST_RESULTS.md](docs/MEMORY_TEST_RESULTS.md).
 
 ### Fixed
 - **Recency ranking returned the wrong memories.** It re-ordered only the most similar page by age, so a

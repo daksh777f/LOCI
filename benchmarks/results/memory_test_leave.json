@@ -1,0 +1,36 @@
+{
+ "P01": {
+  "between visits": {
+   "looks": 3189,
+   "left": 109,
+   "share": 0.03417999372844152
+  },
+  "between looks of a visit": {
+   "looks": 173247,
+   "left": 181,
+   "share": 0.0010447511356618008
+  },
+  "things without a label in the next session": {
+   "things": 1143,
+   "without": 923,
+   "share": 0.8075240594925635
+  }
+ },
+ "P08": {
+  "between visits": {
+   "looks": 1474,
+   "left": 126,
+   "share": 0.08548168249660787
+  },
+  "between looks of a visit": {
+   "looks": 160962,
+   "left": 152,
+   "share": 0.000944322262397336
+  },
+  "things without a label in the next session": {
+   "things": 684,
+   "without": 496,
+   "share": 0.7251461988304093
+  }
+ }
+}

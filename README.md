@@ -98,11 +98,33 @@ simple clock, and knowing habits added little to the last place seen.
 watches the person and opens each place once found 96.2 % instead of 90.0 %. With only 4 seconds of notice,
 a policy that learned where the next need will be found 57.5 % and a simple rule chosen in advance 56.6 %.
 The policy was ahead in all seven kitchens, but the lead depends on which simple rule it meets, and this is a
-second use of the same kitchens. New homes must confirm it. The replays use plain arrays, not Vestige:
+second use of the same kitchens. New homes must confirm it. **A later check made that lead weaker:** things that
+nobody moved had vanished from the replay, and with them left in place the lead is 0.7 points, in six of seven
+kitchens (p = 0.062). The gains of the memory (18.5 points) and of the better robot (6.0) stay. The replays use plain arrays, not Vestige:
 [docs/AHEAD_RESULTS.md](docs/AHEAD_RESULTS.md).
 
 The robot, its travel and its perfect eyes are simulated. All numbers and limits of the first study:
 [docs/KITCHEN_RESULTS.md](docs/KITCHEN_RESULTS.md).
+
+**What if the eyes make mistakes?** Vestige can now store "I looked, and it was not there":
+
+```python
+from vestige import LocalVestigeClient, Presence, WorldState
+
+cup, now = [1.0, 0.0, 0.0, 0.0], 1_700_000_000_000
+memory = Presence(LocalVestigeClient(vector_size=4), LocalVestigeClient(vector_size=4))
+memory.saw(WorldState(x=0.2, y=0.5, z=0.1, timestamp_ms=now, vector=cup))
+memory.looked(0.2, 0.5, 0.1, now + 60_000, vector_size=4)  # looked again, no cup
+print(memory.where(cup)[0].belief)  # lower than before the look
+memory.gone(0.2, 0.5, 0.1, now + 120_000, cup)  # somebody took it
+print(memory.where(cup))  # []
+```
+
+I gave this and other memories the same day, robot and faulty eyes. With 12 % of things missed at random, storing looks
+and "somebody took it" together found 1.7 points more in time than the old Vestige (6 of 7 kitchens). With perfect
+eyes, or when the same misses always repeat, it found slightly fewer (0.2 to 0.6 points). It is **not** better at
+finding things than the best simple rule. The robot and its eyes are simulated:
+[docs/MEMORY_TEST_RESULTS.md](docs/MEMORY_TEST_RESULTS.md).
 
 ## When may a memory say "it was not there"?
 
