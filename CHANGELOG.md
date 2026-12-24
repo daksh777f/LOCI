@@ -18,6 +18,8 @@ The project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `vestige.Presence`: stores looks that did not show a thing and things that were taken away, and says how
   sure it is that a thing is still there. Tested against simple rules and the old Vestige on seven real kitchens with a
   simulated robot: [docs/MEMORY_TEST_RESULTS.md](docs/MEMORY_TEST_RESULTS.md).
+- A measurement of how often two real detectors miss the same thing again, and whether another angle helps:
+  [docs/NEW_VIEW.md](docs/NEW_VIEW.md).
 
 ### Fixed
 - **Recency ranking returned the wrong memories.** It re-ordered only the most similar page by age, so a

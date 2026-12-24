@@ -126,6 +126,10 @@ eyes, or when the same misses always repeat, it found slightly fewer (0.2 to 0.6
 finding things than the best simple rule. The robot and its eyes are simulated:
 [docs/MEMORY_TEST_RESULTS.md](docs/MEMORY_TEST_RESULTS.md).
 
+How often do real misses repeat? I measured two detectors in 70 scanned rooms: about 40 % of the misses last when the
+camera looks again from the same side a few seconds later. Whether another angle helps is not settled:
+[docs/NEW_VIEW.md](docs/NEW_VIEW.md).
+
 ## When may a memory say "it was not there"?
 
 A memory that detected no chair may have seen an empty corner, may never have looked there, or may have
