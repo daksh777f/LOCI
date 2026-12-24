@@ -92,7 +92,15 @@ With that memory taken away, and nothing else changed, it found 72.0 %** (averag
 10,122 pick-ups in all). Memory helped in all seven kitchens (p = 0.016, plan registered first, one run).
 
 What did not work is in the report too: a learned rule for looking around was not clearly better than a
-simple clock, and knowing habits added little to the last place seen. The robot, its travel and its
+simple clock, and knowing habits added little to the last place seen.
+
+**The next step fixed the robot, and learning then won by a little.** A robot that breaks off idle walks,
+watches the person and opens each place once found 96.2 % instead of 90.0 %. With only 4 seconds of notice,
+a policy that learned where the next need will be found 57.5 %, the best simple rule 56.6 %, and it was ahead
+in all seven kitchens. This is a second use of the same kitchens, so new homes must confirm it:
+[docs/AHEAD_RESULTS.md](docs/AHEAD_RESULTS.md).
+
+ The robot, its travel and its
 perfect eyes are simulated. All numbers and limits: [docs/KITCHEN_RESULTS.md](docs/KITCHEN_RESULTS.md).
 
 ## When may a memory say "it was not there"?
