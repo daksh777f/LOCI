@@ -1,0 +1,179 @@
+{
+ "source": "ObChange kitchen, Toyota HSR, five visits, recorded and replayed",
+ "detector": "OWL-ViT; its detections were computed before the replay",
+ "name": "red mug",
+ "shown in the film": "visits 1 to 3",
+ "not shown": "in visits 4 and 5 the detector also takes a red bowl for the mug",
+ "places": [
+  {
+   "xyz": [
+    2.672,
+    -1.101,
+    0.944
+   ],
+   "changes": [
+    {
+     "visit": 1,
+     "frame": 78,
+     "belief": 0.95
+    },
+    {
+     "visit": 2,
+     "frame": 78,
+     "belief": 0.883
+    },
+    {
+     "visit": 2,
+     "frame": 98,
+     "belief": 0.755
+    },
+    {
+     "visit": 3,
+     "frame": 79,
+     "belief": 0.561
+    },
+    {
+     "visit": 3,
+     "frame": 99,
+     "belief": 0.348
+    },
+    {
+     "visit": 4,
+     "frame": 78,
+     "belief": 0.182
+    },
+    {
+     "visit": 4,
+     "frame": 82,
+     "belief": 0.95
+    },
+    {
+     "visit": 5,
+     "frame": 77,
+     "belief": 0.883
+    },
+    {
+     "visit": 5,
+     "frame": 81,
+     "belief": 0.95
+    }
+   ]
+  },
+  {
+   "xyz": [
+    2.368,
+    -0.804,
+    0.808
+   ],
+   "changes": [
+    {
+     "visit": 2,
+     "frame": 74,
+     "belief": 0.95
+    },
+    {
+     "visit": 3,
+     "frame": 68,
+     "belief": 0.883
+    },
+    {
+     "visit": 3,
+     "frame": 88,
+     "belief": 0.755
+    },
+    {
+     "visit": 4,
+     "frame": 67,
+     "belief": 0.561
+    },
+    {
+     "visit": 4,
+     "frame": 87,
+     "belief": 0.348
+    },
+    {
+     "visit": 5,
+     "frame": 67,
+     "belief": 0.182
+    },
+    {
+     "visit": 5,
+     "frame": 87,
+     "belief": 0.085
+    }
+   ]
+  },
+  {
+   "xyz": [
+    2.111,
+    -0.49,
+    0.951
+   ],
+   "changes": [
+    {
+     "visit": 3,
+     "frame": 61,
+     "belief": 0.95
+    },
+    {
+     "visit": 4,
+     "frame": 58,
+     "belief": 0.883
+    },
+    {
+     "visit": 5,
+     "frame": 57,
+     "belief": 0.755
+    }
+   ]
+  },
+  {
+   "xyz": [
+    1.179,
+    -0.078,
+    0.944
+   ],
+   "changes": [
+    {
+     "visit": 4,
+     "frame": 0,
+     "belief": 0.95
+    },
+    {
+     "visit": 4,
+     "frame": 20,
+     "belief": 0.883
+    },
+    {
+     "visit": 4,
+     "frame": 24,
+     "belief": 0.95
+    },
+    {
+     "visit": 5,
+     "frame": 0,
+     "belief": 0.883
+    },
+    {
+     "visit": 5,
+     "frame": 20,
+     "belief": 0.755
+    }
+   ]
+  },
+  {
+   "xyz": [
+    0.93,
+    0.069,
+    1.095
+   ],
+   "changes": [
+    {
+     "visit": 5,
+     "frame": 7,
+     "belief": 0.95
+    }
+   ]
+  }
+ ]
+}
