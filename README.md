@@ -30,10 +30,10 @@
   <a href="ROADMAP.md">Roadmap</a>
 </p>
 
+https://github.com/user-attachments/assets/a1a28367-53af-40be-bd5f-ba395a242771
+
 <p align="center">
-  <a href="https://youtu.be/K1w0uPXJW4c"><img src="docs/assets/vestige-film.jpg" alt="Watch the film: where is the red mug?" width="100%"></a>
-  <br>
-  <sub><b><a href="https://youtu.be/K1w0uPXJW4c">Watch the film</a></b> (58 seconds, with sound). Someone moves a red mug twice, and Vestige becomes less sure of the old places. It replays <a href="benchmarks/results/demo_film.json">real robot recordings</a>, visits 1 to 3 of 5. In visits 4 and 5 the detector also takes a red bowl for the mug. Footage: <a href="https://researchdata.tuwien.ac.at/records/y3ggy-hxp10">ObChange</a>, E. Langer et al., TU Wien, CC BY 4.0, cropped, enlarged, cleaned and partly sped up.</sub>
+  <sub><b>The film</b> (58 seconds, with sound, also <a href="https://youtu.be/K1w0uPXJW4c">on YouTube</a>). Someone moves a red mug twice, and Vestige becomes less sure of the old places. It replays <a href="benchmarks/results/demo_film.json">real robot recordings</a>, visits 1 to 3 of 5. In visits 4 and 5 the detector also takes a red bowl for the mug. Footage: <a href="https://researchdata.tuwien.ac.at/records/y3ggy-hxp10">ObChange</a>, E. Langer et al., TU Wien, CC BY 4.0, cropped, enlarged, cleaned and partly sped up.</sub>
 </p>
 
 <p align="center">

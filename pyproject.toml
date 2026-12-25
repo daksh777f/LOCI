@@ -124,6 +124,11 @@ content-type = "text/markdown"
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
 path = "README.md"
 
+# GitHub plays the film from its bare address. PyPI cannot, so it gets a picture that links to it.
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?m)^https://github\.com/user-attachments/assets/[0-9a-f-]+'
+replacement = '[![Watch the film: where is the red mug?](docs/assets/vestige-film.jpg)](https://youtu.be/K1w0uPXJW4c)'
+
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = '(!\[[^\]]*\]\(|src=")(?!https?:|#)'
 replacement = '\1https://raw.githubusercontent.com/daksh777f/Vestige/main/'
