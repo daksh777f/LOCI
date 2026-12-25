@@ -31,6 +31,12 @@
 </p>
 
 <p align="center">
+  <a href="https://youtu.be/K1w0uPXJW4c"><img src="docs/assets/vestige-film.jpg" alt="Watch the film: where is the red mug?" width="100%"></a>
+  <br>
+  <sub><b><a href="https://youtu.be/K1w0uPXJW4c">Watch the film</a></b> (58 seconds, with sound). Someone moves a red mug twice, and Vestige becomes less sure of the old places. It replays <a href="benchmarks/results/demo_film.json">real robot recordings</a>, visits 1 to 3 of 5. In visits 4 and 5 the detector also takes a red bowl for the mug. Footage: <a href="https://researchdata.tuwien.ac.at/records/y3ggy-hxp10">ObChange</a>, E. Langer et al., TU Wien, CC BY 4.0, cropped, enlarged, cleaned and partly sped up.</sub>
+</p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/daksh777f/Vestige/main/docs/assets/vestige-demo.gif" alt="A simulated warehouse robot builds spatial memory while it patrols, then answers place-and-time and similarity queries" width="100%">
   <br>
   <sub>A warehouse robot builds memory as it patrols, then answers <i>"what happened in this aisle?"</i> and <i>"where have I seen this before?"</i> Runs locally in about 30 seconds: <a href="#run-the-demo">run the demo</a>.</sub>
