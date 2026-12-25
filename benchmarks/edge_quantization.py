@@ -49,10 +49,30 @@ def rss_mb() -> float:
     return float("nan")
 
 
+def _allocated_bytes(path: Path) -> int:
+    if sys.platform != "win32":
+        return path.stat().st_blocks * 512
+    import ctypes
+    from ctypes import wintypes
+
+    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    get_size = kernel32.GetCompressedFileSizeW
+    get_size.argtypes = [wintypes.LPCWSTR, ctypes.POINTER(wintypes.DWORD)]
+    get_size.restype = wintypes.DWORD
+    high = wintypes.DWORD(0)
+    ctypes.set_last_error(0)
+    low = get_size(str(path), ctypes.byref(high))
+    if low == 0xFFFFFFFF:
+        error = ctypes.get_last_error()
+        if error:
+            raise OSError(error, ctypes.FormatError(error), str(path))
+    return (high.value << 32) | low
+
+
 def dir_bytes(path: Path) -> int:
     """Bytes actually allocated on disk. Edge preallocates sparse files (WAL, storage pages), so
     st_size overstates real usage several-fold; allocated blocks is what a device pays."""
-    return sum(f.stat().st_blocks * 512 for f in path.rglob("*") if f.is_file())
+    return sum(_allocated_bytes(f) for f in path.rglob("*") if f.is_file())
 
 
 def child(shard_dir: str, vec_file: str, queries: int) -> None:
