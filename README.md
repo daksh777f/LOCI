@@ -8,6 +8,8 @@
 </p>
 
 <p align="center">
+  <a href="https://pypi.org/project/vestige-robotics/"><img src="https://img.shields.io/pypi/v/vestige-robotics?label=PyPI&color=3775A9&logo=pypi&logoColor=white" alt="Vestige on PyPI"></a>
+  <a href="https://pypi.org/project/vestige-robotics/"><img src="https://img.shields.io/pypi/pyversions/vestige-robotics?logo=python&logoColor=white" alt="Python versions"></a>
   <a href="https://github.com/daksh777f/Vestige/actions/workflows/ci.yml"><img src="https://github.com/daksh777f/Vestige/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green.svg" alt="License: Apache 2.0"></a>
   <a href="docs/MCP_SERVER.md"><img src="https://img.shields.io/badge/MCP-server-8A2BE2" alt="MCP server"></a>
@@ -15,12 +17,23 @@
 </p>
 
 <p align="center">
+  <code>pip install vestige-robotics</code>
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/vestige-robotics/"><b>Get it on PyPI</b></a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="#run-the-demo">Demo</a> ·
   <a href="#mcp-server-spatial-memory-for-agents">MCP server</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="ARCHITECTURE.md">Architecture</a> ·
   <a href="ROADMAP.md">Roadmap</a>
+</p>
+
+https://github.com/user-attachments/assets/a1a28367-53af-40be-bd5f-ba395a242771
+
+<p align="center">
+  <sub><b>The film</b> (58 seconds, with sound, also <a href="https://youtu.be/K1w0uPXJW4c">on YouTube</a>). Someone moves a red mug twice, and Vestige becomes less sure of the old places. It replays <a href="benchmarks/results/demo_film.json">real robot recordings</a>, visits 1 to 3 of 5. In visits 4 and 5 the detector also takes a red bowl for the mug. Footage: <a href="https://researchdata.tuwien.ac.at/records/y3ggy-hxp10">ObChange</a>, E. Langer et al., TU Wien, CC BY 4.0, cropped, enlarged, cleaned and partly sped up.</sub>
 </p>
 
 <p align="center">
